@@ -1,0 +1,66 @@
+{
+  "task": "energy-activity",
+  "algorithm": {
+    "id": "keytel-2005",
+    "repo": "https://github.com/selftrials/selftrials-bench",
+    "commit": "b138f585633e11e91241deeed7168a866984f00e"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-17T04:57:41Z",
+  "seconds": 12,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:0495d9b380eddcfe25a64fabfb7582e2928ece5c44b7bce959f16917f8abdef4"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "weee-2022",
+      "digest": "sha256:8b3f2cc30b4db3094d42c5e1a9138d2846b848d979f300b8f9279548e4d20c70",
+      "people": 17,
+      "total": 17,
+      "missed": [],
+      "units": 216,
+      "metrics": {
+        "mae-kcal": {
+          "value": 2.2368,
+          "low": 1.7066,
+          "high": 2.9116
+        },
+        "within-20-pct": {
+          "value": 0.1944,
+          "low": 0.125,
+          "high": 0.2627
+        },
+        "bias-kcal": {
+          "value": 1.7541,
+          "low": 1.0879,
+          "high": 2.5333
+        },
+        "loa-low-kcal": {
+          "value": -2.3074,
+          "low": -2.9279,
+          "high": -1.3187
+        },
+        "loa-high-kcal": {
+          "value": 5.8157,
+          "low": 4.3704,
+          "high": 7.2004
+        },
+        "answered": {
+          "value": 0.9537,
+          "low": 0.8947,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

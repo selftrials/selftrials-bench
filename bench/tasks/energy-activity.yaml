@@ -1,7 +1,7 @@
 id: energy-activity
 title: Calories burned each minute of activity
 about: "Watches and rings sell the calories you burned: active calories, move goals, the day's total. They work them out from movement, heart rate and your body size. Here each method's calories for one minute of a lab activity (typing, walking, sweeping, cycling, running, stepping) are checked against the energy measured from the breath, the oxygen taken in and the carbon dioxide breathed out."
-takes: [accel, heart-rate]
+takes: [accel, heart-rate, ppg]
 gives: energy
 measure: energy
 condition: activity

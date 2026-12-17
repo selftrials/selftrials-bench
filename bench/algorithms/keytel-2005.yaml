@@ -1,0 +1,47 @@
+id: keytel-2005
+title: Keytel heart rate calories
+about: "Keytel and colleagues' equations (Journal of Sports Sciences 2005;23(3):289-297) give energy spent each minute from heart rate, weight and age, one equation for men and one for women, without a fitness test. Many open apps and older watches use them for exercise calories. Written by selftrials from the paper's equations without VO2max; here the heart rate comes from beats NeuroKit2 finds in the band's light signal, since the bench never hands a method a device's own heart rate."
+repo: https://github.com/selftrials/selftrials-bench
+commit: "b138f585633e11e91241deeed7168a866984f00e"
+version: "the public bench at its sync of 2026-12-17"
+licence: Apache-2.0
+measures:
+  energy: {call: "adapter:keytel", form: view}
+entry: py/bench/adapters/energy.py
+install: archive
+fetch: [py/bench/adapters/energy.py]
+keep: [py/bench/adapters/energy.py]
+fits:
+  signals: [ppg]
+counts: "No counts. The whole recording's light signal (PPG), on its even grid, goes to nk.ppg_process(ppg, sampling_rate=rate) once with every setting at its default; each interval between its PPG_Peaks, unless it spans a gap in the light, gives a heart rate stamped at the beat that closes it, and a minute's heart rate is the mean of those stamped in it, from at least 30 beats; the person's age is the middle of their five-year age band and their weight is the recording's. Men: kJ a minute = -55.0969 + 0.6309 x heart rate + 0.1988 x weight in kg + 0.2017 x age; women: -20.4022 + 0.4472 x heart rate - 0.1263 x weight + 0.074 x age; divided by 4.184 for kcal. A minute below zero, which the equation gives at a low resting heart rate, is answered as zero. The paper fitted it on people exercising, so rest and light work are outside what it was made for. The method is the bench's own code: its adapter file is fetched from the public bench repository at the pinned commit and kept in the image."
+env:
+  python: "3.12"
+  packages:
+    - "PyWavelets==1.10.0"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "idna==3.21"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.30.0"
+    - "neurokit2==0.3.0"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "requests==2.34.2"
+    - "scikit-learn==1.9.1"
+    - "scipy==1.18.1"
+    - "setuptools==81.0.0"
+    - "threadpoolctl==3.8.0"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.0"
+trained_on: ["nothing here: fitted by Keytel and colleagues on 115 people exercising in their lab"]
+reported: []
