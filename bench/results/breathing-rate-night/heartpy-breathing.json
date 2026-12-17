@@ -1,0 +1,163 @@
+{
+  "task": "breathing-rate-night",
+  "algorithm": {
+    "id": "heartpy-breathing",
+    "repo": "https://github.com/paulvangentcom/heartrate_analysis_python",
+    "commit": "ef48d23b73d216cf81c558ad427cd938a5d2f319"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T08:24:37Z",
+  "seconds": 128,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:2e7fb255677ceb7036f7cb9572ea304e0ed379580f2e87b03cc9d07e8aabb0ce"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "boas-2024",
+      "device": "bitbrain-ikon-sleep",
+      "digest": "sha256:10d3891131e270152b95346aad118f8298ccf630edb93847ffc5dcbd42c05764",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 8145,
+      "metrics": {
+        "mae-brpm": {
+          "value": 3.427,
+          "low": 3.0625,
+          "high": 3.8295
+        },
+        "within-2-brpm": {
+          "value": 0.3898,
+          "low": 0.3324,
+          "high": 0.4423
+        },
+        "bias-brpm": {
+          "value": -1.4326,
+          "low": -2.0596,
+          "high": -0.8272
+        },
+        "answered": {
+          "value": 0.8635,
+          "low": 0.8102,
+          "high": 0.9034
+        },
+        "night-mae-brpm": {
+          "value": 2.0009,
+          "low": 1.3749,
+          "high": 2.8333
+        }
+      },
+      "placement": "head",
+      "splits": {
+        "placement": {
+          "head": {
+            "device": "bitbrain-ikon-sleep",
+            "people": 22,
+            "total": 22,
+            "missed": [],
+            "metrics": {
+              "mae-brpm": {
+                "value": 3.427,
+                "low": 3.0625,
+                "high": 3.8295
+              },
+              "within-2-brpm": {
+                "value": 0.3898,
+                "low": 0.3324,
+                "high": 0.4423
+              },
+              "bias-brpm": {
+                "value": -1.4326,
+                "low": -2.0596,
+                "high": -0.8272
+              },
+              "answered": {
+                "value": 0.8635,
+                "low": 0.8102,
+                "high": 0.9034
+              },
+              "night-mae-brpm": {
+                "value": 2.0009,
+                "low": 1.3749,
+                "high": 2.8333
+              }
+            }
+          },
+          "finger": {
+            "device": "finger-oximeter",
+            "people": 22,
+            "total": 22,
+            "missed": [],
+            "metrics": {
+              "mae-brpm": {
+                "value": 2.7132,
+                "low": 2.2474,
+                "high": 3.2354
+              },
+              "within-2-brpm": {
+                "value": 0.6059,
+                "low": 0.5474,
+                "high": 0.6605
+              },
+              "bias-brpm": {
+                "value": -1.8216,
+                "low": -2.3939,
+                "high": -1.3369
+              },
+              "answered": {
+                "value": 0.9498,
+                "low": 0.9402,
+                "high": 0.9584
+              },
+              "night-mae-brpm": {
+                "value": 1.9459,
+                "low": 1.3716,
+                "high": 2.6328
+              }
+            }
+          },
+          "paired": {
+            "of": "finger - head",
+            "people": 22,
+            "metrics": {
+              "mae-brpm": {
+                "value": -0.7137,
+                "low": -1.1711,
+                "high": -0.2408
+              },
+              "within-2-brpm": {
+                "value": 0.2161,
+                "low": 0.1493,
+                "high": 0.2753
+              },
+              "bias-brpm": {
+                "value": -0.3889,
+                "low": -0.8257,
+                "high": 0.0146
+              },
+              "answered": {
+                "value": 0.0863,
+                "low": 0.0444,
+                "high": 0.1401
+              },
+              "night-mae-brpm": {
+                "value": -0.055,
+                "low": -0.38,
+                "high": 0.2799
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

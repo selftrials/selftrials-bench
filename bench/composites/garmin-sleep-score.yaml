@@ -1,0 +1,89 @@
+id: garmin-sleep-score
+maker: Garmin
+name: Sleep Score
+family: sleep
+type: sleep_score.garmin
+open: false
+code: null
+licence: null
+scale: "0 to 100: 90 to 100 excellent, 80 to 89 good, 60 to 79 fair, below 60 poor"
+about: How long and how well you slept last night.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Described in words. How long you slept is set against age-based guidance, and quality comes from sleep stages,
+      overnight stress read from HRV, restlessness and time awake. No rule is given, only the bands for reading it.
+    sources: [garmin-sleep-tracking, garmin-sleep-score-blog, garmin-sleep-bands, firstbeat-sleep]
+  inputs:
+    state: published
+    says: >-
+      Sleep length; time in light, deep and REM sleep and the pattern between them; stress during sleep from HRV;
+      restlessness; awakenings over 5 minutes and total time awake.
+    sources: [garmin-sleep-tracking, garmin-sleep-score-blog]
+  weights:
+    state: not-published
+    says: Garmin does not say how much length counts against quality, or how the quality parts are weighed.
+    checked: 2026-12-16
+    sources: [garmin-sleep-tracking, garmin-sleep-score-blog]
+  baseline:
+    state: partly
+    says: >-
+      Sleep length is judged against fixed age-based recommendations. The HRV part compares with your normal, but the
+      window is not stated.
+    sources: [garmin-sleep-tracking]
+  version:
+    state: not-published
+    says: No version number or changelog was found.
+    checked: 2026-12-16
+    sources: [garmin-sleep-tracking]
+  validation:
+    state: published
+    says: >-
+      Two outside studies. In army recruits the score tracked self-rated sleep quality moderately (Spearman 0.51); in
+      130 health workers it agreed with self-ratings mainly in the middle of the range, not at the ends.
+    by: independent
+    paid_by: Belgian Ministry of Defence; US National Institutes of Health, in part
+    sources: [decorte-2025, saliba-2026, firstbeat-sleep]
+inputs:
+  - name: Sleep length
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [garmin-sleep-tracking]
+  - name: Time in light, deep and REM sleep
+    task: sleep-stages-night
+    sources: [garmin-sleep-tracking, garmin-sleep-score-blog]
+  - name: Stress during sleep, read from HRV and heart rate
+    type: stress.garmin
+    task: hrv-night
+    sources: [garmin-sleep-tracking, garmin-sleep-score-blog]
+  - name: Awakenings over 5 minutes and total time awake
+    type: sleep.waso
+    task: sleep-wake-night
+    sources: [garmin-sleep-tracking]
+  - name: Restlessness
+    task: null
+    sources: [garmin-sleep-tracking, garmin-sleep-score-blog]
+sources:
+  garmin-sleep-tracking:
+    title: "Garmin: advanced sleep tracking and calculating your sleep score"
+    url: https://www.garmin.com/en-US/garmin-technology/health-science/sleep-tracking/
+  garmin-sleep-score-blog:
+    title: "Garmin: how Garmin watches track your sleep and calculate sleep score"
+    url: https://www.garmin.com/en-US/blog/fitness/how-garmin-watches-track-your-sleep-calculate-sleep-score/
+  garmin-sleep-bands:
+    title: "Garmin: new data on Garmin users' sleep, with the score bands"
+    url: https://www.garmin.com/en-US/blog/fitness/how-well-do-you-sleep-new-data-examines-garmin-users-sleep/
+  firstbeat-sleep:
+    title: "Firstbeat: a sleep analysis method based on heart rate variability (white paper)"
+    url: https://www.firstbeat.com/wp-content/uploads/2019/11/A-Sleep-Analysis-Method-Based-on-Heart-Rate-Variability-071119.pdf
+    year: 2019
+  decorte-2025:
+    title: "Decorte and others: Garmin sleep scores against recruits' own sleep ratings in basic training"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11945558/
+    year: 2025
+  saliba-2026:
+    title: "Saliba and others: three Garmin generations against self-reported sleep length and quality"
+    url: https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.1767216/full
+    year: 2026

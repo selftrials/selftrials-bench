@@ -1,0 +1,31 @@
+id: cadence-walk
+title: Cadence while walking about
+about: Steps a minute, worked out in each minute of an hour of people's ordinary day from a motion sensor on the dominant wrist and another at the hip, then checked against the steps marked by hand from video in the same minute. Watches show cadence on a walk or a run, and step-based intensity minutes rest on it.
+takes: [accel]
+gives: cadence
+measure: cadence
+condition: walk
+at: { kind: windows, width_s: 60, step_s: 60 }
+unit: minute of walking
+status: "Provisional: one dataset of 39 healthy adults, about an hour each, only the minutes they walked."
+metric: { id: mae-steps-min, name: "Mean error, steps a minute", better: lower, about: "The average gap between the method's steps a minute and the video's, over every scored minute of everyone together." }
+also:
+  - { id: within-10-pct, name: "Within 10% of the video", better: higher, about: "The share of scored minutes where the method's cadence is within 10% of the video's. No standard sets a tolerance for cadence; 10% is the mean percent error the CTA-2056 standard allows a step counter (Moore et al. 2020, PMC7855895), borrowed minute by minute." }
+  - { id: bias-steps-min, name: "Bias, steps a minute", better: zero, about: "The mean of the method's cadence less the video's, over every scored minute: below zero, it misses steps." }
+  - { id: loa-low-steps-min, name: "Lower limit of agreement", better: zero, about: "The bias less 1.96 standard deviations of the minute-by-minute differences: 95% of minutes should fall above it." }
+  - { id: loa-high-steps-min, name: "Upper limit of agreement", better: zero, about: "The bias plus 1.96 standard deviations of the minute-by-minute differences: 95% of minutes should fall below it." }
+note: "The true cadence of a minute is the number of steps the authors marked from video in it. A minute is scored only when that is 60 or more, where the slow-walking band begins in Tudor-Locke and colleagues' cadence bands (Br J Sports Med 2018;52:776, PMC6029645); slower minutes are stepping, not walking, and their cadence means little. Every method answers every whole minute of the recording without being told which minutes were walked, so a walking minute it misses counts against it. The step counters on steps-walk answer by running once over the whole recording, as they do for steps, and counting the steps they found in each minute, so nothing is cut at a minute's edge. The wrist is ranked and the hip is scored beside it on the same minutes."
+listed:
+  - id: mobilise-d-tvs
+    title: "Mobilise-D Technical Validation Study"
+    url: https://zenodo.org/records/13987963
+    licence: { name: CC BY-NC-ND 4.0, url: https://creativecommons.org/licenses/by-nc-nd/4.0/ }
+    people: 108
+    held: false
+    why: "Non-commercial, no derivatives. 108 people in six patient groups wore a lower-back sensor in daily life beside a multi-sensor reference; cadence is one of its outcomes. It is listed and never held."
+datasets:
+  - id: oxwalk-2022
+    people: 33
+    devices: [axivity-ax3, axivity-ax3-hip]
+    reference: Steps marked by hand from video recorded at the same time, counted in each whole minute from the start of the wrist's recording, while each person wore Axivity AX3 sensors on the dominant wrist and hip.
+    split: { kind: all, note: "Every person with a minute of walking is scored, on every such minute, from the wrist at 100 a second and again from the hip, which the authors synchronised with the wrist. The wrist is ranked. The stepcount package's models were trained on this dataset, so a run of it here would carry that warning." }

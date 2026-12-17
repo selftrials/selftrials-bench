@@ -1,0 +1,29 @@
+id: kraepelin
+title: Pebble step counter and sleep tracking (Kraepelin, PebbleOS)
+about: "The activity code of the Pebble watches, now in the open PebbleOS that Core Devices carries on. Its step counter cuts 25-a-second acceleration into 5-second stretches, takes each axis's frequency spectrum, sets the arm's swing apart from the foot's strike with fixed rules, and turns the stepping frequency into the stretch's steps. Its sleep tracking weights each minute's movement (vector magnitude counts) with the minutes around it; a run of low minutes of at least an hour becomes a sleep session, and a session ends when movement stays high. It began as Project Kraepelin from Stanford's wearables lab."
+repo: https://github.com/coredevices/PebbleOS
+commit: "6d0f7ad8933db0aaa73ebbeedd6f7a600fe9484d"
+licence: "MIT (lib/kraepelin/kraepelin.c), Apache-2.0 (the rest of the repository)"
+measures:
+  steps: {call: "adapter:steps", form: view}
+  sleep-wake: {call: "adapter:sleep_wake", form: simple}
+  cadence: {call: "adapter:cadence", form: view}
+entry: py/bench/adapters/kraepelin.py
+install: archive
+build:
+  - "echo '#include <stdlib.h>' > kstubs.c"
+  - "echo 'void util_assertion_failed(const char *f, int l) { abort(); }' >> kstubs.c"
+  - "echo 'void util_log(const char *f, int l, const char *s) {}' >> kstubs.c"
+  - "echo '#define ckd_add(r, a, b) __builtin_add_overflow((a), (b), (r))' > stdckdint.h"
+  - "echo '#define ckd_sub(r, a, b) __builtin_sub_overflow((a), (b), (r))' >> stdckdint.h"
+  - "echo '#define ckd_mul(r, a, b) __builtin_mul_overflow((a), (b), (r))' >> stdckdint.h"
+  - "gcc -std=gnu2x -include stdbool.h -include stddef.h -include assert.h -Dnullptr=NULL -O2 -shared -fPIC -I. -Iinclude -o kraepelin.so lib/kraepelin/kraepelin.c lib/util/trig.c lib/util/math_fixed.c lib/util/math.c kstubs.c"
+keep: [kraepelin.so]
+counts: "No counts. PebbleOS's lib/kraepelin/kraepelin.c is compiled into a shared library with the three files of lib/util it calls; the two firmware hooks it needs, a failed check and a log line, are stubbed (a failed check stops the run). The code is written for C23 and Debian 12's GCC 12 predates it, so bool, nullptr and static_assert come in from the standard headers and stdckdint.h is three one-line macros over GCC's own overflow checks. Raw acceleration in g is put on an even grid at 25 a second by straight-line interpolation, as the watch samples, in thousandths of g as 16-bit numbers, and goes to pbl_kraepelin_analyze_samples() one second at a time with its default settings, as the firmware feeds it. The steps are the sum of what it returns over the task's span, with the last part-stretch finished. For cadence the whole recording goes through once, and each minute's steps a minute are what it returned in the seconds inside that minute; it reports a 5-second stretch's steps when the stretch ends, so a few may land in the next minute. For sleep, at every whole minute its pbl_kraepelin_minute_stats() go to pbl_kraepelin_activities_update() with that minute's steps, as the firmware's minute handler does, with its default settings, no calories or distance, and the watch never marked as off the wrist. The data carry no clock time, so the lab recording is placed at 22:00. The sleep sessions it reports, after its own corrections, are kept, and a 30-second stretch is called asleep when its middle falls inside one."
+env:
+  python: "3.12"
+  apt: [gcc, libc6-dev]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing it learns; its thresholds were set by Pebble and the Stanford wearables lab on their own recordings, not this dataset"]
+reported: []

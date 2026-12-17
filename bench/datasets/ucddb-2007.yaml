@@ -1,0 +1,90 @@
+id: ucddb-2007
+title: "UCDDB: St. Vincent's University Hospital / University College Dublin Sleep Apnea Database"
+url: https://physionet.org/content/ucddb/1.0.0/
+doi: 10.13026/C26C7D
+licence: { name: Open Data Commons Attribution License v1.0, url: https://opendatacommons.org/licenses/by/1-0/ }
+access: open
+cite: "St. Vincent's University Hospital / University College Dublin Sleep Apnea Database (version 1.0.0). PhysioNet, 2007, revised 2011. https://doi.org/10.13026/C26C7D. Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 2000;101(23):e215-e220."
+version: "PhysioNet 1.0.0 (published 2007-10-09, revised 2011-09-01)"
+download: https://physionet.org/files/ucddb/1.0.0/
+sums: SHA256SUMS.txt
+# The 25 polysomnogram EDFs (about 30 MB each) are fetched by the converter, read for SpO2 and removed; the Holter
+# lifecards are not pinned. The event and stage files and the subject table are held.
+digest: "sha256:134df80418e7ebe887ca1ef05959260d14b50cd6082c526dda1192fa0f371d1a"
+files:
+  - { path: SubjectDetails.xls, url: "https://physionet.org/files/ucddb/1.0.0/SubjectDetails.xls", sha256: "6229a4ceb2f25d3c785f43d1ec4534c3ef80d1fbdcf4900c6ee78d48e8ef9baf", bytes: 11264 }
+  - { path: ucddb002_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb002_respevt.txt", sha256: "b09fc54b1af57ba5eff3fc647fd25f6b9c5029b269477a2de877fde3659f82a4", bytes: 9960 }
+  - { path: ucddb002_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb002_stage.txt", sha256: "9b05084ffce64a2f406df42ca9b2ccb0766bdecdd20771ece2a1e4ba686d5b6c", bytes: 2244 }
+  - { path: ucddb003_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb003_respevt.txt", sha256: "82c214b736bb51b4207ec59e9abf2e2f2daeb19f54d905ba5a949981f2b8f689", bytes: 24448 }
+  - { path: ucddb003_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb003_stage.txt", sha256: "b4d88653c8c4729ed900a6932604cd52fd93b672c9134dc47a506eb7fb98f972", bytes: 2646 }
+  - { path: ucddb005_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb005_respevt.txt", sha256: "fdd5b9ac845bdc19e29c823cbdc26ef8a32f24a4c118e76cdadb88b4069dc11b", bytes: 4624 }
+  - { path: ucddb005_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb005_stage.txt", sha256: "6cc369ba021a60dafb3bb5d72a45e45cdfddef255e35ecd45b6b83b05b15bed5", bytes: 2478 }
+  - { path: ucddb006_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb006_respevt.txt", sha256: "f8ae6734833de278e384e22efc540e05b96325a8e4a5f19e05c95e2c41a7d370", bytes: 17328 }
+  - { path: ucddb006_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb006_stage.txt", sha256: "817ff5728b6f10aa5b277aea612123d30b80249aa2fd9e776d3b80f29f38a51c", bytes: 2424 }
+  - { path: ucddb007_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb007_respevt.txt", sha256: "080ba9e0e45cdc996afe6b66356eddc3f2b8f3df152a8259f2dcbb7b7c5b2a23", bytes: 6004 }
+  - { path: ucddb007_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb007_stage.txt", sha256: "d1f4ef1c133916f245c90a21dff4df88a10e91ac87849558fce0c8c398741e18", bytes: 2439 }
+  - { path: ucddb008_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb008_respevt.txt", sha256: "1558cd7e42a36f06320c610d1a6bbe00915552f03d34eea8f74766b07bbb7cc2", bytes: 1764 }
+  - { path: ucddb008_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb008_stage.txt", sha256: "3985696b81720fb6ce6b10f93c53a14e574d62c504c6b96b3de23ea065024ac3", bytes: 2304 }
+  - { path: ucddb009_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb009_respevt.txt", sha256: "3ce3be5198ce1c1f6b31e62840799128b0886be3222dc385695fc06b0fa7db88", bytes: 6228 }
+  - { path: ucddb009_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb009_stage.txt", sha256: "f49308812645c45ea589ff31a25a5ecbf12bd5c99fc4639452a89a63bf9e3e78", bytes: 2775 }
+  - { path: ucddb010_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb010_respevt.txt", sha256: "bddcb88899c078f4fd3a8b74a8ad33b730cb7ada74ebd095beeebf746b85dc65", bytes: 18512 }
+  - { path: ucddb010_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb010_stage.txt", sha256: "8cfcf4d02260b9aec57f1d04983c44e9fad07ae2598781251a8debbaa2683802", bytes: 2721 }
+  - { path: ucddb011_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb011_respevt.txt", sha256: "9b30ae722451628c62f540da6b42ebb288b3c6dcf0cb74c47b4c83e5bdad438e", bytes: 2896 }
+  - { path: ucddb011_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb011_stage.txt", sha256: "1072a72f3182d407f2c9cfbb302aa4ea46a63be63e7e0983eb7bb88b549ef173", bytes: 2700 }
+  - { path: ucddb012_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb012_respevt.txt", sha256: "e781748b311e6cddfe8282d1e32909f22a0b562e569be19047fba2e9ea3a7b49", bytes: 12072 }
+  - { path: ucddb012_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb012_stage.txt", sha256: "82676afa16e9d6bcaa496c5731b6c286fedf102d64253659e31e6590dac4127e", bytes: 2592 }
+  - { path: ucddb013_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb013_respevt.txt", sha256: "0fcc583a6d8781b81231ddec9f14ee5ec62dac953f7135ce1292bddd21c9c934", bytes: 5228 }
+  - { path: ucddb013_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb013_stage.txt", sha256: "7d4511d09e1c43f4315c3e9ef49ecd0720e53cfec5f0f7fe42ebcb1f2d3f3a58", bytes: 2433 }
+  - { path: ucddb014_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb014_respevt.txt", sha256: "6937493dcbb2c7594989a9e9bdfcd853ba1df614c339219102b95fe6fedda475", bytes: 14136 }
+  - { path: ucddb014_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb014_stage.txt", sha256: "d802825de7000ab5069e2b4d5a307a55ebced8e12ef986ef36d15141eaee5766", bytes: 2322 }
+  - { path: ucddb015_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb015_respevt.txt", sha256: "8b29566c5d566ff792e3ebb31854ec1f0ac1f3ae6bb0b737f7299da3538e2afe", bytes: 3132 }
+  - { path: ucddb015_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb015_stage.txt", sha256: "7a4c62f65075e98be02eb09ce24e12481b5faadc93c06d774527928fa443f45e", bytes: 2748 }
+  - { path: ucddb017_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb017_respevt.txt", sha256: "9f20ad8814ebb308536eb9671ef44c0b2786f4df99bcb87dd8d84704cecf5549", bytes: 5544 }
+  - { path: ucddb017_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb017_stage.txt", sha256: "eb07ffee7afdc8671459751fabf43b6461ccbb6c51bddbddab251320c4ac214c", bytes: 2367 }
+  - { path: ucddb018_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb018_respevt.txt", sha256: "368d11814eeb293fb5da83db7a57225408ff8186fdf9fda6ae1aaff55b5d93e0", bytes: 916 }
+  - { path: ucddb018_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb018_stage.txt", sha256: "f5c3e4e81eb3f12321e28a60964ca555a076aa9666204167be1d248b9e51dd18", bytes: 2466 }
+  - { path: ucddb019_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb019_respevt.txt", sha256: "b330c6a2d532a2cb533d59d3c7b2c79bf6423878bae12142c8608fe5ed3484ee", bytes: 8332 }
+  - { path: ucddb019_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb019_stage.txt", sha256: "44395e37f2e500a99f0d899f40b62abbfbc29e4db90f661a74674853807b2719", bytes: 2556 }
+  - { path: ucddb020_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb020_respevt.txt", sha256: "01407f3d7dc7c754c357d57a123063d607c82ec15db1c86f47511ff7f8e53d18", bytes: 5900 }
+  - { path: ucddb020_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb020_stage.txt", sha256: "54b713020c2cc0e4c870e40a8afc0d49015974012276f9a6bd3a0ceb83d68edb", bytes: 2256 }
+  - { path: ucddb021_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb021_respevt.txt", sha256: "11b2382659218b24263b8cad9795a0aecb1c0af7885ff622616f52159695907f", bytes: 6460 }
+  - { path: ucddb021_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb021_stage.txt", sha256: "69cafc3464a33638f300671c0f71909f67ffc7aedd2281538ff5fcfaa31bca0f", bytes: 2739 }
+  - { path: ucddb022_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb022_respevt.txt", sha256: "78fab0e331006a0cc61d7a6e847ddddb0c1150836c8e483c56f34e465a90fbce", bytes: 2500 }
+  - { path: ucddb022_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb022_stage.txt", sha256: "d595c42804a1427480c4d46e1b0c74efd6db4bfcd20ea31e600d36e7c00dbe12", bytes: 2361 }
+  - { path: ucddb023_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb023_respevt.txt", sha256: "7552c3ffc159bfdb5a0130bcc53f46308cb64cc6be5ebaad85a57f57760089d1", bytes: 15180 }
+  - { path: ucddb023_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb023_stage.txt", sha256: "09d1d79d0a1878a50728e16ea081ff63315bc5bfe87e4baecb4af620115557e8", bytes: 2583 }
+  - { path: ucddb024_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb024_respevt.txt", sha256: "5dad5c6f8ae75ec1a4b2d5b39417ec24c99707ac4173b2334ea12847f6378a20", bytes: 12320 }
+  - { path: ucddb024_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb024_stage.txt", sha256: "c7cac9c64dc50eb309c28534a5a3dc6811c63734001bea7ca270ce4f2c02a6b4", bytes: 2724 }
+  - { path: ucddb025_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb025_respevt.txt", sha256: "c4d48ab8fe89c6dc80aaba251ec0c3960478f3c7381bee8523a2db30c9b8e0bd", bytes: 34232 }
+  - { path: ucddb025_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb025_stage.txt", sha256: "ca32a293a2d65a529dc66a3b8aef8fddf7020851c24c4a3a241d2e2a6a833011", bytes: 2133 }
+  - { path: ucddb026_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb026_respevt.txt", sha256: "7ebd36dbfaf0f1773d35cc9877eff1d81e7ad58cc057143770b521fee3e46e10", bytes: 6852 }
+  - { path: ucddb026_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb026_stage.txt", sha256: "6960054b00a800b443f064a139be3835c6913317adc4fc8642167f995ad83a9b", bytes: 2514 }
+  - { path: ucddb027_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb027_respevt.txt", sha256: "428f1cb9d0fb9d2e163702d3f9981adf2eef171cdc4546b991cda64997ea6753", bytes: 32476 }
+  - { path: ucddb027_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb027_stage.txt", sha256: "efdcefd962b8c53e0515916ff60190980d12709a4f9f66586ce8935ef41f03f9", bytes: 2679 }
+  - { path: ucddb028_respevt.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb028_respevt.txt", sha256: "720114f0d35a6063fa8aaadfea4cc46a221cf943ba956f9d48938368eee46f8b", bytes: 15552 }
+  - { path: ucddb028_stage.txt, url: "https://physionet.org/files/ucddb/1.0.0/ucddb028_stage.txt", sha256: "8211a304ff705912c5250b6ccc2f99ace16de58fd7715164e937100dce6075cf", bytes: 2163 }
+  - { path: ucddb002.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb002.rec", sha256: "4c0d875242cbf7a9053384e711f7997b1053991e49925cfda1bc70ac37015d36", bytes: 28765440, after: convert }
+  - { path: ucddb003.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb003.rec", sha256: "0a71fc60275c78d3917730cc23c2b87d81b44373945121530bd866b00542c406", bytes: 33895680, after: convert }
+  - { path: ucddb005.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb005.rec", sha256: "82e857b363faf7ae88c8019696e595acff01d645069c9c686e01302c44d581c6", bytes: 31745280, after: convert }
+  - { path: ucddb006.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb006.rec", sha256: "c91075cf48306eeed6c28aa651d3f0799a1d69b7cd1364bac5ac81302522a34e", bytes: 31065600, after: convert }
+  - { path: ucddb007.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb007.rec", sha256: "4de49063f3ed9680e9c06faee726e0c04df21e125ce738e20d6fdb147fb77d9d", bytes: 31242240, after: convert }
+  - { path: ucddb008.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb008.rec", sha256: "bf03f4dbaf22f1773e7d51e5b82f93b8e3ca4c7ed6bd1a38f9b03a80342cbd73", bytes: 29496320, after: convert }
+  - { path: ucddb009.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb009.rec", sha256: "cb968bdd1e50c45aa3ace3df2f0a71c0946dff2390233799de6ee2b1c9de722d", bytes: 35535360, after: convert }
+  - { path: ucddb010.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb010.rec", sha256: "c3dcbd61ae949c06aebdac4d7ed71162785cd2a872e7cd6752c7b4338310d4f8", bytes: 34833920, after: convert }
+  - { path: ucddb011.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb011.rec", sha256: "0a944f60400e5cb10ecefc5ea976fd5fb66d059d018e47dd38e78273819955af", bytes: 41522432, after: convert }
+  - { path: ucddb012.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb012.rec", sha256: "9ef2cf0d0415260bebda169149c950f9dd5f6fbf907311df91db860a5ec7142c", bytes: 33208320, after: convert }
+  - { path: ucddb013.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb013.rec", sha256: "e04cbc226c987da7bd85adf0c1523275ae363ebdd59fa0547f5461e7e2e4d541", bytes: 31150080, after: convert }
+  - { path: ucddb014.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb014.rec", sha256: "183624b4ddb1a51cab471095c0bddcdb3adb64198ac5194169d161118026ae7e", bytes: 29749760, after: convert }
+  - { path: ucddb015.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb015.rec", sha256: "4855cfec0e872870630ceca56abc41e42ecaecda094e9161fa762b4e1c53a7d2", bytes: 35188480, after: convert }
+  - { path: ucddb017.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb017.rec", sha256: "a9353ccf6e5af161c82de614690ab2536db099897e3189e5f2b19d34bd284f41", bytes: 30319360, after: convert }
+  - { path: ucddb018.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb018.rec", sha256: "cff47b159ede7d4f1c7ad5f09be8df771ae11d69c5fb89f75652c24f1c4018cc", bytes: 31600640, after: convert }
+  - { path: ucddb019.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb019.rec", sha256: "54f1382148ec5fc5ae0d8f7c4b8581a5b10f5d4a7cf76e41c77aafc031982819", bytes: 32737280, after: convert }
+  - { path: ucddb020.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb020.rec", sha256: "8161ccf0df7ac3f596edbb89d8f4a8f5598394531ddc23257eac670ed1ab8d4c", bytes: 28913920, after: convert }
+  - { path: ucddb021.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb021.rec", sha256: "ffded28138109808a0a2f0c22760c9de10ad0bd2bb6637ed5710adf9111cbbbc", bytes: 35087360, after: convert }
+  - { path: ucddb022.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb022.rec", sha256: "1296577f17e4be390ef92ad6156e4b7a356e1e9ebaa8b2fe38581bee0ee5dd9e", bytes: 30263040, after: convert }
+  - { path: ucddb023.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb023.rec", sha256: "3a647a7ddf14e480976f34c758988b9d76530523d0abd7ab61e90cfcce7b0f34", bytes: 33091840, after: convert }
+  - { path: ucddb024.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb024.rec", sha256: "6d68c1d7dcc94c6d50d4d39470d54ce6e30ca95fcbe48bde540c9ad41948a9f3", bytes: 34883840, after: convert }
+  - { path: ucddb025.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb025.rec", sha256: "776507da0752e40245cb7eb5d38ae356047de4b3fe1df4f37eac100ec8987f9b", bytes: 27331840, after: convert }
+  - { path: ucddb026.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb026.rec", sha256: "68defbd83b1961b41307f7240b274e5c9220b770d5370a38c3438c1cf931e5a2", bytes: 32208640, after: convert }
+  - { path: ucddb027.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb027.rec", sha256: "5060640f2cbb46eb6c773c72ca98915dda68d0b6fb4927d1ea2d8196d2e4e204", bytes: 34296320, after: convert }
+  - { path: ucddb028.rec, url: "https://physionet.org/files/ucddb/1.0.0/ucddb028.rec", sha256: "e778099ca7a36910d6e62fc959e87fcd25813b450e2d600b891f5f365f23bb31", bytes: 27728640, after: convert }

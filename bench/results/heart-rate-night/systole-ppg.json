@@ -1,0 +1,56 @@
+{
+  "task": "heart-rate-night",
+  "algorithm": {
+    "id": "systole-ppg",
+    "repo": "https://github.com/embodied-computation-group/systole",
+    "commit": "ebfcb0d5230727f2b34df9169cd8c05478280404"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T03:10:53Z",
+  "seconds": 28,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:71a51fd968a6927b30bcec10db55366f58727819a33ca4b6e2acb3cb1117364c"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 4525,
+      "metrics": {
+        "mae-bpm": {
+          "value": 5.5359,
+          "low": 3.3271,
+          "high": 7.8693
+        },
+        "within-5-bpm": {
+          "value": 0.6915,
+          "low": 0.5839,
+          "high": 0.7962
+        },
+        "within-10-bpm": {
+          "value": 0.8141,
+          "low": 0.7229,
+          "high": 0.9008
+        },
+        "bias-bpm": {
+          "value": -3.0607,
+          "low": -5.8821,
+          "high": -0.1038
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "task": "af-ppg",
+  "algorithm": {
+    "id": "deepbeat",
+    "repo": "https://github.com/AshleyLab/deepbeat",
+    "commit": "f54004a80eaca99460d1e171c8ec203e182dacb9"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T15:43:43Z",
+  "seconds": 12,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:f691b0cd8dbf86b971a4641b19060b55b55f354241a31c9d59d058711860647f"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "mimic-perform-af-2022",
+      "digest": "sha256:bbe80845862830c3e6b9d325d27e0e6398358b7481200c9587b5fa0df69f2fb2",
+      "people": 35,
+      "total": 35,
+      "missed": [],
+      "units": 1391,
+      "metrics": {
+        "af-balanced-accuracy": {
+          "value": 0.8777,
+          "low": 0.8089,
+          "high": 0.9367
+        },
+        "af-sensitivity": {
+          "value": 0.8311,
+          "low": 0.7224,
+          "high": 0.9249
+        },
+        "af-specificity": {
+          "value": 0.9242,
+          "low": 0.828,
+          "high": 0.9905
+        },
+        "af-f1": {
+          "value": 0.8774,
+          "low": 0.797,
+          "high": 0.9371
+        },
+        "af-precision": {
+          "value": 0.9292,
+          "low": 0.8294,
+          "high": 0.9922
+        },
+        "af-episodes-found": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "af-episode-precision": {
+          "value": 0.7383,
+          "low": 0.5074,
+          "high": 0.9403
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "finger"
+    }
+  ]
+}

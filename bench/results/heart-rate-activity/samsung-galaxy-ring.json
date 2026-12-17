@@ -1,0 +1,43 @@
+{
+  "task": "heart-rate-activity",
+  "device": {
+    "id": "samsung-galaxy-ring"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T09:30:06Z",
+  "seconds": 0,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "healthring-study1-2026",
+      "digest": "sha256:5ba53f7dc629674d53163c586d83b4b3b11a247cf84b899fbac6cf9539f6fbdf",
+      "people": 26,
+      "total": 26,
+      "missed": [],
+      "units": 112,
+      "metrics": {
+        "mae-bpm": {
+          "value": 11.9657,
+          "low": 9.5565,
+          "high": 14.2252
+        },
+        "within-10-bpm": {
+          "value": 0.7679,
+          "low": 0.7179,
+          "high": 0.8246
+        }
+      },
+      "placement": "finger"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+id: hrv-night
+title: Heart rate variability through the night from the wrist
+about: Heart rate variability, as RMSSD, is worked out in each five minutes of a night in a sleep lab from what a band on the wrist recorded, then checked against the same number from the sleep lab's own ECG. Oura's and WHOOP's nightly HRV are built from five-minute RMSSD values like these.
+takes: [ppg, beats]
+gives: hrv
+measure: hrv
+condition: night
+at: { kind: windows, width_s: 300, step_s: 300 }
+unit: five minutes of the night
+status: "Provisional: one dataset of 13 people, one night each."
+metric: { id: mae-ms, name: "Mean error, milliseconds", better: lower, about: "The average gap in milliseconds between the algorithm's RMSSD and the ECG's, over every scored five minutes of every night together." }
+also:
+  - { id: night-mae-ms, name: "Nightly HRV, mean error in milliseconds", better: lower, about: "Each night's mean of its five-minute RMSSD values, as Oura reports nightly HRV, set against the ECG's, and the gap averaged over nights." }
+  - { id: within-10-pct, name: "Within 10% of the ECG", better: higher, about: "The share of scored five minutes where the algorithm's RMSSD is within 10% of the ECG's. No standard sets a tolerance for RMSSD; 10% mirrors the relative arm heart rate monitors are held to." }
+  - { id: answered, name: "Five minutes answered", better: higher, about: "The share of scored five minutes the algorithm gave an RMSSD for. A band that misses beats leaves some unanswered, and those count against the within-10% share." }
+note: AAUWSS is the only open night of a wrist band's light signal and its own beat intervals beside a sleep lab's ECG, and it has 13 people, so every figure here is provisional. RMSSD is the root mean square of the differences between neighbouring beat intervals (Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology, 1996). The true value comes from the R-peaks NeuroKit2 finds in the ECG, counting only neighbours that are both normal (300 to 2000 ms, within 20% of the five minutes' median); five minutes in which under 95% of the intervals are normal, or with a gap in the ECG or the band's signal, are not scored. Each night's mean of its five-minute values is Oura's nightly HRV rule; the reference's nightly values by Oura's rule and over the whole night are in the dataset's reference notes. Methods that read the E4's own beat intervals score what the band found; methods that read its blood volume pulse find their own beats. The band's clock and the lab's drift apart by up to 40 seconds over a night, so the band's timestamps are first lined up with the lab's by where its beats fall against the ECG's.
+listed:
+  - id: dreamt
+    title: "DREAMT: Dataset for Real-time sleep stage EstimAtion using Multisensor wearable Technology"
+    url: https://physionet.org/content/dreamt/
+    licence: { name: PhysioNet Restricted Health Data License 1.5.0, url: https://physionet.org/content/dreamt/view-license/2.2.0/ }
+    people: 100
+    held: false
+    why: Restricted. Only registered users who sign PhysioNet's data use agreement may download it, so it is listed and never held.
+datasets:
+  - id: aauwss-2025
+    people: 13
+    reference: "RMSSD worked out by selftrials from the sleep lab's ECG (a Nox A1, 200 a second): R-peaks found by NeuroKit2's own detector, then RMSSD over normal neighbouring intervals in each five minutes from the first scored stretch of the night."
+    split: { kind: all, note: "Every person is scored; nothing here is trained. The rule for normal intervals and for leaving five minutes out was fixed before any score was seen. Subjects 12 and 13's sleep lab recorder restarted in the night; the minutes it was off are not scored. The archive is read in place and never unpacked; its pickled copies of the signals are pinned and never opened." }

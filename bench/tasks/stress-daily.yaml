@@ -1,0 +1,34 @@
+id: stress-daily
+title: A day's stress score against how stressed people said they felt
+about: "Fitbit, Garmin, Samsung and WHOOP sell a daily stress score. No day has a true stress level to check it against, so here a day's score is set beside what the person said through that same day: several times a day a short check-in asked how they felt, and one answer was tense or anxious. Within each person, does the score run higher on the days they more often said tense?"
+takes: [daily]
+gives: stress
+measure: stress
+condition: free-living
+unit: one day on which the person answered at least one check-in
+status: "Provisional and never ranked: agreement with a feeling is not accuracy, and one dataset of 2021 Fitbit Sense wearers holds it. LifeSnaps keeps no light or skin-conductance signal, so no open method can run on it yet; only Fitbit's own score is shown."
+metric: { id: rating-spearman, name: "Follows the person's own check-ins", better: higher, about: "For each person, the rank correlation (Spearman) between the day's stress answer and the share of that day's check-ins they answered tense or anxious, then the mean over people. A person needs three answered days, and shares that are not all the same." }
+also:
+  - { id: answered, name: Share of days answered, better: higher, about: "The share of days with a check-in on which the method or device gave a stress answer. A day it leaves out counts in neither figure." }
+note: "Only the order within one person counts, so a method's scale and each person's own level do not matter. Fitbit's Stress Management Score runs 1 to 100 with higher meaning fewer signs of stress, so it is read as 100 less the score; a 0 is read as no score that day. A day is a calendar day as the dataset dates it, in the person's own time. The figures are means over people, with 95% intervals from resampling people. Agreement is shown and never ranked: a score can follow what people say for reasons that are not stress, such as poor sleep."
+datasets:
+  - id: lifesnaps-2022
+    people: 63
+    at: given
+    reference: "LifeSnaps' Context and Mood check-in, sent three times a day (about 10:00, 15:00 and 20:00) on the participant's phone: one of seven words for how they feel right now (alert, happy, neutral, rested or relaxed, sad, tense or anxious, tired). Each day's reference is the share of that day's answered check-ins that said tense or anxious."
+    split: { kind: all, note: "Every person with a day of answered check-ins is scored; nothing here is trained by the bench. 71 adults in Greece, Cyprus, Italy and Sweden wore a Fitbit Sense for about four months in 2021 or late 2021 to early 2022, in two rounds. The dataset gives each check-in's hour and date but no time zone." }
+    device: fitbit-sense
+# Layer 4 of the composite card for fitbit-stress-management (design/bench-coverage-plan.md section 5), fixed in git before
+# any figure was worked out; scored by `selftrials-bench usefulness stress-daily`.
+usefulness:
+  card: fitbit-stress-management
+  dataset: lifesnaps-2022
+  registered: 2026-12-16
+  question: "Does a day's Fitbit stress score foretell whether the person feels tense the next morning better than a one-line open baseline?"
+  outcome: "Tense the next morning: for a day D, 1 if the person's first answered check-in on day D+1 that is stamped before 13:00 says tense or anxious, 0 if it says any other word. A day with no such check-in is not scored."
+  score: "100 less Fitbit's Stress Management Score for day D, so higher means more stress; a 0 is no score."
+  baseline: { id: resting-hr, name: Resting heart rate, rule: "Fitbit's resting heart rate for day D: the higher, the more stress.", about: "One line, open, on one of the score's own inputs: it asks whether the score's ten or more factors add anything to the plainest of them." }
+  also: { id: yesterday, name: "Yesterday's own answers", rule: "The share of day D's answered check-ins that said tense or anxious.", about: "Asking the person instead of the watch. Scored only on days with a check-in on day D, so on fewer days than the main comparison." }
+  days: "A day is scored only where the score, the baseline and the outcome all exist, so both are judged on the same days; the yesterday comparison also needs a check-in answered on day D."
+  metric: "Within each person, the chance that a day followed by a tense morning has a higher answer than a day followed by a calm one (ties count half), then the mean over people who have at least one of each. 0.5 is a coin toss."
+  rule: "The score is better than the baseline only if the 95% interval of the paired difference (score less baseline, over the same people, 2000 resamples of people, seed 20261206) lies wholly above 0, worse if wholly below, and otherwise no clear difference. The same rule judges the yesterday comparison, reported second."

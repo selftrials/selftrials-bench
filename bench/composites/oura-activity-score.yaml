@@ -1,0 +1,78 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: oura-activity-score
+maker: Oura
+name: Activity Score
+family: activity
+type: activity_score.oura
+open: false
+code: null
+licence: null
+scale: 0 to 100, where 85 and up is Optimal, 70 to 84 Good, 60 to 69 Fair and 59 or below Pay attention
+about: How well you are balancing activity, sitting still and rest, over the day and the past week.
+checked: 2026-12-16
+terms: "Built from Oura's public pages only. Nothing here comes from Oura's API or from an Oura ring, and Oura's own scores are never fitted or imitated."
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Oura calls it the sum of six contributors and gives targets for each, such as under 8 hours inactive a day and
+      2,000 MET minutes of medium to high activity a week. The points each contributor gives are not published.
+    sources: [oura-activity-blog, oura-activity-contributors, oura-activity-score]
+  inputs:
+    state: published
+    says: >-
+      Six contributors: stay active, move every hour, meet daily goals, training frequency, training volume and
+      recovery time, all from the ring's accelerometer.
+    sources: [oura-activity-contributors, oura-activity-score]
+  weights:
+    state: not-published
+    says: No share is given for any of the six contributors.
+    checked: 2026-12-16
+    sources: [oura-activity-blog, oura-activity-contributors]
+  baseline:
+    state: partly
+    says: >-
+      Two contributors look at the past 24 hours and four at the past 7 days, mostly against fixed targets. The daily
+      goal follows your Readiness Score and profile, and steps are compared with your own baseline over a window Oura
+      doesn't give.
+    sources: [oura-activity-contributors, oura-activity-score]
+  version:
+    state: not-published
+    says: No version number or changelog for the score.
+    checked: 2026-12-16
+    sources: [oura-activity-score, oura-activity-contributors, oura-activity-blog]
+  validation:
+    state: not-published
+    says: No test of the score against any outcome was found, from Oura or from anyone else.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [oura-activity-score, oura-activity-blog]
+inputs:
+  - name: Time inactive while awake, and long stretches without moving
+    task: steps-walk
+    sources: [oura-activity-contributors]
+  - name: Medium and high intensity activity in MET minutes, and easy days, over the past week
+    task: steps-walk
+    sources: [oura-activity-contributors, oura-activity-score]
+  - name: Steps
+    type: steps.total
+    task: steps-walk
+    sources: [oura-activity-score]
+  - name: Daily activity goal (set from your Readiness Score, age, height, weight and sex)
+    task: null
+    sources: [oura-activity-contributors]
+sources:
+  oura-activity-contributors:
+    title: "Oura: Activity contributors"
+    url: https://support.ouraring.com/hc/en-us/articles/360055901214
+    year: 2026
+  oura-activity-score:
+    title: "Oura: Activity Score"
+    url: https://support.ouraring.com/hc/en-us/articles/360025577993
+    year: 2026
+  oura-activity-blog:
+    title: "Oura: Your Oura Activity Score"
+    url: https://ouraring.com/blog/activity-score/
+    year: 2026

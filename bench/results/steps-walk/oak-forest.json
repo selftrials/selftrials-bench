@@ -1,0 +1,103 @@
+{
+  "task": "steps-walk",
+  "algorithm": {
+    "id": "oak-forest",
+    "repo": "https://github.com/onnela-lab/forest",
+    "commit": "7ba88ee9597d6bd19344c2487a3d1427b35aebf7"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T09:03:49Z",
+  "seconds": 55,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:00bf49a7f9c7989c94fb08800abf5bf47da2979a8226620c2dff1752390f4b07"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "oxwalk-2022",
+      "device": "axivity-ax3",
+      "digest": "sha256:67533955d2666670de378067f4a79761464b480a3d1cb8cd3c6f59f8f8cba188",
+      "people": 39,
+      "total": 39,
+      "missed": [],
+      "units": 39,
+      "metrics": {
+        "mape": {
+          "value": 66.8003,
+          "low": 38.335,
+          "high": 99.8358
+        },
+        "mae-steps": {
+          "value": 318.5385,
+          "low": 241.5571,
+          "high": 403.8551
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "placement": {
+          "wrist": {
+            "device": "axivity-ax3",
+            "people": 39,
+            "total": 39,
+            "missed": [],
+            "metrics": {
+              "mape": {
+                "value": 66.8003,
+                "low": 38.335,
+                "high": 99.8358
+              },
+              "mae-steps": {
+                "value": 318.5385,
+                "low": 241.5571,
+                "high": 403.8551
+              }
+            }
+          },
+          "hip": {
+            "device": "axivity-ax3-hip",
+            "people": 39,
+            "total": 39,
+            "missed": [],
+            "metrics": {
+              "mape": {
+                "value": 17.2197,
+                "low": 12.4761,
+                "high": 22.9967
+              },
+              "mae-steps": {
+                "value": 153.8718,
+                "low": 102.7654,
+                "high": 214.259
+              }
+            }
+          },
+          "paired": {
+            "of": "hip - wrist",
+            "people": 39,
+            "metrics": {
+              "mape": {
+                "value": -49.5806,
+                "low": -80.4347,
+                "high": -23.2644
+              },
+              "mae-steps": {
+                "value": -164.6667,
+                "low": -261.4526,
+                "high": -65.7942
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

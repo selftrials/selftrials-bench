@@ -1,0 +1,27 @@
+id: kastelic-2021
+title: Kastelic 2021, three fitness watches in older adults
+url: https://zenodo.org/records/5158551
+licence: { name: Creative Commons Attribution 4.0 International (CC BY 4.0), url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Kastelic K, Dobnik M, Loefler S, Hofer C, Šarabon N. Raw data: Validity of fitness trackers when worn by older adults. Zenodo, 2021. doi:10.5281/zenodo.5158551"
+version: "2021-08-04"
+download: https://zenodo.org/records/5158551/files/
+digest: "sha256:ff6e31e51ac4bf862ecb0ca6b6267f8f58936abe25a5e775ba0e3e1aaeb596e4"
+files:
+  - { path: RawData_ValidityActivityTrackersOlderAdults_2021.xlsx, sha256: "b7aa5b3fd730ecac8cd0844b4075a67bec54d817eee2df66913d7d131aed5ada", bytes: 48838, url: "https://zenodo.org/api/records/5158551/files/RawData_ValidityActivityTrackersOlderAdults_2021.xlsx/content" }
+members:
+  - { path: "[Content_Types].xml", sha256: "212470214b4202012803729cc4eeb53dc31ad8627056ab8a92e1aa178a02b3b2", bytes: 1692 }
+  - { path: _rels/.rels, sha256: "73e5a29f48d5ab979eeda062493bc7e679265c1344ef936978b8becec5549497", bytes: 588 }
+  - { path: docProps/app.xml, sha256: "35c23e17cdeb1224bb7c23d6d03911a03f746b4b2841424a05fce4c2f8065f55", bytes: 932 }
+  - { path: docProps/core.xml, sha256: "25968d514758d098d7fef4b55aa3668065b3dbbb7d8f0a3806c2f2228746aa6b", bytes: 601 }
+  - { path: xl/_rels/workbook.xml.rels, sha256: "8f93a84f1a2d32c5c35b83fd71c820105b7e35b2504118f0c52190c52f8dc3ab", bytes: 1121 }
+  - { path: xl/printerSettings/printerSettings1.bin, sha256: "7d6658b28973f9bb3f4090c92f7981158af3a5d0087a55a4ee557370dd638fe6", bytes: 3448 }
+  - { path: xl/sharedStrings.xml, sha256: "0f1ba4c142e9c938132ec282563ebee880bae9a0fb58cdc279b0f40ef9d8f3b6", bytes: 2907 }
+  - { path: xl/styles.xml, sha256: "fbdcb492fd83fafbe7fde229b91913abc3a5f47984c05a363b3d63e1b27ffef9", bytes: 11725 }
+  - { path: xl/theme/theme1.xml, sha256: "e1e6a4424a2433b4de5b133e2a2e81467fa598231e3caf2706fece9e1ba2332a", bytes: 6801 }
+  - { path: xl/workbook.xml, sha256: "5f328ad8cec34ecf2f10019bbb0818a6591c2d961570e4a3c7c5a597606fea4e", bytes: 1414 }
+  - { path: xl/worksheets/_rels/sheet4.xml.rels, sha256: "65cefb6727e21f882eb83bb6c10370afa59aafda7f007f531df0c30026dc4684", bytes: 322 }
+  - { path: xl/worksheets/sheet1.xml, sha256: "6d1933bfaa32c0f5832ee4192e566ea244552d0082ae64c9cc2fc09c03e77785", bytes: 8196 }
+  - { path: xl/worksheets/sheet2.xml, sha256: "bb94437465a1c25f2494edb774a4eea83e7a3f9b6e102d39f7be456cdc9af767", bytes: 17386 }
+  - { path: xl/worksheets/sheet3.xml, sha256: "4305f537386681f1fc404cadf9543302d2751cc13c35bc907953e538845c3561", bytes: 17878 }
+  - { path: xl/worksheets/sheet4.xml, sha256: "3892ca9e51d114e73ecf1d238cf14c855de4edc2bf2a31ae8902b016a76c698a", bytes: 174399 }

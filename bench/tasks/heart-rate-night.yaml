@@ -1,0 +1,29 @@
+id: heart-rate-night
+title: Heart rate through the night from the wrist
+about: Heart rate is worked out minute by minute through a night in a sleep lab from what a band on the wrist recorded, then checked against the heart rate in the sleep lab's own ECG. Overnight heart rate is what the lowest-heart-rate and recovery numbers a wearable shows each morning are built from.
+takes: [ppg, accel]
+gives: heart-rate
+measure: heart-rate
+condition: night
+at: { kind: windows, width_s: 60, step_s: 60 }
+unit: one minute of the night
+status: "Provisional: one dataset of 13 people, one night each."
+metric: { id: mae-bpm, name: "Mean error, beats per minute", better: lower, about: "The average gap in beats per minute between the algorithm's heart rate and the ECG's, over every minute of every night together." }
+also:
+  - { id: within-10-bpm, name: Within 10 beats per minute, better: higher, about: "The share of minutes where the algorithm is within 10 beats per minute of the ECG." }
+  - { id: within-5-bpm, name: Within 5 beats per minute, better: higher, about: "The share of minutes within 5 beats per minute of the ECG, the floor heart rate monitors are held to (ANSI/AAMI EC13)." }
+  - { id: bias-bpm, name: "Mean difference, beats per minute", better: zero, about: "The algorithm's heart rate less the ECG's, averaged over every scored minute: above zero means it reads high." }
+note: AAUWSS is the only open night of a wrist band's light signal and its own heart rate beside a sleep lab's ECG, and it has 13 people, so every figure here is provisional. The open methods read the Empatica E4's blood volume pulse, the band's own filtered mix of its green and red light, 64 a second; it is not the raw light a consumer watch's methods read. Each minute's true heart rate is the mean beat-to-beat heart rate of the R-peaks NeuroKit2 finds in the ECG, by the rule GalaxyPPG's reference uses; a minute with a missed or extra beat, or with a gap in the ECG or the band's signal, is not scored. The E4's own heart rate takes the latest value the band stamped at or before each minute's end. BeliefPPG answers 8-second frames, and each minute takes the mean of the frames inside it. The band's clock and the lab's drift apart by up to 40 seconds over a night, so the band's timestamps are first lined up with the lab's by where its beats fall against the ECG's.
+listed:
+  - id: dreamt
+    title: "DREAMT: Dataset for Real-time sleep stage EstimAtion using Multisensor wearable Technology"
+    url: https://physionet.org/content/dreamt/
+    licence: { name: PhysioNet Restricted Health Data License 1.5.0, url: https://physionet.org/content/dreamt/view-license/2.2.0/ }
+    people: 100
+    held: false
+    why: Restricted. Only registered users who sign PhysioNet's data use agreement may download it, so it is listed and never held.
+datasets:
+  - id: aauwss-2025
+    people: 13
+    reference: "Heart rate worked out by selftrials from the sleep lab's ECG (a Nox A1, 200 a second): R-peaks found by NeuroKit2's own detector, then the mean beat-to-beat heart rate in each minute from the first scored stretch of the night to the end of the last."
+    split: { kind: all, note: "Every person is scored; nothing here is trained. A minute is scored where the ECG and the band's signal both cover it and its beats pass a rule fixed before any score was seen: at least four beats, every interval between 250 and 2000 ms, none more than 30% from the minute's median. Subjects 12 and 13's sleep lab recorder restarted in the night; the minutes it was off are not scored. The archive is read in place and never unpacked; its pickled copies of the signals are pinned and never opened." }

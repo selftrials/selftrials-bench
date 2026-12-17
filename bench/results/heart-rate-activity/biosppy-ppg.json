@@ -1,0 +1,95 @@
+{
+  "task": "heart-rate-activity",
+  "algorithm": {
+    "id": "biosppy-ppg",
+    "repo": "https://github.com/scientisst/BioSPPy",
+    "commit": "c9bb683acec74c49a75c1d7e285df238eba693b7"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T19:12:54Z",
+  "seconds": 30,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:d20c104bd174b146750b40aa49be3cff51d6015df6dc1758c09bf60c0ea0da35"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 64697,
+      "metrics": {
+        "mae-bpm": {
+          "value": 11.7641,
+          "low": 9.6883,
+          "high": 13.9413
+        },
+        "within-10-bpm": {
+          "value": 0.5713,
+          "low": 0.4861,
+          "high": 0.6516
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "galaxyppg-2025",
+      "digest": "sha256:165be0a268150f211206f3537f3ae63d9fd1636c56ddeaae55e5764f862ebd58",
+      "people": 23,
+      "total": 23,
+      "missed": [],
+      "units": 40129,
+      "metrics": {
+        "mae-bpm": {
+          "value": 12.3985,
+          "low": 11.0739,
+          "high": 13.7627
+        },
+        "within-10-bpm": {
+          "value": 0.6027,
+          "low": 0.545,
+          "high": 0.6576
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "ptt-ppg-2022",
+      "digest": "sha256:9388db4cd097f52a14b569c5e60b255ed27a609eb52e177003f0e282eb3a1efd",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 15953,
+      "metrics": {
+        "mae-bpm": {
+          "value": 7.3995,
+          "low": 5.0567,
+          "high": 10.5786
+        },
+        "within-10-bpm": {
+          "value": 0.7599,
+          "low": 0.6621,
+          "high": 0.8415
+        }
+      },
+      "placement": "finger"
+    }
+  ],
+  "failed": [
+    {
+      "id": "healthring-2026",
+      "error": "stopped at the memory limit of 2g",
+      "image": "sha256:d20c104bd174b146750b40aa49be3cff51d6015df6dc1758c09bf60c0ea0da35"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+id: neudorfer-2024
+title: Neudorfer 2024, four consumer heart rate sensors
+url: https://zenodo.org/records/13767292
+doi: 10.5281/zenodo.13767292
+licence: { name: Creative Commons Attribution 4.0 International, url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Neudorfer M, Kumar D, Smeddinck JD, Kulnik ST, Niebauer J, Treff G, Sareban M. Validity of four consumer-grade optical heart rate sensors for assessing volume and intensity distribution of physical activity. Scand J Med Sci Sports 2024;34(11):e14756. https://doi.org/10.1111/sms.14756"
+version: "Zenodo record of 2024-09-16"
+download: https://zenodo.org/records/13767292/files/
+digest: "sha256:698b157a02001738b694a3b8c42423a9386d914e823ecdecadd46278999d7576"
+files:
+  - { path: Garmin.sav, sha256: "6eff3e392f37a605d235cc460c69f20221f58815a6aea61e269262199864c76d", bytes: 158871842 }
+  - { path: Polar_VantageM2.sav, sha256: "a3b04927a0fab5cbbc832a5e509ed468818ff750633d807a9a7a5bd129cf79b7", bytes: 158876274 }
+  - { path: Polar_VeritySense.sav, sha256: "4036fe8a9bd16f9415af7b77dc298ba75f84f27b84a782a2d6e9717bfc7f9bb7", bytes: 158900586 }
+  - { path: Scosche.sav, sha256: "10139902a56ae6fb0cd932a2db209ac6053faf27a9471e2934f7ea38035ff5ce", bytes: 19491882 }

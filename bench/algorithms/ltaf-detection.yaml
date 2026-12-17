@@ -1,0 +1,22 @@
+id: ltaf-detection
+title: "LTAF-detection: Petrėnas's low-complexity AF detector"
+about: "Petrėnas, Marozas and Sörnmo's detector (Computers in Biology and Medicine 2015) looks at eight heartbeats at a time. A three-point median filter takes out single early beats; it then counts how many pairs of the eight intervals differ by more than 30 ms, smooths that count forwards and backwards, and divides it by the smoothed interval length, so fast irregular rhythm scores high. A separate measure catches bigeminy (every other beat early), a regular pattern that would otherwise look irregular, and holds the score down while it is present. Each interval is called AF where the score passes 0.725. This is Ali Tabaraei's MATLAB implementation of the paper, run in Octave."
+repo: https://github.com/tabaraei/LTAF-detection
+commit: "3db1537958397916a83f5bda4afc1b50fe34bb78"
+version: "master of 2024-02-10 (no releases)"
+licence: MIT
+measures:
+  af: {call: "adapter:petrenas", form: view}
+entry: py/bench/adapters/af_rr.py
+install: archive
+keep: [functions]
+fits:
+  signals: [beats]
+counts: "No counts. Each record's beat intervals, in seconds and in the order the device gave them, go whole to the repository's five functions in Octave with the settings its main.m uses, which are the paper's: median_filter, forward_backward_averager (alpha 0.02), irregularity_detector (N 8, gamma 0.03 s), bigeminy_supressor and signal_fusion (delta 2e-4, eta 0.725). Each interval comes back AF or not; a 30-second window is AF where more than half of the intervals closing inside it are, and a window with no interval closing inside it gets no answer. The averager runs forwards and backwards over the whole record, so each call also uses beats after it, as the repository runs it. Octave and its signal package (for medfilt1 and filtfilt) stand in for MATLAB."
+env:
+  python: "3.12"
+  runtime_apt: [octave, octave-signal]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing fitted: its five settings are the paper's, which reports its figures on the MIT-BIH AF database; whether they were tuned there is not stated in the abstract, and the implementation's author tried it on the Long Term AF database"]
+reported: []

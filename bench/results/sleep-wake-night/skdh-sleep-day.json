@@ -1,0 +1,179 @@
+{
+  "task": "sleep-wake-night",
+  "algorithm": {
+    "id": "skdh-sleep-day",
+    "repo": "https://github.com/pfizer-opensource/scikit-digital-health",
+    "commit": "5c65ba36c2cb1993d56a4788e1a8019d9c45b8f2"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T01:37:46Z",
+  "seconds": 51,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:9586c5a916d55d86b9d5514256f727a22331fb8d9216a0a544ab062e408f8220"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "walch-2019",
+      "digest": "sha256:1ad49945f3902dc73ab89edbb68f5b1776ee7a0c8ff2c1bc0c99eff2cb9d7e0f",
+      "people": 31,
+      "total": 31,
+      "missed": [],
+      "units": 25403,
+      "metrics": {
+        "cohen-kappa": {
+          "value": 0.3249,
+          "low": 0.2446,
+          "high": 0.3982
+        },
+        "accuracy": {
+          "value": 0.9288,
+          "low": 0.9138,
+          "high": 0.9427
+        },
+        "sleep-found": {
+          "value": 0.9943,
+          "low": 0.9871,
+          "high": 0.9982
+        },
+        "wake-found": {
+          "value": 0.2256,
+          "low": 0.1594,
+          "high": 0.2972
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "newcastle-2015",
+      "device": "geneactiv-left",
+      "digest": "sha256:e32e4dc500799f3943bc89be73f3f7208e42352968b99b4fcf935b52b8955c5c",
+      "people": 28,
+      "total": 28,
+      "missed": [],
+      "units": 31972,
+      "metrics": {
+        "cohen-kappa": {
+          "value": 0.233,
+          "low": 0.1435,
+          "high": 0.33
+        },
+        "accuracy": {
+          "value": 0.7346,
+          "low": 0.6697,
+          "high": 0.7968
+        },
+        "sleep-found": {
+          "value": 0.9711,
+          "low": 0.9469,
+          "high": 0.9891
+        },
+        "wake-found": {
+          "value": 0.2162,
+          "low": 0.135,
+          "high": 0.303
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "side": {
+          "left": {
+            "device": "geneactiv-left",
+            "people": 28,
+            "total": 28,
+            "missed": [],
+            "metrics": {
+              "cohen-kappa": {
+                "value": 0.233,
+                "low": 0.1435,
+                "high": 0.33
+              },
+              "accuracy": {
+                "value": 0.7346,
+                "low": 0.6697,
+                "high": 0.7968
+              },
+              "sleep-found": {
+                "value": 0.9711,
+                "low": 0.9469,
+                "high": 0.9891
+              },
+              "wake-found": {
+                "value": 0.2162,
+                "low": 0.135,
+                "high": 0.303
+              }
+            }
+          },
+          "right": {
+            "device": "geneactiv-right",
+            "people": 27,
+            "total": 28,
+            "missed": [
+              {
+                "person": "MECSLEEP10",
+                "reason": "no geneactiv-right in the recording"
+              }
+            ],
+            "metrics": {
+              "cohen-kappa": {
+                "value": 0.2816,
+                "low": 0.1507,
+                "high": 0.4122
+              },
+              "accuracy": {
+                "value": 0.7425,
+                "low": 0.6766,
+                "high": 0.8042
+              },
+              "sleep-found": {
+                "value": 0.9626,
+                "low": 0.9287,
+                "high": 0.9854
+              },
+              "wake-found": {
+                "value": 0.2701,
+                "low": 0.142,
+                "high": 0.4087
+              }
+            }
+          },
+          "paired": {
+            "of": "right - left",
+            "people": 27,
+            "metrics": {
+              "cohen-kappa": {
+                "value": 0.0516,
+                "low": -0.0502,
+                "high": 0.1517
+              },
+              "accuracy": {
+                "value": 0.0119,
+                "low": -0.0118,
+                "high": 0.0416
+              },
+              "sleep-found": {
+                "value": -0.0085,
+                "low": -0.0335,
+                "high": 0.0049
+              },
+              "wake-found": {
+                "value": 0.0558,
+                "low": -0.0462,
+                "high": 0.1785
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+id: mitbih-af-1983
+title: "MIT-BIH Atrial Fibrillation Database (AFDB)"
+url: https://physionet.org/content/afdb/1.0.0/
+doi: 10.13026/C2MW2D
+licence: { name: Open Data Commons Attribution License v1.0, url: https://physionet.org/content/afdb/view-license/1.0.0/ }
+access: open
+cite: "Moody GB, Mark RG. A new method for detecting atrial fibrillation using R-R intervals. Computers in Cardiology 1983;10:227-230. Data: MIT-BIH Atrial Fibrillation Database (version 1.0.0), PhysioNet, 2000. https://doi.org/10.13026/C2MW2D. Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 2000;101(23):e215-e220."
+version: "1.0.0"
+download: https://physionet.org/files/afdb/1.0.0/
+sums: SHA256SUMS.txt
+# Only the annotation files and headers are pinned: beats and rhythm labels are all the task reads, and the two-lead
+# ECG (.dat, 23 records) is never fetched. 05091 and 07859 use their corrected beats (.qrsc) in place of the .qrs.
+digest: "sha256:f58593f06b1d591f4bdaf7873173c475a2f3bbd89067ff90ba8cb284c6240f75"
+files:
+  - { path: RECORDS, sha256: "e13b6fd5f66416d7ae26d4dbcee1702d956e24555f892afa244709dd1cd0abcd", bytes: 150 }
+  - { path: 00735.hea, sha256: "0883ded310ad2df6a9932521bd89e384ef8aa60addd0a15e1d62ab747b1efbaf", bytes: 15 }
+  - { path: 00735.atr, sha256: "7af0f263a195c9637cb8e125c697d99484a9e6f79646a599e6f7e443e02d2af1", bytes: 36 }
+  - { path: 00735.qrs, sha256: "73b9d34fa5cbfa2bd44cdb63b82c82d1972a6047ee9289b19c8c2c9e32565575", bytes: 80468 }
+  - { path: 03665.hea, sha256: "543ac7a086afac65cd3e8ee69b544168f1be954669a8d14051f21dc7b8a27e59", bytes: 15 }
+  - { path: 03665.atr, sha256: "cb51f1277383ff111f0485dd9ea0f6db94266a68c50be52385647c1e473614dd", bytes: 204 }
+  - { path: 03665.qrs, sha256: "704eaa5f65494a6d21f9e95a917d24418c73bbd9809eae11b505aa31144ef618", bytes: 105532 }
+  - { path: 04015.hea, sha256: "71bc68d08d79f6e18d6097a039fe5bf8965192ab9456e6458eb7e8d217d97297", bytes: 110 }
+  - { path: 04015.atr, sha256: "ea11d47f1a52422939eadb46c544b1ae42c2111afbe1fd14afd43f4469fa2c8d", bytes: 198 }
+  - { path: 04015.qrs, sha256: "d0f8d5fe5bf6e97412780ea1602446cc4f37c55581ce3d3a3771602ade62f912", bytes: 88012 }
+  - { path: 04043.hea, sha256: "5756b5a8b6613706ad436614ff90a4fd89361072944ac369f1926e4fbfcf9551", bytes: 108 }
+  - { path: 04043.atr, sha256: "098cb44c066d3a662d07810f54c6439cbbbc8229bfc686a73ecccc528a92bde8", bytes: 2318 }
+  - { path: 04043.qrs, sha256: "d8842d655e1a4e79a6d5d3de9bbdcedb9816be4f789adcd209c977044fee741b", bytes: 123832 }
+  - { path: 04048.hea, sha256: "bc6a4149f5a79673d17bb495bfc8c3a34574d8a639076d5f812a68abeeb5ebcd", bytes: 109 }
+  - { path: 04048.atr, sha256: "4fa9fcd2301079fa3c84eb994f5c5629c6e712311e2110aeebbc45cee1232ffb", bytes: 204 }
+  - { path: 04048.qrs, sha256: "e954bd484d6549a7bd2df0687cd9a90c90b7aa9899a1c24ac645a14d4cbc0102", bytes: 79900 }
+  - { path: 04126.hea, sha256: "b8b0a61fe284b2a9e77ff7a41105ffc8e03282691f021b89c9c4682e4eb40ec9", bytes: 107 }
+  - { path: 04126.atr, sha256: "7b21ce5b08bc6e9a53af5dbfa7a98beb57548ae2fb83a4ce6eab2507bd46bcd2", bytes: 204 }
+  - { path: 04126.qrs, sha256: "2946ae430838693d7b3245bee2aa1578fcfd73e80c5b1ece88a847fca673bde7", bytes: 85722 }
+  - { path: 04746.hea, sha256: "7eb1f73b75b6ed6e668b007d6dd9f0645280d5989197a58199edfa7529ffa888", bytes: 109 }
+  - { path: 04746.atr, sha256: "bcd2eab8aabd780cd11ad648caa21234c594c79e65479e5c4d41eaee09c1602a", bytes: 148 }
+  - { path: 04746.qrs, sha256: "3642fede18f51f8d61b79d722f9fb0915e95dc5db983152ad156e4f85a661bc7", bytes: 95748 }
+  - { path: 04908.hea, sha256: "13c190ed1db4376e708a996eee83358bb34f7581d54040c82d2291eb8c116bf5", bytes: 105 }
+  - { path: 04908.atr, sha256: "5589eb55199fad1ea3650426eeda567a519e246299a87c0f4a9e197879c8fee1", bytes: 234 }
+  - { path: 04908.qrs, sha256: "6048186e43cb9f9117d29ab7e926c6d3bfb72788484b3fa77baa2a97244e65c6", bytes: 123522 }
+  - { path: 04936.hea, sha256: "b2d9a89bece090f7ee951512a11d822a686f5417b68425a8e311d646d2b60489", bytes: 99 }
+  - { path: 04936.atr, sha256: "80439512a64d81f2de5f0206fe96937a8dcaef08668566d880720f016bd99ee3", bytes: 1012 }
+  - { path: 04936.qrs, sha256: "9244ed0bbf5983cd9bad98e13866489891ebe220d8220fb151e26512c27e89c5", bytes: 107294 }
+  - { path: 05091.hea, sha256: "e9985ed4f52d7a2f3784437f38f1ec103ef67049be01167b31e3ad839e510423", bytes: 109 }
+  - { path: 05091.atr, sha256: "41a108a914abeac6480e7c3398893b666fa6cdd487b2f47a734fcfd50a5342f1", bytes: 220 }
+  - { path: 05091.qrsc, sha256: "d36cc3f0f030df643ebd1d8686d789803a1029a9bcd9e4945541e960673bcb08", bytes: 73558 }
+  - { path: 05121.hea, sha256: "d42c5038173a42920c955b6a1f55e7c916e0394167be5aab30d06ca23783190e", bytes: 107 }
+  - { path: 05121.atr, sha256: "2e62d1e266ae9bc11a7252d46cf39d18cdd4de0f6224432af1325bba3b2236a7", bytes: 574 }
+  - { path: 05121.qrs, sha256: "9416f8a4120025b893afb228dfac97ba097b383606bf62c1da55161c4ebe0efa", bytes: 99764 }
+  - { path: 05261.hea, sha256: "2869f373344d4dbba2f6d665643276a4f92522cde30917ebe1be2a48c7c05f96", bytes: 110 }
+  - { path: 05261.atr, sha256: "ae7fc9d48b372f6e98be7bb2f07e3bf11d1f1d713e2c8289bf3ca56150743028", bytes: 304 }
+  - { path: 05261.qrs, sha256: "6c9e5ba94ecdea0b073e3af7bcc6ca94dd33b1ffe742871bd708bc4ef42acb8e", bytes: 91070 }
+  - { path: 06426.hea, sha256: "3bfe448da7a850f9dea9f387cd1221b108b53ea9acc949b3dc4ca321d46859bf", bytes: 106 }
+  - { path: 06426.atr, sha256: "4a408b70a9d219319b8134f362926653cbcd7eae1b78e807e373922f1393ab96", bytes: 738 }
+  - { path: 06426.qrs, sha256: "9ffd733a3452b687e581e3d6e3128fec0a0f508bd1af2eb1eb38b536061ba257", bytes: 110312 }
+  - { path: 06453.hea, sha256: "528f8ddb7d7e235ee11a7fe0f3a03ad8bae58550fb6359b15ba899aadcf494f0", bytes: 109 }
+  - { path: 06453.atr, sha256: "acf9d0fee2cdb53a15b8b4532c2baf6c06c48ebd94ecbaa767abe49a4989d75d", bytes: 176 }
+  - { path: 06453.qrs, sha256: "6fc3c0b1b4bcda92277da22724a1864c058082914c5009dd529571bfb9229c3a", bytes: 69676 }
+  - { path: 06995.hea, sha256: "6545947d36e21da7d263ac926f557fa94d71843c6c2138b74b1b128f122e6205", bytes: 106 }
+  - { path: 06995.atr, sha256: "6979f40a5faf89168de9e32077593e01ff8c7c1c63b8481fdcfcee8b653fd6a9", bytes: 156 }
+  - { path: 06995.qrs, sha256: "ece952cdfa6facb2922a7949023220970211bc928cb7893a200f127a208995da", bytes: 110380 }
+  - { path: 07162.hea, sha256: "0160f1ea740acaf0130663a77c2875adbbebd199101918e184b1a92f59e91438", bytes: 107 }
+  - { path: 07162.atr, sha256: "d85aec2198f1becf8e591cdf5b8054ed195f468ecdca1a24fb695bb60d95300d", bytes: 12 }
+  - { path: 07162.qrs, sha256: "6eba56fd5afcacc45b60521042f1c527033ea07e3eb720ee8ec8d21172988554", bytes: 78598 }
+  - { path: 07859.hea, sha256: "7169307bc268d62f54d2f81f6e9b32793a456f8516ea7297f1f1f370e6b54fe0", bytes: 108 }
+  - { path: 07859.atr, sha256: "aba591ee4103ef6203429c73360fca92f1fb085f5f177f01e387beb268eafea5", bytes: 12 }
+  - { path: 07859.qrsc, sha256: "dc3cca346a7eab99b84f8dd968d89ac7b0cade862f7f6a3c94e9cd29391e35c1", bytes: 123786 }
+  - { path: 07879.hea, sha256: "2b58cfc1767d46906eb5bd59a4ae40443af49afbef88c5daca9c0161b9475e76", bytes: 108 }
+  - { path: 07879.atr, sha256: "f2411dda8bb2236deae85423ee1a421621b6d8836ad4e3c22dbf17d437dbf3bf", bytes: 58 }
+  - { path: 07879.qrs, sha256: "0fd9d26d3ccbcf63545eaf6b5acb1b02e685cde6869c77932ec6fec63aab6dab", bytes: 113274 }
+  - { path: 07910.hea, sha256: "3e88b57053aff195ef305691ab441e2dd3fcd391d9551a39f53076ad8fae270e", bytes: 105 }
+  - { path: 07910.atr, sha256: "9fa22639f3c2b49641f3c906f2f7e5ff3f25826e5ef53da53c438f2f8244502e", bytes: 138 }
+  - { path: 07910.qrs, sha256: "aaca86aaf68b8e55328ca3ddaaeb874d9f3b642c9ddd1623f235ef418f982cf8", bytes: 73206 }
+  - { path: 08215.hea, sha256: "2afdc76074948d5eb1d3f3a4d2bfcf37460b5df68595510a8c5b0071060d50a9", bytes: 108 }
+  - { path: 08215.atr, sha256: "f0f184834adb4938928a3c3f71eaebf821c385ec0786d9f135e381a19cb36060", bytes: 54 }
+  - { path: 08215.qrs, sha256: "cf19b38f22ba1e17e867de338af2265d4c1968d07377e4870ac95ba4295d4a6e", bytes: 86714 }
+  - { path: 08219.hea, sha256: "b61a456962eaa4971aa573d92b9a87c5d77fa0af31461b05f1b44f51a03b8fa9", bytes: 107 }
+  - { path: 08219.atr, sha256: "16b4313cce7e5d447d0638b54cf036d5e455a05c33e60632d3b62ccb2c0bc029", bytes: 1100 }
+  - { path: 08219.qrs, sha256: "60c5824ffdda4de98e9b355738e914ce770c87fcf8e728061c440bbb72bbac23", bytes: 118588 }
+  - { path: 08378.hea, sha256: "885a93e92f09f2783852e88d8ab5a2afc3a62826890e94f651099f6f87414c37", bytes: 100 }
+  - { path: 08378.atr, sha256: "27019ff0d5e79b643452050a68d0489cde7e0800f37261d20b250b6d5085a26c", bytes: 226 }
+  - { path: 08378.qrs, sha256: "cb649a97c81c1f760060e1428c5e5cc90fc138a1b6234721aab43aee4b7cf61e", bytes: 91032 }
+  - { path: 08405.hea, sha256: "860b72d8c964c7215916459d9816bd3871eebadee72055b2445770f31bded0dd", bytes: 101 }
+  - { path: 08405.atr, sha256: "a867234797532a4b4b49b84f643567746511c81e995699e512779d13e89dc305", bytes: 52 }
+  - { path: 08405.qrs, sha256: "1c68364f396476468963f060e108c5d2d82e64246a7b31d9cfd109dd63e78495", bytes: 117714 }
+  - { path: 08434.hea, sha256: "b7d83d1e475e678f2ccd0a8fb09f4d02c76e5744686598d40b6dfb789f18df08", bytes: 108 }
+  - { path: 08434.atr, sha256: "820f5a279e62ed4a2f54aaf10da4ba2f7f3f38cdde3080fada9e26d8588e6e89", bytes: 92 }
+  - { path: 08434.qrs, sha256: "982ebe31e5688341e115577bff35d4a2712f9c0bfaaee89a473b0af521626a66", bytes: 79714 }
+  - { path: 08455.hea, sha256: "19ba7f4dd6d9843deb30f693effc980a764f9c2e25ce4a4283be9dc7cbbc6be0", bytes: 99 }
+  - { path: 08455.atr, sha256: "6fe48479ebe68d7da0f4577e5e4931c54212cd2d0d82d09afd14f010f621f663", bytes: 52 }
+  - { path: 08455.qrs, sha256: "18be95753d6f399a648df0fa3710971eff3bd8277d3527ea92528c125a604be0", bytes: 119106 }

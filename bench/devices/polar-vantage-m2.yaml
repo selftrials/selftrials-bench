@@ -1,0 +1,12 @@
+id: polar-vantage-m2
+title: Polar Vantage M2
+maker: Polar
+wearable: polar-vantage
+about: The Vantage M2 is a Polar sports watch, worn on the wrist, that works out heart rate from its light sensor. Its own heart rate, one value a second over about a day of laboratory sessions and free living, is scored here against a medical ECG worn at the same time.
+outputs:
+  - task: heart-rate-activity
+    dataset: neudorfer-2024
+    source: "The device column of Polar_VantageM2.sav in the Zenodo record, one row for each person and second, beside the ECG's heart rate at that second."
+    made_by: "The record's description calls it the Polar Vantage M2's heart rate at one value a second, paired by the authors with a medical-grade ECG."
+    how: "Each second the authors paired is scored as it stands, on all 32 of the dataset's 32 people; a second with no device value, or with a value of 0, is left out and counted."
+measured: []

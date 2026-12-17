@@ -1,0 +1,109 @@
+{
+  "task": "heart-rate-activity",
+  "algorithm": {
+    "id": "ppg-beats-msptd",
+    "repo": "https://github.com/peterhcharlton/ppg-beats",
+    "commit": "c397be7afc0d8a1601a85cd673718372e40f1f59"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T20:23:09Z",
+  "seconds": 2175,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:61ea56faa0a5773552aff7de8d3a907ceef162e9d8537b31efce9befc4a4dd75"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 64697,
+      "metrics": {
+        "mae-bpm": {
+          "value": 12.9263,
+          "low": 10.6382,
+          "high": 15.7007
+        },
+        "within-10-bpm": {
+          "value": 0.6157,
+          "low": 0.5518,
+          "high": 0.6724
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "galaxyppg-2025",
+      "digest": "sha256:165be0a268150f211206f3537f3ae63d9fd1636c56ddeaae55e5764f862ebd58",
+      "people": 23,
+      "total": 23,
+      "missed": [],
+      "units": 40129,
+      "metrics": {
+        "mae-bpm": {
+          "value": 16.9639,
+          "low": 14.0546,
+          "high": 20.274
+        },
+        "within-10-bpm": {
+          "value": 0.588,
+          "low": 0.524,
+          "high": 0.6474
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "ptt-ppg-2022",
+      "digest": "sha256:9388db4cd097f52a14b569c5e60b255ed27a609eb52e177003f0e282eb3a1efd",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 15953,
+      "metrics": {
+        "mae-bpm": {
+          "value": 19.0472,
+          "low": 13.9469,
+          "high": 25.1909
+        },
+        "within-10-bpm": {
+          "value": 0.5996,
+          "low": 0.5264,
+          "high": 0.6753
+        }
+      },
+      "placement": "finger"
+    },
+    {
+      "id": "healthring-2026",
+      "digest": "sha256:4a6698052d7f22e2195b5d3648184a4ad74f0ac568fc5895f950cd225a10d261",
+      "people": 20,
+      "total": 20,
+      "missed": [],
+      "units": 12878,
+      "metrics": {
+        "mae-bpm": {
+          "value": 47.6982,
+          "low": 40.8789,
+          "high": 54.1276
+        },
+        "within-10-bpm": {
+          "value": 0.1989,
+          "low": 0.1338,
+          "high": 0.2706
+        }
+      },
+      "placement": "finger"
+    }
+  ]
+}

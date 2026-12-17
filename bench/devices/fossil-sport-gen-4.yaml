@@ -1,0 +1,11 @@
+id: fossil-sport-gen-4
+title: Fossil Sport (Gen 4) with Google Fit
+maker: Fossil (the watch) and Google (Google Fit)
+about: "A Wear OS smartwatch from 2018. Google Fit, on the watch and the phone paired with it, counted each person's calories for the day from movement and the person's own sex, age, height and weight. In HAbitsLab's lab study the staff read Google Fit's calorie total off at the start and the end of every activity, so each activity's calories as sold can be scored against the breath on the same minutes as the open methods, which read the same watch's raw acceleration."
+outputs:
+  - task: energy-activity
+    dataset: habitslab-2025
+    source: "The activity log in each person's folder of the HAbitsLab archive (Calorie Harmony Phase 2 Activity Log.xlsx): the Google Fit calorie reading the staff wrote down at each activity's start and at its stop."
+    made_by: "Google Fit on the watch and its phone. The log asks whether Google Fit asked for each person's biometrics and whether it shows the same ones, so its count used the person's own body."
+    how: "An activity's Google Fit calories are its stop reading less its start reading, over the 5 minutes; each of its three scored minutes takes a fifth of that. Google Fit gives whole kcal, so a 5-minute total can be off by 1 kcal either way, 0.2 kcal a minute. Activities stopped early, with a reading missing, or below zero or over 25 kcal a minute (a misread or mistyped figure) have no answer and count against how much it answered. The total covers the whole 5 minutes, the first two included, when breathing is still rising to the work, so it is not the same span as the breath's three minutes."
+measured: []

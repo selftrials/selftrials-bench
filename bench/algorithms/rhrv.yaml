@@ -1,0 +1,22 @@
+id: rhrv
+title: RHRV beat filter and RMSSD on the band's own beats
+about: "RHRV is the R package for heart rate variability from the University of Vigo (Rodriguez-Linares, Vila, Lado, Mendez and others). Its documented pipeline loads beat positions, builds the beat-to-beat heart rate, and filters it with FilterNIHR: a beat is dropped when its rate is outside 25 to 200 a minute, or when it differs from both neighbours and from a running mean of the last 50 by more than an adaptive 12 to 20 percent. CreateTimeAnalysis then gives RMSSD. It reads the device's own beats, not its light signal."
+repo: https://github.com/cran/RHRV
+commit: "81e6e62185c20ba841ace0e934cbd2eabdf453a3"
+version: "5.0.0"
+licence: GPL-2.0
+measures:
+  hrv: {call: "adapter:HRV[rhrv]", form: simple}
+entry: py/bench/adapters/ppg_hr.py
+install: archive
+build: ["R CMD SHLIB -o filterhr.so src/filterhr.c"]
+keep: [filterhr.so, R/Utils.R, R/checkingStructure.R, R/CreateHRVData.R, R/LoadBeatVector.R, R/BuildNIHR.R, R/FilterNIHR.R, R/CreateTimeAnalysis.R]
+counts: "No counts. The device's own beats, as positions in seconds (where each interval it gave closes), go once over the night through RHRV's CreateHRVData, LoadBeatVector, BuildNIHR and FilterNIHR at every default. Then, for each five-minute window, the beats FilterNIHR kept inside it go to CreateTimeAnalysis(size = 300), and its rMSSD is the answer: the root mean square of the differences between neighbouring kept intervals, so two intervals either side of a dropped beat count as neighbours, as in RHRV itself. A window with 30 or fewer kept beats, or where CreateTimeAnalysis stops, gets no answer. The run uses RHRV's own R files and its C filter, compiled with R CMD SHLIB, at the CRAN mirror's commit of release 5.0.0, rather than the installed package, whose dependencies (nonlinearTseries, waveslim and others) Debian does not carry and none of these functions call."
+env:
+  python: "3.12"
+  apt: [r-base-dev]
+  runtime_apt: [r-base-core]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing: its filter thresholds are fixed rules"]
+reported: []

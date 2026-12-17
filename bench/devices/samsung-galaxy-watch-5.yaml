@@ -1,0 +1,17 @@
+id: samsung-galaxy-watch-5
+title: Samsung Galaxy Watch 5
+maker: Samsung
+wearable: samsung-galaxy-watch
+about: "Samsung's 2022 smartwatch, which works out heart rate from the wrist's green light. Its own heart rate, as the watch gave it to a logging app while GalaxyPPG was recorded, is scored here against the chest ECG on every window it has a value for, beside the open algorithms, which read the same watch's raw light signal. Nothing documents whether that light signal's pulses are peaks or dips, so the bench reads it as stored, never turned over."
+outputs:
+  - task: heart-rate-activity
+    dataset: galaxyppg-2025
+    source: "GalaxyWatch/HR.csv in each person's folder of the GalaxyPPG archive, about one row a second with the watch's heart rate and a status code."
+    made_by: "The dataset's README calls it the heart rate the Galaxy Watch processed once a second, logged from Samsung's sensor interface by the authors' own app."
+    how: "Each 8-second window takes the latest heart rate the watch marked as measured (status 1) at or before the window's end, on the watch's own clock. 20 of the dataset's 23 people are scored, because two have no watch heart rate in the dataset and one had no measured value by the end of the first window. In 2,787 of its 35,321 windows (8%) the latest measured value was stamped before the window began, because the watch had stopped marking its values as measured, and those windows are on average far further from the ECG than the rest, about 29 beats per minute off against about 3."
+  - task: training-load-activity
+    dataset: galaxyppg-2025
+    source: "GalaxyWatch/HR.csv in each person's folder of the GalaxyPPG archive, about one row a second with the watch's heart rate and a status code."
+    made_by: "The dataset's README calls it the heart rate the Galaxy Watch processed once a second, logged from Samsung's sensor interface by the authors' own app."
+    how: "Banister's TRIMP by the task's fixed rule on the watch's own heart rate: each whole minute of the session the mean of the readings the watch marked as measured (status 1) stamped in it, a minute without one taking the minute before's; a session is answered only where its readings fall in half its minutes or more."
+measured: []

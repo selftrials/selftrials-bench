@@ -1,0 +1,102 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: oura-resilience
+maker: Oura
+name: Resilience
+family: stress
+type: null
+open: false
+code: null
+licence: null
+scale: Five levels with no number shown, from highest to lowest Exceptional, Strong, Solid, Adequate and Limited
+about: How well you have balanced physiological stress with recovery, by day and by night, over the last two weeks.
+checked: 2026-12-16
+terms: "Built from Oura's public pages only. Nothing here comes from Oura's API or from an Oura ring, and Oura's own scores are never fitted or imitated."
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Oura's white paper calls it a weighted average of the last 14 days, with recent days weighted more. The rule that
+      turns stress and recovery into a level is not published.
+    sources: [oura-white-paper, oura-resilience-support]
+  inputs:
+    state: published
+    says: >-
+      Daytime stress (heart rate, HRV, motion and temperature by day), daytime restorative time, and nighttime recovery
+      (Sleep Score, resting heart rate, HRV balance and recovery index).
+    sources: [oura-resilience-support, oura-resilience-blog, oura-white-paper]
+  weights:
+    state: not-published
+    says: Recent days count more, but Oura gives no share for daytime stress against daytime or nighttime recovery.
+    checked: 2026-12-16
+    sources: [oura-white-paper, oura-resilience-support, doherty-2025]
+  baseline:
+    state: partly
+    says: >-
+      It looks at the last 14 days and needs at least 5 complete days, and new members wait at least 10 days while
+      personal stress and recovery baselines form. How far back those baselines reach is not stated.
+    sources: [oura-resilience-support, oura-white-paper]
+  version:
+    state: not-published
+    says: No version number or changelog. Oura dated only its launch, in January 2024.
+    checked: 2026-12-16
+    sources: [oura-resilience-blog, oura-resilience-support]
+  validation:
+    state: partly
+    says: >-
+      Oura's white paper says Resilience was checked in an internal study against how people rated themselves, but gives
+      no method or numbers. No independent test was found.
+    by: maker
+    paid_by: Oura
+    sources: [oura-white-paper, doherty-2025]
+inputs:
+  - name: Daytime heart rate (for Daytime Stress)
+    type: hr
+    task: heart-rate-activity
+    sources: [oura-resilience-support, oura-white-paper]
+  - name: Daytime HRV (for Daytime Stress)
+    type: hrv.rmssd
+    task: null
+    sources: [oura-resilience-support]
+  - name: Daytime motion (for Daytime Stress)
+    task: null
+    sources: [oura-resilience-support]
+  - name: Daytime body temperature (for Daytime Stress)
+    type: skin_temp
+    task: null
+    sources: [oura-resilience-support]
+  - name: Restorative time during the day
+    task: null
+    sources: [oura-resilience-support, oura-resilience-blog]
+  - name: Sleep Score
+    type: sleep_score.oura
+    task: null
+    sources: [oura-resilience-support, oura-white-paper]
+  - name: Resting heart rate
+    type: hr.lowest.nightly
+    task: resting-hr-night
+    sources: [oura-resilience-support]
+  - name: HRV balance
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [oura-resilience-support]
+  - name: Recovery index (sleep after your heart rate reaches its low)
+    task: heart-rate-night
+    sources: [oura-resilience-support, oura-resilience-blog]
+sources:
+  oura-resilience-support:
+    title: "Oura: Resilience"
+    url: https://support.ouraring.com/hc/en-us/articles/25358829055251
+    year: 2026
+  oura-resilience-blog:
+    title: "Oura: Inside the Ring, building Oura's Resilience feature"
+    url: https://ouraring.com/blog/inside-the-ring-resilience-feature/
+    year: 2024
+  oura-white-paper:
+    title: "Oura white paper: Daytime Stress and Resilience features"
+    url: https://ouraring.com/blog/wp-content/uploads/2024/02/Oura_Innovating_Health_White_Paper_v3.pdf
+    year: 2024
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

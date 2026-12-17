@@ -1,0 +1,30 @@
+id: apnea-screen
+title: Breathing disturbances through the night, and the sleep apnea screen
+about: "How many times an hour breathing stops or nearly stops in a night is worked out from a finger oximeter's blood oxygen alone, then checked against the apneas and hypopneas a sleep physician or technologist scored on breathing sensors the same night. The night is also called sleep apnea or not at 15 events an hour. Apple, Samsung and Oura sell this from a watch or a ring; here the oximeter is a bedside or sleep-lab finger clip, not a ring, so it says nothing yet about how a ring would do."
+takes: [spo2]
+gives: apnea
+measure: apnea
+condition: night
+at: { kind: nights }
+unit: one night
+status: "Provisional: two small datasets of patients, not consumers (30 on a stroke unit, 25 referred to a sleep clinic); no open dataset yet holds a ring or watch beside scored breathing."
+metric: { id: mae-events-h, name: "Mean error, events an hour", better: lower, about: "The average gap between the method's events an hour and the apnea-hypopnea index the scorer's events give, over each dataset's nights." }
+also:
+  - { id: screen-15-sensitivity, name: "Sleep apnea found, at 15 an hour", better: higher, about: "Of the nights whose scored index is 15 or more (moderate or severe sleep apnea, the cut Apple's and Samsung's clearances use), the share the method also puts at 15 or more. A night it gives no answer for is missed." }
+  - { id: screen-15-specificity, name: "No sleep apnea cleared, at 15 an hour", better: higher, about: "Of the nights whose scored index is under 15, the share the method also puts under 15. A night it gives no answer for is not cleared." }
+  - { id: bias-events-h, name: "Mean difference, events an hour", better: zero, about: "The method's events an hour less the scored index, averaged over nights: below zero means it counts fewer, as an index from oximetry alone does when apneas pass without a dip in oxygen." }
+  - { id: loa-low-events-h, name: "Lower limit of agreement", better: zero, about: "The mean difference less 1.96 standard deviations of the differences: 95 in 100 nights sit above it." }
+  - { id: loa-high-events-h, name: "Upper limit of agreement", better: zero, about: "The mean difference plus 1.96 standard deviations of the differences: 95 in 100 nights sit below it." }
+  - { id: answered, name: "Nights answered", better: higher, about: "The share of nights the method gave an index for." }
+note: "The reference is the apnea-hypopnea index: every apnea (obstructive, central or mixed) and hypopnea the scorer marked, per hour. On OSASUD the polygraph has no EEG, so nothing says when the patient slept, and the hours are the whole night's, as a home sleep test counts them; the index reproduces the one the authors print for each patient (Table 1, to the whole number), and the methods read the bedside monitor's own SpO2 once a second, from a finger probe that is not the one the physician's oximeter used. On UCDDB a full polysomnogram was scored, so the hours are the hours asleep by the technologist's stages, as a sleep lab counts them, and the methods read the same oximeter the technologist did. A method counts per hour of readings, asleep or not, so on UCDDB it divides by more hours than the reference does. An oxygen desaturation index counts dips in blood oxygen, so it misses apneas and hypopneas that pass without one. The bench has no task for blood oxygen itself: neither dataset holds a second oximeter or a blood gas to check the SpO2 against."
+datasets:
+  - id: osasud-2022
+    people: 30
+    device: mindray-oximeter
+    reference: "Apneas and hypopneas scored to the second by a sleep physician on an Embletta MPR polygraph (nasal pressure, thoracic and abdominal belts, finger oximeter, no EEG) by the AASM rules of 2012, counted per hour of the night."
+    split: { kind: all, note: "Every night is scored; nothing here is trained. The patients are 30 adults on the stroke unit of Udine University Hospital, one night each in the first days after a suspected stroke, aged 33 to 87: hospital patients, not the people a ring or watch is sold to, with far more sleep apnea (16 of 30 nights at 15 an hour or more). 30 nights are enough to report but few, so the screen's two shares move by a night at a time. The monitor's SpO2 is missing for much of some nights (two thirds of P17's and P28's), and each method counts only the hours it has." }
+  - id: ucddb-2007
+    people: 25
+    device: jaeger-oximeter
+    reference: "Obstructive, central and mixed apneas and hypopneas one sleep technologist scored on a full polysomnogram (oro-nasal thermistor, ribcage and abdomen gauges, finger oximeter, EEG), counted per hour asleep by the technologist's own Rechtschaffen and Kales stages."
+    split: { kind: all, note: "Every night is scored; nothing here is trained. The 25 adults (21 men, 28 to 68 years old) were referred to the sleep clinic of St. Vincent's University Hospital, Dublin, for suspected sleep apnea, so 14 of 25 nights sit at 15 an hour or more. Counted this way the index is within one of the one the database prints for each patient, except ucddb025 (94.8, printed 91) and ucddb028 (48.2, printed 46). The methods read the same polysomnograph's finger oximeter the technologist scored with, stored 8 times a second." }

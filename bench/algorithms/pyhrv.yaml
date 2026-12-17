@@ -1,0 +1,57 @@
+id: pyhrv
+title: pyHRV RMSSD on the band's own beats
+about: "pyHRV, Pedro Gomes's Python toolbox for heart rate variability, works out RMSSD with time_domain.rmssd() from a list of beat intervals. It has no cleaning step of its own: what goes in is what it scores. Here it reads the device's own beat intervals, not its light signal, so on the Empatica E4 it shows what plain RMSSD makes of the band's beats, beside hrv-analysis, which cleans them first."
+repo: https://github.com/PGomes92/pyhrv
+commit: "e90219caf2da601d46abf68df3a5f9ad104a88b8"
+version: "0.5.0"
+licence: BSD-3-Clause
+measures:
+  hrv: {call: "adapter:HRV[pyhrv]", form: simple}
+entry: py/bench/adapters/ppg_hr.py
+install: pypi
+counts: "No counts. For each five-minute window, the device's own beat intervals that close inside it go, in milliseconds and in the order the device gave them, to pyhrv.time_domain.rmssd(nni=intervals), and its rmssd is the answer. Its dependency spectrum ships only as source, so the build stage has a C compiler; biosppy imports peakutils without declaring it, so it is pinned here. Nothing is taken out first, since pyHRV has none of its own: an interval that spans a beat the band left out goes in whole. A window with 30 or fewer intervals gets no answer and is not filled in. pyHRV is installed from its PyPI release 0.5.0 of 2026-06-17, the release this commit's setup.py names."
+env:
+  python: "3.12"
+  apt: [gcc, libc6-dev]
+  packages:
+    - "PyWavelets==1.10.0"
+    - "bidict==0.24.1"
+    - "biosppy==2.2.4"
+    - "cloudpickle==3.1.3"
+    - "colorama==0.4.6"
+    - "colorlog==6.12.0"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "easydev==0.15.0"
+    - "fonttools==4.69.1"
+    - "future==1.0.0"
+    - "h5py==3.16.0"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "line_profiler==5.1.0"
+    - "matplotlib==3.11.2"
+    - "mock==5.2.0"
+    - "narwhals==2.31.0"
+    - "nolds==0.6.3"
+    - "numpy==2.5.5"
+    - "opencv-python==5.1.0.95"
+    - "packaging==26.4"
+    - "peakutils==1.3.5"
+    - "pexpect==4.9.0"
+    - "pillow==13.0.0"
+    - "platformdirs==4.15.1"
+    - "ptyprocess==0.7.0"
+    - "pyhrv==0.5.0"
+    - "pyparsing==3.3.4"
+    - "python-dateutil==4.0.0"
+    - "scikit-learn==1.10.0"
+    - "scipy==1.18.1"
+    - "setuptools==84.2.1"
+    - "shortuuid==1.0.13"
+    - "six==1.17.0"
+    - "spectrum==0.10.0"
+    - "threadpoolctl==3.8.0"
+    - "typing_extensions==4.16.0"
+    - "tzdata==2026.6"
+trained_on: ["nothing: RMSSD is a formula"]
+reported: []

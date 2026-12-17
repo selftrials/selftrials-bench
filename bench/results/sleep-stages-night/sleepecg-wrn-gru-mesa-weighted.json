@@ -1,0 +1,76 @@
+{
+  "task": "sleep-stages-night",
+  "algorithm": {
+    "id": "sleepecg-wrn-gru-mesa-weighted",
+    "repo": "https://github.com/cbrnr/sleepecg",
+    "commit": "5aa7d0e879620ed2210c36181cec6cba5c1fc46f"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T01:49:41Z",
+  "seconds": 62,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:b29b33ed49ecb82aa06e5298a37fb7bf00e2bfa9c3abcf8e1237b11a229c2d0b"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "hmc-2021",
+      "digest": "sha256:41a8c481b99efcf83d1fd42d53ae01a8438e92a3deaa0403339894daba077fdc",
+      "people": 149,
+      "total": 149,
+      "missed": [],
+      "units": 134899,
+      "metrics": {
+        "cohen-kappa-3": {
+          "value": 0.4392,
+          "low": 0.4076,
+          "high": 0.4705
+        },
+        "accuracy-3": {
+          "value": 0.6564,
+          "low": 0.6335,
+          "high": 0.6793
+        },
+        "wake-found": {
+          "value": 0.8588,
+          "low": 0.8196,
+          "high": 0.8949
+        },
+        "wake-precision": {
+          "value": 0.3891,
+          "low": 0.3513,
+          "high": 0.429
+        },
+        "nrem-found": {
+          "value": 0.5959,
+          "low": 0.5674,
+          "high": 0.6242
+        },
+        "nrem-precision": {
+          "value": 0.9191,
+          "low": 0.9046,
+          "high": 0.9323
+        },
+        "rem-found": {
+          "value": 0.6928,
+          "low": 0.6527,
+          "high": 0.7324
+        },
+        "rem-precision": {
+          "value": 0.5877,
+          "low": 0.5529,
+          "high": 0.6201
+        }
+      },
+      "placement": "chest"
+    }
+  ]
+}

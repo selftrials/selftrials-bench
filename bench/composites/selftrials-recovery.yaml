@@ -1,0 +1,81 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: selftrials-recovery
+maker: selftrials
+name: Recovery
+family: recovery
+type: recovery.selftrials
+open: false
+code: null
+licence: null
+scale: 0 to 100, where 50 is right at your usual and 40 to 60 is around it
+about: How your heart did this week against your usual, from nightly HRV and resting heart rate.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: published
+    says: >-
+      50 plus 10 times the gap between two distances: this week's average log HRV from your usual, and this week's
+      resting heart rate from your usual, each in standard deviations. Held between 0 and 100.
+    sources: [methods-recovery]
+  inputs:
+    state: published
+    says: Nightly HRV (RMSSD) and resting heart rate. Breathing and skin temperature are shown beside it, not counted.
+    sources: [methods-recovery]
+  weights:
+    state: published
+    says: HRV and resting heart rate count equally, 10 points per standard deviation each. Both are conventions, not findings.
+    sources: [methods-recovery, buchheit-2014]
+  baseline:
+    state: published
+    says: >-
+      The last 7 nights (5 needed, last night among them) against the 60 nights before them (30 needed), from the same
+      device. A new device starts a new baseline.
+    sources: [methods-recovery, plews-2013, grosicki-2026]
+  version:
+    state: partly
+    says: Version 1, named in the code, which caches scores per version. There is no public changelog yet.
+    sources: [methods-recovery]
+  validation:
+    state: not-published
+    says: >-
+      Not tested against any health outcome, and the method card says so. Training guided by HRV has shown small,
+      mostly uncertain gains.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [methods-recovery, manresa-rocamora-2021, doherty-2025]
+inputs:
+  - name: Nightly HRV (RMSSD)
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [methods-recovery]
+  - name: Resting heart rate
+    type: hr.resting
+    task: resting-hr-night
+    sources: [methods-recovery]
+sources:
+  methods-recovery:
+    title: "selftrials methods: recovery, with every constant"
+    url: https://selftrials.com/methods#recovery
+    year: 2026
+  plews-2013:
+    title: "Plews and others: weekly HRV averages tracked fitness where single days did not"
+    url: https://pubmed.ncbi.nlm.nih.gov/23479420/
+    year: 2013
+  grosicki-2026:
+    title: "Grosicki and others: 5 of 7 nights make a reliable week"
+    url: https://pubmed.ncbi.nlm.nih.gov/41309064/
+    year: 2026
+  buchheit-2014:
+    title: "Buchheit: no evidence for any particular band width"
+    url: https://pubmed.ncbi.nlm.nih.gov/24578692/
+    year: 2014
+  manresa-rocamora-2021:
+    title: "Manresa-Rocamora and others: trials of HRV-guided training"
+    url: https://pubmed.ncbi.nlm.nih.gov/34639599/
+    year: 2021
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

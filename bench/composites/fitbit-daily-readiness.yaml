@@ -1,0 +1,86 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: fitbit-daily-readiness
+maker: Fitbit
+name: Daily Readiness Score
+family: readiness
+type: readiness.fitbit
+open: false
+code: null
+licence: null
+scale: 0 to 100, where 29 or below is low, 30 to 64 is moderate and 65 or above is high
+about: How recovered your body is and how ready it is for the day's activity.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: not-published
+    says: >-
+      Google says each part is compared with your own baseline, but not how the parts become one number.
+    checked: 2026-12-16
+    sources: [google-health-readiness, doherty-2025]
+  inputs:
+    state: published
+    says: >-
+      Nightly HRV, resting heart rate and the past week's sleep. Activity was an input until September 2024, when
+      resting heart rate took its place.
+    sources: [google-health-readiness, fitbit-readiness-2021, 9to5google-2024]
+  weights:
+    state: not-published
+    says: No share or order is given for HRV, resting heart rate or sleep.
+    checked: 2026-12-16
+    sources: [google-health-readiness, doherty-2025]
+  baseline:
+    state: partly
+    says: >-
+      The first score needs 7 nights to set your baseline, and a month of wear makes it more accurate. Sleep is read
+      over the past week; how many days the baseline itself covers is not stated.
+    sources: [google-health-readiness]
+  version:
+    state: partly
+    says: >-
+      No version number or changelog. The help page says activity was swapped for resting heart rate and the labels
+      renamed, a change press reports date to September 2024 (Fitbit app 4.23).
+    sources: [google-health-readiness, 9to5google-2024]
+  validation:
+    state: published
+    says: >-
+      One university study of 38 people over 14 days, on a Pixel Watch 3, found a higher score went with higher
+      measured HRV and slightly better fatigue and stress ratings, but it did not improve predictions of how people
+      felt. Its authors say this does not validate the score.
+    by: independent
+    paid_by: "Research Ireland and Google Ireland (Google owns Fitbit); the authors say the funders had no role"
+    sources: [doherty-2026, doherty-2025]
+inputs:
+  - name: Nightly HRV
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [google-health-readiness, doherty-2025]
+  - name: Resting heart rate
+    type: hr.resting
+    task: resting-hr-night
+    sources: [google-health-readiness]
+  - name: Sleep over the past week
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [google-health-readiness, doherty-2025]
+sources:
+  google-health-readiness:
+    title: "Google Health Help: understanding your readiness score"
+    url: https://support.google.com/googlehealth/answer/14236710
+    year: 2026
+  fitbit-readiness-2021:
+    title: "Fitbit: Rebuild stronger with Fitbit Premium and Daily Readiness"
+    url: https://blog.google/products/fitbit/premium-daily-readiness/
+    year: 2021
+  9to5google-2024:
+    title: "9to5Google: the readiness score turns free, with resting heart rate in place of activity"
+    url: https://9to5google.com/2024/09/11/fitbit-free-readiness-score/
+    year: 2024
+  doherty-2026:
+    title: "Doherty and others: Pixel Watch 3 Daily Readiness against measured HRV and how people felt"
+    url: https://doi.org/10.3390/s26227105
+    year: 2026
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

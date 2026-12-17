@@ -1,0 +1,44 @@
+id: sleep-stages-night
+title: Sleep stages through a night
+about: Each 30-second stretch of a night is called from what a wearable recorded, then checked against a sleep lab's own scoring. A method answers four stages (wake, light, deep, REM; light is N1 and N2, deep is N3, as consumer devices report them) or three (wake, non-REM, REM). Every method is scored on three stages, with light and deep counted as non-REM on both sides; only a four-stage method is also scored on four.
+takes: [beats, eeg]
+gives: sleep-stages
+measure: sleep-stages
+condition: night
+at: { kind: epochs }
+unit: 30-second stretch
+metric: { id: cohen-kappa-3, name: "Cohen's kappa, three stages", better: higher, about: "How much more often the method agrees with the sleep lab than chance would, over every scored stretch of every person together, with light and deep sleep counted as one non-REM stage; 1 is perfect and 0 is no better than chance." }
+also:
+  - { id: accuracy-3, name: "Accuracy, three stages", better: higher, about: "The share of stretches called the same as the sleep lab, with light and deep counted as one non-REM stage." }
+  - { id: cohen-kappa-4, name: "Cohen's kappa, four stages", better: higher, about: "Agreement beyond chance over wake, light, deep and REM. Only a method that answers four stages has one." }
+  - { id: accuracy-4, name: "Accuracy, four stages", better: higher, about: "The share of stretches called the same as the sleep lab over wake, light, deep and REM. Only a method that answers four stages has one." }
+  - { id: wake-found, name: Wake found, better: higher, about: "Of the stretches the sleep lab scored as wake, the share the method called wake." }
+  - { id: nrem-found, name: Non-REM found, better: higher, about: "Of the stretches the sleep lab scored as N1, N2 or N3, the share the method called non-REM, light or deep." }
+  - { id: rem-found, name: REM found, better: higher, about: "Of the stretches the sleep lab scored as REM, the share the method called REM." }
+  - { id: wake-precision, name: Wake calls right, better: higher, about: "Of the stretches the method called wake, the share the sleep lab scored as wake. A method that never calls wake has none." }
+  - { id: nrem-precision, name: Non-REM calls right, better: higher, about: "Of the stretches the method called non-REM, light or deep, the share the sleep lab scored as N1, N2 or N3." }
+  - { id: rem-precision, name: REM calls right, better: higher, about: "Of the stretches the method called REM, the share the sleep lab scored as REM." }
+listed:
+  - id: ucddb
+    title: St. Vincent's University Hospital / University College Dublin Sleep Apnea Database
+    url: https://physionet.org/content/ucddb/1.0.0/
+    licence: { name: Open Data Commons Attribution License v1.0, url: https://physionet.org/content/ucddb/view-license/1.0.0/ }
+    people: 25
+    held: false
+    why: Openly licensed, with ECG beside each polysomnogram, but scored under the older Rechtschaffen and Kales rules; not held in the first round.
+  - id: mesa-sleep
+    title: Multi-Ethnic Study of Atherosclerosis (MESA) Sleep
+    url: https://sleepdata.org/datasets/mesa
+    held: false
+    why: The National Sleep Research Resource gives it only on an approved data access request and agreement, so it is listed and never held. sleepecg's models were trained on it.
+datasets:
+  - id: hmc-2021
+    people: 149
+    device: chest-ecg
+    reference: Polysomnography in the Haaglanden Medisch Centrum sleep centre, scored by one of its technicians in 30-second stretches under the AASM 2.4 rules as wake, N1, N2, N3 or REM. Each night runs from lights off to lights on.
+    split: { kind: all, note: "Nothing here is trained. Inputs are beat intervals: the R-peaks NeuroKit2's default detector finds in the polysomnogram's one chest ECG lead, as a chest strap or ECG patch would give them, with the start time of every stretch to call. The ECG itself, the EEG and the people's age and sex are not given. The patients were referred to the centre for many sleep disorders, so irregular heartbeats are common. Of the 151 nights, two are left out because their ECG lead is flat or pinned at the recorder's limit in over half the night's stretches (SN036 and SN098), and in the rest a stretch holding under half its night's usual beats is not scored, as the lead was off or too noisy there; both rules read the ECG and beats alone, before any score." }
+  - id: boas-2024
+    people: 100
+    device: bitbrain-ikon-sleep
+    reference: "Polysomnography in Bitbrain's sleep lab in Zaragoza, each stretch scored by three sleep experts under the AASM rules as wake, N1, N2, N3 or REM and taking the stage at least two gave; where all three differed, a fourth decided. Stretches the polysomnograph was disconnected for are not scored."
+    split: { kind: all, note: "Nothing here is trained by selftrials. Inputs are the Bitbrain headband's two forehead EEG channels (near AF7 and AF8, referenced to the left mastoid) at 256 a second, with its forehead light signal on the 85 nights that have one, and the start time of every stretch to call. The headband's motion channels are not given: their stated unit cannot be right. The dataset holds 128 nights from 100 healthy adults; 28 slept two, and only each person's first night is used, so no one counts twice. Bitbrain's own stages were trained and checked on these same nights, so its row carries a warning." }

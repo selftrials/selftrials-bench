@@ -1,0 +1,66 @@
+{
+  "task": "breathing-rate-activity",
+  "algorithm": {
+    "id": "biobss-smartfusion",
+    "repo": "https://github.com/obss/BIOBSS",
+    "commit": "6be24b9c6ebfecf8e13d52b48c1c8d130c28ac5f"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T18:37:45Z",
+  "seconds": 2322,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:72191a00610c65212a0ca9e3487bd6bcc10af23470fe070b3b75360376287f5e"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 1391,
+      "metrics": {
+        "mae-brpm": {
+          "value": 3.7509,
+          "low": 3.3106,
+          "high": 4.1899
+        },
+        "within-2-brpm": {
+          "value": 0.2444,
+          "low": 0.2043,
+          "high": 0.2839
+        },
+        "bias-brpm": {
+          "value": -1.635,
+          "low": -2.2298,
+          "high": -0.9201
+        },
+        "loa-low-brpm": {
+          "value": -10.7029,
+          "low": -12.118,
+          "high": -9.1837
+        },
+        "loa-high-brpm": {
+          "value": 7.433,
+          "low": 6.087,
+          "high": 8.6877
+        },
+        "answered": {
+          "value": 0.7081,
+          "low": 0.6586,
+          "high": 0.7537
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

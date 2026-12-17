@@ -1,0 +1,95 @@
+{
+  "task": "heart-rate-activity",
+  "algorithm": {
+    "id": "heartpy-ppg",
+    "repo": "https://github.com/paulvangentcom/heartrate_analysis_python",
+    "commit": "ef48d23b73d216cf81c558ad427cd938a5d2f319"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T19:08:24Z",
+  "seconds": 199,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:1b3c1558deff10d62e605c265478dab3cade347f1bff81a78ce4300dc81fd548"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 64697,
+      "metrics": {
+        "mae-bpm": {
+          "value": 17.1486,
+          "low": 13.3959,
+          "high": 21.4098
+        },
+        "within-10-bpm": {
+          "value": 0.5562,
+          "low": 0.477,
+          "high": 0.6312
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "ptt-ppg-2022",
+      "digest": "sha256:9388db4cd097f52a14b569c5e60b255ed27a609eb52e177003f0e282eb3a1efd",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 15953,
+      "metrics": {
+        "mae-bpm": {
+          "value": 2996.612,
+          "low": 2545.1494,
+          "high": 3398.9025
+        },
+        "within-10-bpm": {
+          "value": 0.1017,
+          "low": 0.0722,
+          "high": 0.1342
+        }
+      },
+      "placement": "finger"
+    },
+    {
+      "id": "healthring-2026",
+      "digest": "sha256:4a6698052d7f22e2195b5d3648184a4ad74f0ac568fc5895f950cd225a10d261",
+      "people": 20,
+      "total": 20,
+      "missed": [],
+      "units": 12878,
+      "metrics": {
+        "mae-bpm": {
+          "value": 34.5444,
+          "low": 30.6818,
+          "high": 38.1509
+        },
+        "within-10-bpm": {
+          "value": 0.276,
+          "low": 0.2313,
+          "high": 0.3248
+        }
+      },
+      "placement": "finger"
+    }
+  ],
+  "failed": [
+    {
+      "id": "galaxyppg-2025",
+      "error": "exit code 1: the method gave no heart rate for any window",
+      "image": "sha256:1b3c1558deff10d62e605c265478dab3cade347f1bff81a78ce4300dc81fd548"
+    }
+  ]
+}

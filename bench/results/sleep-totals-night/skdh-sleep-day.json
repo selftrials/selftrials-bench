@@ -1,0 +1,404 @@
+{
+  "task": "sleep-totals-night",
+  "algorithm": {
+    "id": "skdh-sleep-day",
+    "repo": "https://github.com/pfizer-opensource/scikit-digital-health",
+    "commit": "5c65ba36c2cb1993d56a4788e1a8019d9c45b8f2"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T00:36:24Z",
+  "seconds": 51,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:e028adc0eaaf8222ef890e2329fad6f43022a81ecffb69b24bddc0151b728f7b"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "walch-2019",
+      "digest": "sha256:1ad49945f3902dc73ab89edbb68f5b1776ee7a0c8ff2c1bc0c99eff2cb9d7e0f",
+      "people": 31,
+      "total": 31,
+      "missed": [],
+      "units": 25403,
+      "metrics": {
+        "tst-mae-min": {
+          "value": 26.9032,
+          "low": 21.1452,
+          "high": 32.6129
+        },
+        "tst-bias-min": {
+          "value": 24.871,
+          "low": 18.1613,
+          "high": 31.323
+        },
+        "tst-loa-low-min": {
+          "value": -13.2945,
+          "low": -27.5277,
+          "high": 0.3141
+        },
+        "tst-loa-high-min": {
+          "value": 63.0365,
+          "low": 50.8102,
+          "high": 74.6043
+        },
+        "se-bias-pct": {
+          "value": 7.0026,
+          "low": 4.8169,
+          "high": 9.5692
+        },
+        "se-loa-low-pct": {
+          "value": -6.3161,
+          "low": -11.0736,
+          "high": -0.9133
+        },
+        "se-loa-high-pct": {
+          "value": 20.3212,
+          "low": 13.5116,
+          "high": 27.5681
+        },
+        "sol-bias-min": {
+          "value": -7.6935,
+          "low": -11.7274,
+          "high": -3.2254
+        },
+        "sol-loa-low-min": {
+          "value": -31.8788,
+          "low": -41.355,
+          "high": -19.6627
+        },
+        "sol-loa-high-min": {
+          "value": 16.4917,
+          "low": 4.1966,
+          "high": 30.0765
+        },
+        "waso-bias-min": {
+          "value": -17.1774,
+          "low": -21.9843,
+          "high": -12.0806
+        },
+        "waso-loa-low-min": {
+          "value": -46.201,
+          "low": -53.5539,
+          "high": -36.0842
+        },
+        "waso-loa-high-min": {
+          "value": 11.8462,
+          "low": 6.2711,
+          "high": 16.134
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "newcastle-2015",
+      "device": "geneactiv-left",
+      "digest": "sha256:e32e4dc500799f3943bc89be73f3f7208e42352968b99b4fcf935b52b8955c5c",
+      "people": 28,
+      "total": 28,
+      "missed": [],
+      "units": 31972,
+      "metrics": {
+        "tst-mae-min": {
+          "value": 128.875,
+          "low": 95.4964,
+          "high": 167.2112
+        },
+        "tst-bias-min": {
+          "value": 128.875,
+          "low": 95.4964,
+          "high": 167.2112
+        },
+        "tst-loa-low-min": {
+          "value": -76.3952,
+          "low": -139.5421,
+          "high": 4.8093
+        },
+        "tst-loa-high-min": {
+          "value": 334.1452,
+          "low": 203.6959,
+          "high": 452.9094
+        },
+        "se-bias-pct": {
+          "value": 21.9039,
+          "low": 16.811,
+          "high": 27.6582
+        },
+        "se-loa-low-pct": {
+          "value": -8.5974,
+          "low": -15.4649,
+          "high": 2.7118
+        },
+        "se-loa-high-pct": {
+          "value": 52.4052,
+          "low": 33.5818,
+          "high": 67.2046
+        },
+        "sol-bias-min": {
+          "value": -31.1964,
+          "low": -48.3598,
+          "high": -16.4286
+        },
+        "sol-loa-low-min": {
+          "value": -118.5561,
+          "low": -161.266,
+          "high": -64.5525
+        },
+        "sol-loa-high-min": {
+          "value": 56.1633,
+          "low": 29.2278,
+          "high": 70.6141
+        },
+        "waso-bias-min": {
+          "value": -97.6786,
+          "low": -129.6125,
+          "high": -68.6384
+        },
+        "waso-loa-low-min": {
+          "value": -269.956,
+          "low": -352.4991,
+          "high": -161.7768
+        },
+        "waso-loa-high-min": {
+          "value": 74.5988,
+          "low": 13.8477,
+          "high": 112.5465
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "side": {
+          "left": {
+            "device": "geneactiv-left",
+            "people": 28,
+            "total": 28,
+            "missed": [],
+            "metrics": {
+              "tst-mae-min": {
+                "value": 128.875,
+                "low": 95.4964,
+                "high": 167.2112
+              },
+              "tst-bias-min": {
+                "value": 128.875,
+                "low": 95.4964,
+                "high": 167.2112
+              },
+              "tst-loa-low-min": {
+                "value": -76.3952,
+                "low": -139.5421,
+                "high": 4.8093
+              },
+              "tst-loa-high-min": {
+                "value": 334.1452,
+                "low": 203.6959,
+                "high": 452.9094
+              },
+              "se-bias-pct": {
+                "value": 21.9039,
+                "low": 16.811,
+                "high": 27.6582
+              },
+              "se-loa-low-pct": {
+                "value": -8.5974,
+                "low": -15.4649,
+                "high": 2.7118
+              },
+              "se-loa-high-pct": {
+                "value": 52.4052,
+                "low": 33.5818,
+                "high": 67.2046
+              },
+              "sol-bias-min": {
+                "value": -31.1964,
+                "low": -48.3598,
+                "high": -16.4286
+              },
+              "sol-loa-low-min": {
+                "value": -118.5561,
+                "low": -161.266,
+                "high": -64.5525
+              },
+              "sol-loa-high-min": {
+                "value": 56.1633,
+                "low": 29.2278,
+                "high": 70.6141
+              },
+              "waso-bias-min": {
+                "value": -97.6786,
+                "low": -129.6125,
+                "high": -68.6384
+              },
+              "waso-loa-low-min": {
+                "value": -269.956,
+                "low": -352.4991,
+                "high": -161.7768
+              },
+              "waso-loa-high-min": {
+                "value": 74.5988,
+                "low": 13.8477,
+                "high": 112.5465
+              }
+            }
+          },
+          "right": {
+            "device": "geneactiv-right",
+            "people": 27,
+            "total": 28,
+            "missed": [
+              {
+                "person": "MECSLEEP10",
+                "reason": "no geneactiv-right in the recording"
+              }
+            ],
+            "metrics": {
+              "tst-mae-min": {
+                "value": 120.7037,
+                "low": 86.775,
+                "high": 161.4671
+              },
+              "tst-bias-min": {
+                "value": 118.2222,
+                "low": 83.2593,
+                "high": 159.1523
+              },
+              "tst-loa-low-min": {
+                "value": -83.5546,
+                "low": -144.1335,
+                "high": -5.0544
+              },
+              "tst-loa-high-min": {
+                "value": 319.9991,
+                "low": 198.2303,
+                "high": 438.4949
+              },
+              "se-bias-pct": {
+                "value": 19.4183,
+                "low": 14.48,
+                "high": 24.8194
+              },
+              "se-loa-low-pct": {
+                "value": -7.8177,
+                "low": -15.4607,
+                "high": 1.4017
+              },
+              "se-loa-high-pct": {
+                "value": 46.6544,
+                "low": 33.0025,
+                "high": 59.2626
+              },
+              "sol-bias-min": {
+                "value": -31.3148,
+                "low": -48.7782,
+                "high": -16.1843
+              },
+              "sol-loa-low-min": {
+                "value": -119.7729,
+                "low": -160.4536,
+                "high": -63.6204
+              },
+              "sol-loa-high-min": {
+                "value": 57.1433,
+                "low": 28.9932,
+                "high": 72.201
+              },
+              "waso-bias-min": {
+                "value": -86.9074,
+                "low": -119.6315,
+                "high": -58.4972
+              },
+              "waso-loa-low-min": {
+                "value": -251.6968,
+                "low": -331.915,
+                "high": -158.4612
+              },
+              "waso-loa-high-min": {
+                "value": 77.882,
+                "low": 25.7658,
+                "high": 112.8202
+              }
+            }
+          },
+          "paired": {
+            "of": "right - left",
+            "people": 27,
+            "metrics": {
+              "tst-mae-min": {
+                "value": -11.0,
+                "low": -38.3963,
+                "high": 8.9083
+              },
+              "tst-bias-min": {
+                "value": -13.4815,
+                "low": -47.1144,
+                "high": 8.9083
+              },
+              "tst-loa-low-min": {
+                "value": -8.2253,
+                "low": -41.1361,
+                "high": 16.3146
+              },
+              "tst-loa-high-min": {
+                "value": -18.7377,
+                "low": -68.1625,
+                "high": 35.6078
+              },
+              "se-bias-pct": {
+                "value": -2.9282,
+                "low": -10.0048,
+                "high": 1.4936
+              },
+              "se-loa-low-pct": {
+                "value": 0.564,
+                "low": -3.9969,
+                "high": 4.7486
+              },
+              "se-loa-high-pct": {
+                "value": -6.4204,
+                "low": -20.4652,
+                "high": 5.1248
+              },
+              "sol-bias-min": {
+                "value": 0.5556,
+                "low": -1.2963,
+                "high": 2.4815
+              },
+              "sol-loa-low-min": {
+                "value": 0.8359,
+                "low": -2.115,
+                "high": 3.9342
+              },
+              "sol-loa-high-min": {
+                "value": 0.2752,
+                "low": -2.86,
+                "high": 3.6658
+              },
+              "waso-bias-min": {
+                "value": 12.9259,
+                "low": -8.5569,
+                "high": 45.1176
+              },
+              "waso-loa-low-min": {
+                "value": 22.2124,
+                "low": -39.8771,
+                "high": 92.5184
+              },
+              "waso-loa-high-min": {
+                "value": 3.6395,
+                "low": -20.6348,
+                "high": 32.4822
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

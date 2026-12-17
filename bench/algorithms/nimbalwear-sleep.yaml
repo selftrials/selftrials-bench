@@ -1,0 +1,51 @@
+id: nimbalwear-sleep
+title: nimbalwear sleep windows and inactivity bouts (HDCZA)
+about: "nimbalwear's detect_sleep(), from the NiMBaLWear project's Python library: it finds the night's sleep period windows from how little the arm's z-angle changes (van Hees and colleagues' HDCZA, 2018), then calls sleep only the bouts inside those windows where the z-angle stays within 5 degrees for at least 5 minutes (van Hees 2015). Everything outside a window is called awake. It is a separate implementation from GGIR's and from scikit-digital-health's."
+repo: https://github.com/nimbal/nimbalwear
+commit: "01947e96347788cabf211e34465e473e83b3bf08"
+version: "0.21.8"
+licence: MIT
+measures:
+  sleep-wake: {call: "adapter:SLEEP[nimbalwear]", form: simple}
+entry: py/bench/adapters/zangle_sleep.py
+counts: "No counts. Raw acceleration in g is put on an even grid at the watch's own usual rate (10 to 50 a second) by straight-line interpolation, starting on a whole 30 seconds, and goes to nimbalwear.sleep.detect_sleep() with every setting at its default. Each gap of an hour or more with no sample is given as non-wear, as nimbalwear's own Pipeline.sleep() hands detect_sptw() the collection's non-wear, which its van Hees non-wear detection judges over 60-minute windows; the shorter dropouts here, none over about 20 minutes, are drawn across: in most of these recordings the watch recorded nothing for about six hours before the lab night, and a straight line across that gap reads as hours of perfect stillness, which pulls HDCZA's threshold (15 times the day's 10th percentile of z-angle change) to almost nothing, so that three people were called awake all night. This was decided from the gaps themselves, before any score was taken. The data carry no clock time, so the lab recording is placed at 22:00, which only matters to the library's noon-to-noon days and its overnight flag. Each sleep bout it returns marks its 5-second epochs, and a 30-second stretch is called asleep when at least three of its six epochs are, or at least half of those it has when the recording stops a moment before the night's last stretch ends."
+unanswered: "Its own code stops on a recording shorter than the 3 hours of wear its sleep detection needs by default, and person 7749105's recording lasts 1.99 hours."
+env:
+  python: "3.12"
+  packages:
+    - "cffi==2.1.1"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.3.3"
+    - "cryptography==51.0.1"
+    - "cycler==0.12.1"
+    - "et_xmlfile==2.0.0"
+    - "flatten-dict==0.6.0"
+    - "fonttools==4.69.1"
+    - "fpdf==1.7.2"
+    - "isodate==0.7.2"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "llvmlite==0.50.0"
+    - "matplotlib==3.8.4"
+    - "msoffcrypto-tool==6.1.0"
+    - "narwhals==2.30.0"
+    - "nimbaldetach==1.0.3"
+    - "numba==0.68.1"
+    - "numpy==1.26.4"
+    - "olefile==0.47"
+    - "openpyxl==3.1.5"
+    - "packaging==26.4"
+    - "pandas==3.0.6"
+    - "pillow==13.0.0"
+    - "pyEDFlib==0.1.42"
+    - "pycparser==3.12"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "scikit-learn==1.9.1"
+    - "scipy==1.17.1"
+    - "threadpoolctl==3.8.0"
+    - "toml==0.10.2"
+    - "tqdm==4.70.1"
+    - "tzdata==2026.6"
+trained_on: ["nothing: fixed thresholds from van Hees and colleagues, chosen on their own sleep-lab nights; not this dataset"]
+reported: []

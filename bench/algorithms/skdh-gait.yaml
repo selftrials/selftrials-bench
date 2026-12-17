@@ -1,0 +1,45 @@
+id: skdh-gait
+title: Lumbar gait steps and cadence (scikit-digital-health)
+about: "scikit-digital-health's gait pipeline for a sensor on the lower back. A LightGBM classifier it ships finds the bouts of walking from 3-second windows of acceleration, and GaitLumbar finds each step's initial contact in every bout of 8 seconds or more from a continuous wavelet transform of the forward acceleration (after McCamley and colleagues, 2012), keeping only contacts that pass its stride checks. Every contact it keeps is a step."
+repo: https://github.com/pfizer-opensource/scikit-digital-health
+commit: "5c65ba36c2cb1993d56a4788e1a8019d9c45b8f2"
+version: "0.17.18"
+licence: MIT
+measures:
+  steps: {call: "adapter:steps", form: view}
+  cadence: {call: "adapter:cadence", form: view}
+entry: py/bench/adapters/skdh_gait.py
+fits:
+  placement: [lower-back]
+input_not_fitted: "It is made for a sensor at the middle of the lower back, as GaitLumbar's own documentation says; OxWalk has none, so the bench gives it the dominant wrist, which it ranks, and a sensor clipped at the beltline above the dominant hip, the nearest OxWalk has."
+counts: "No counts. Raw acceleration in g is put on an even grid at 50 a second by straight-line interpolation, the rate the classifier works at, and the whole recording goes through skdh's Pipeline: PredictGaitLumbarLgbm(), then GaitLumbar(day_window=None), every other setting at its default. No height is given, so it works out no distances. The data carry no clock time, so the recording is placed at 10:00 on 2000-01-01; day_window=None reads it as one stretch whatever the hour. The steps of a span, and the steps a minute of a window, are the initial contacts it keeps stamped inside it."
+env:
+  python: "3.12"
+  apt: [gcc, g++, gfortran, pkg-config]
+  runtime_apt: [libgfortran5, libgomp1]
+  packages:
+    - "PyWavelets==1.10.0"
+    - "PyYAML==6.0.4"
+    - "avro==1.12.2"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "h5py==3.16.0"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "lightgbm==4.7.0"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.30.0"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "scikit-learn==1.9.1"
+    - "scipy==1.18.1"
+    - "threadpoolctl==3.8.0"
+    - "tzdata==2026.6"
+trained_on: ["the gait classifier was trained by Pfizer on its own lower-back recordings; not this dataset"]
+reported: []

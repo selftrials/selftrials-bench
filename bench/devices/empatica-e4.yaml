@@ -1,0 +1,56 @@
+id: empatica-e4
+title: Empatica E4
+maker: Empatica
+about: The E4 is a research wristband from Empatica that records the light sensor, movement, skin conductance and temperature. Its own heart rate, worked out on the band's software from the light sensor, is scored here against the chest ECG on the same people and windows as the open algorithms.
+outputs:
+  - task: heart-rate-activity
+    dataset: ppg-dalia-2019
+    source: "HR.csv in each person's S<n>_E4.zip inside the archive's data.zip, one heart rate a second after a start time and a rate."
+    made_by: "The dataset's own notes on the E4's files call HR.csv the average heart rate extracted from the BVP signal."
+    how: "Each 8-second window takes the latest heart rate the band stamped at or before the window's end, on the band's own clock, found by matching the dataset's wrist signal to the band's BVP.csv sample for sample."
+  - task: heart-rate-activity
+    dataset: galaxyppg-2025
+    source: "E4/HR.csv in each person's folder of the GalaxyPPG archive, one heart rate a second stamped in unix microseconds."
+    made_by: "The dataset's README calls E4/HR.csv the average heart rate processed once a second; the authors downloaded the band's files from Empatica's cloud."
+    how: "Each 8-second window takes the latest heart rate the band stamped at or before the window's end, on the band's own clock; all 23 of the dataset's people are scored."
+  - task: heart-rate-night
+    dataset: aauwss-2025
+    source: "empatica/subject_NN/HR.csv in the AAUWSS archive, Empatica's own export: one heart rate a second after a start time and a rate."
+    made_by: "Empatica's export, whose info.txt calls HR.csv the average heart rate extracted from the BVP signal."
+    how: "Each minute takes the latest heart rate the band stamped at or before the minute's end, after the band's clock is lined up with the sleep lab's: the two drift apart by up to 40 seconds a night."
+  - task: hrv-night
+    dataset: aauwss-2025
+    source: "empatica/subject_NN/IBI.csv in the AAUWSS archive, the band's own beat intervals, each stamped at the beat that closes it."
+    made_by: "Empatica's export, whose info.txt calls IBI.csv the time between individual heart beats extracted from the BVP signal."
+    how: "Each 5-minute window's RMSSD from the band's intervals by the reference's own rule: neighbouring intervals that share a beat and are both normal. The band leaves out beats it cannot find, so a window with too few neighbours goes unanswered."
+  - task: resting-hr-night
+    dataset: aauwss-2025
+    source: "empatica/subject_NN/HR.csv in the AAUWSS archive, one heart rate a second."
+    made_by: "Empatica's export. The E4 sells no resting heart rate of its own."
+    how: "The fixed rule the reference uses, on the band's heart rate: each minute's mean, then the lowest mean of 5 minutes in a row."
+  - task: training-load-activity
+    dataset: ppg-dalia-2019
+    source: "HR.csv in each person's S<n>_E4.zip inside the archive's data.zip, one heart rate a second after a start time and a rate."
+    made_by: "The dataset's own notes on the E4's files call HR.csv the average heart rate extracted from the BVP signal."
+    how: "Banister's TRIMP by the task's fixed rule on the band's own heart rate: each whole minute of the session the mean of the readings stamped in it, a minute without one taking the minute before's; a session is answered only where its readings fall in half its minutes or more."
+  - task: training-load-activity
+    dataset: galaxyppg-2025
+    source: "E4/HR.csv in each person's folder of the GalaxyPPG archive, one heart rate a second stamped in unix microseconds."
+    made_by: "The dataset's README calls E4/HR.csv the average heart rate processed once a second; the authors downloaded the band's files from Empatica's cloud."
+    how: "Banister's TRIMP by the task's fixed rule on the band's own heart rate: each whole minute of the session the mean of the readings stamped in it, a minute without one taking the minute before's; a session is answered only where its readings fall in half its minutes or more."
+measured:
+  - task: heart-rate-activity
+    placement: wrist
+    condition: activity
+    model: Empatica E4
+    people: 53
+    who: "Adults aged 18 to 54 (32 women, 21 men), chosen so that all six Fitzpatrick skin tones were about equally represented."
+    reference: "A chest ECG patch (Bittium Faros 180)."
+    obtained: "Heart rate downloaded directly from the E4, Empatica's own output."
+    cite: "Bent B, Goldstein BA, Kibbe WA, Dunn JP. npj Digit Med 2020;3:18."
+    url: https://doi.org/10.1038/s41746-020-0226-6
+    funded_by: "The first author's Duke FORGE Fellowship."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mae-bpm, value: 12.8 }
+    note: "Five minutes of treadmill walking, brisk enough to reach about half of maximum heart rate. Each person's mean error was averaged over people; at seated rest it was 11.3. The figures are in the paper's supplementary Table 3."

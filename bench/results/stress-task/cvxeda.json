@@ -1,0 +1,73 @@
+{
+  "task": "stress-task",
+  "algorithm": {
+    "id": "cvxeda",
+    "repo": "https://github.com/lciti/cvxEDA",
+    "commit": "7f518fed6477ceb093f34429e4fa8f497f11c152"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T10:15:49Z",
+  "seconds": 6,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:5270006ea51f0cbe45b3305ea6905246d0904ef84ec55bd657005d2c494c4a34"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "hongn-2025",
+      "digest": "sha256:cbda069654afb1c61b53162f702e5cd043d454dfd667a97724f748862e5101bb",
+      "people": 36,
+      "total": 36,
+      "missed": [],
+      "units": 269,
+      "metrics": {
+        "task-auroc": {
+          "value": 0.7271,
+          "low": 0.6509,
+          "high": 0.7968
+        },
+        "rating-spearman": {
+          "value": 0.1968,
+          "low": 0.0646,
+          "high": 0.3262
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "cogwear-2023",
+      "device": "empatica-e4",
+      "digest": "sha256:7d6dc2096158cdc990b89a3a90add1bb8b8b19e095d08eb77b98c58dd64e7353",
+      "people": 23,
+      "total": 23,
+      "missed": [],
+      "units": 46,
+      "metrics": {
+        "task-auroc": {
+          "value": 0.3043,
+          "low": 0.1304,
+          "high": 0.5217
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

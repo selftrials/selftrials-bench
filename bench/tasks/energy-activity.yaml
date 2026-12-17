@@ -1,0 +1,40 @@
+id: energy-activity
+title: Calories burned each minute of activity
+about: "Watches and rings sell the calories you burned: active calories, move goals, the day's total. They work them out from movement, heart rate and your body size. Here each method's calories for one minute of a lab activity (typing, walking, sweeping, cycling, running, stepping) are checked against the energy measured from the breath, the oxygen taken in and the carbon dioxide breathed out."
+takes: [accel, heart-rate]
+gives: energy
+measure: energy
+condition: activity
+at: { kind: windows, width_s: 60, step_s: 60 }
+unit: one minute of an activity, its third, fourth or fifth
+status: "Provisional: two lab studies of 25 and 17 people, in five-minute bouts. HAbitsLab's 25 all live with obesity."
+metric: { id: mae-kcal, name: "Mean error, kcal a minute", better: lower, about: "The average gap between the method's calories and the breath's over one minute, in kilocalories, over every minute of every person together." }
+also:
+  - { id: within-20-pct, name: Within 20 percent, better: higher, about: "The share of minutes where the method's calories are within 20% of the breath's. Mean absolute percentage error is not a bench metric; this is the nearest the bench gives." }
+  - { id: bias-kcal, name: "Mean difference, kcal a minute", better: zero, about: "The method's calories less the breath's, averaged over minutes: below zero means it reads low." }
+  - { id: loa-low-kcal, name: "Lower limit of agreement", better: zero, about: "The mean difference less 1.96 standard deviations of the differences: 95 in 100 minutes sit above it." }
+  - { id: loa-high-kcal, name: "Upper limit of agreement", better: zero, about: "The mean difference plus 1.96 standard deviations of the differences: 95 in 100 minutes sit below it." }
+  - { id: answered, name: Share of minutes answered, better: higher, about: "The share of scored minutes the method gave calories for. A minute it leaves out is not counted in its errors, so a method that answers few minutes is checked on less." }
+note: "The reference is total energy, resting included, over each minute, by Weir's equation: kcal a minute = 3.941 × oxygen uptake + 1.106 × carbon dioxide output, both in litres a minute (Weir JB de V, J Physiol 1949;109:1-9, without the urine nitrogen term). Only the third to fifth minutes of each 5-minute activity are scored, once breathing has settled to the work; HAbitsLab's authors drop the first two minutes for the same reason. WEEE's mask measures oxygen only, so its reference takes an exchange ratio of 0.85, 4.881 kcal a litre of oxygen; a true ratio between 0.7 and 1.0 would move a minute by 3.4% either way. A method that works out active calories only, or kcal per kilogram, is turned into total kcal by its adapter with the person's own weight, which every recording carries. Each dataset stays under its own heading: the people, the carts and the activities differ."
+datasets:
+  - id: habitslab-2025
+    people: 25
+    at: given
+    unit: one minute of an activity, its third, fourth or fifth, as the cart covers it
+    devices: [fossil-sport-gen-4, actigraph-gt3x-plus]
+    reference: "Energy each minute from a Vyaire Vmax Encore metabolic cart, breath by breath, by Weir's equation, in 25 adults with obesity (BMI 30 and over) in a lab in Chicago, through twelve 5-minute activities each followed by 5 minutes of rest: typing, walking at 2 and 3.5 mph, standing and fidgeting, squats, reading, an aerobics video, sweeping, wall push-ups, running at 4 mph, lying down and a step test."
+    split: { kind: all, note: "Every person with a cart file is scored and nothing here is trained by the bench. The archive holds 26 people; P1011 has no metabolic cart file, so 25 are here. Only the activities the authors' log marks to include are scored (the log has no such column for nine people, whose every activity is kept). The method sees the Fossil Sport smartwatch on the dominant wrist (20 a second, ranked) and, as a second run, the ActiGraph GT3X+ on the opposite hip (60 a second). The authors' own model was trained on these people, so it is not scored here. The watch's own light signal in the archive is not a usable pulse, so no heart rate method can run on this dataset." }
+  - id: weee-2022
+    people: 17
+    at: given
+    unit: one minute of a phase, its third, fourth or fifth, as the mask covers it
+    device: empatica-e4
+    reference: "Energy each minute from oxygen uptake measured by a VO2 Master Analyzer mask, once a second, by Weir's equation at an exchange ratio of 0.85, in 17 healthy adults in Cambridge, UK, through about 5 minutes each of sitting, standing, cycling at two speeds and running at two speeds."
+    split: { kind: all, note: "Every person is scored and nothing here is trained. The method sees an Empatica E4 on the non-dominant wrist: acceleration (32 a second), its blood volume pulse and its own heart rate once a second. P14's study sheet gives the same start for the last four phases, before the first, so only P14's sitting and standing are scored. The archive's Fitbit Sense and Apple Watch exports come from one account the study's watches were signed into, so their calories were worked out from that account's age, sex and weight, not each person's; they are not scored as the watches' own answers." }
+listed:
+  - id: ingraham-2019
+    title: Ingraham and colleagues, body sensors and energy expenditure in six activities
+    url: https://doi.org/10.6084/m9.figshare.7473191.v4
+    people: 10
+    reference: Energy from a metabolic cart in six lab activities, beside many research sensors on the body.
+    why: "Not held. Its figshare page could not be read to check the licence, and its sensors are research units across the body rather than a wrist or ring device."

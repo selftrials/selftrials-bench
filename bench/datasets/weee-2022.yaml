@@ -1,0 +1,83 @@
+id: weee-2022
+title: WEEE, wearable energy expenditure
+url: https://zenodo.org/records/6420886
+doi: 10.5281/zenodo.6420886
+licence: { name: Creative Commons Attribution 4.0 International, url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Gashi S, Min C, Montanari A, Santini S, Kawsar F. WEEE, a multi-device and multi-modal dataset for wearable human energy expenditure estimation. Scientific Data 9, 537 (2022). Data: Zenodo, https://doi.org/10.5281/zenodo.6420886"
+version: "Zenodo record of 2022-04-07, dataset.zip"
+download: https://zenodo.org/records/6420886
+digest: "sha256:8b3f2cc30b4db3094d42c5e1a9138d2846b848d979f300b8f9279548e4d20c70"
+files:
+  - { path: dataset.zip, url: "https://zenodo.org/api/records/6420886/files/dataset.zip/content", sha256: "44eb24c2b65523dfc9fd1fd59feefc89277a37ee5a88652c52f8dff22cd4a401", bytes: 651557047 }
+members:
+  - { path: "dataset/Demographics.csv", sha256: "430785e97377929d71dd9f9814a87f226f218df0e9961822b9ae115913f8d52a", bytes: 654 }
+  - { path: "dataset/P01/E4/ACC.csv", sha256: "52267ee2a57f1f52ff947de591a647f84255afcf76960819c79ef3e3f091d97d", bytes: 699632 }
+  - { path: "dataset/P01/E4/BVP.csv", sha256: "63c8c9646a5771bc9fa22ea821b3523142f6af9dc4edd885618a1b7e8b36c77f", bytes: 931440 }
+  - { path: "dataset/P01/E4/HR.csv", sha256: "a0763b2c4353923e216e8ffa7176359819e828d9ff98357b156f90d14c813c4a", bytes: 14942 }
+  - { path: "dataset/P01/VO2/DataAverage.csv", sha256: "f4204c05813b84b77cdcba6ea31104f741879dd8ce6db7c73ddaabb9180a5141", bytes: 185618 }
+  - { path: "dataset/P02/E4/ACC.csv", sha256: "6029a3d12edde37f75a3bcf9060d2c5e550a8148c4f8daf5a2a45b1b0b4a1014", bytes: 1232670 }
+  - { path: "dataset/P02/E4/BVP.csv", sha256: "978be95c25ba99c2dcb0dc2261c705df75570ccdc78bd44f7b8d83df7df40742", bytes: 1513764 }
+  - { path: "dataset/P02/E4/HR.csv", sha256: "0f997948c07b8bdffb9a31541d5b4ff0ef7899641945ada7222f42169ddf04a2", bytes: 24738 }
+  - { path: "dataset/P02/VO2/DataAverage.csv", sha256: "4f596821165839b4858e75ad38885478e10480968ed0cd5270a625d38428ca99", bytes: 213665 }
+  - { path: "dataset/P03/E4/ACC.csv", sha256: "95bc80ae51b69d8a3984f4c87a09c58f291b60c8bb4527f31f891e3106803128", bytes: 1144997 }
+  - { path: "dataset/P03/E4/BVP.csv", sha256: "e84220faf0273b670bbdcf49e5d50eb4728615408c76e8473e86559e7e40f472", bytes: 1439835 }
+  - { path: "dataset/P03/E4/HR.csv", sha256: "7f907ef4205dca8080d3a0fa797c9950deda804734183a9007cad340d17a664b", bytes: 22545 }
+  - { path: "dataset/P03/VO2/DataAverage.csv", sha256: "860edb0e6b3997d3243dc3a4400a070d1173812404186659ec32471a6482f2a1", bytes: 192236 }
+  - { path: "dataset/P04/E4/ACC.csv", sha256: "dceab6d3468e0aa8bb765adbb672fc5490fac3edf8f07b3a63499f41d82e96fb", bytes: 1266241 }
+  - { path: "dataset/P04/E4/BVP.csv", sha256: "2abf3a84a12d153805dfe3543e54444ed317d2abcfa2abca38afc344d6897619", bytes: 1490069 }
+  - { path: "dataset/P04/E4/HR.csv", sha256: "15f95d000f09f6f18ffd12a2832e8811d3bd216b02cd7e67bd4e55183277ca05", bytes: 24937 }
+  - { path: "dataset/P04/VO2/DataAverage.csv", sha256: "eaf534fb4b83161e46773e0c2005b80174149a2cc105be6daac8ff5288a43fdd", bytes: 186105 }
+  - { path: "dataset/P05/E4/ACC.csv", sha256: "e66029040ae36a230eae369b600fdd969380b8b44f2bd91ef0254d825300264c", bytes: 1076860 }
+  - { path: "dataset/P05/E4/BVP.csv", sha256: "2c484e5cfa8b6c736b53e994398cf102968f2b8f87fd8d40e987436e5fc12b56", bytes: 1352233 }
+  - { path: "dataset/P05/E4/HR.csv", sha256: "bc5538c553cb55e8cfcaa76ab53f86b4030d6f571f143ad15e3dcc82e4137588", bytes: 22235 }
+  - { path: "dataset/P05/VO2/DataAverage.csv", sha256: "2c4aeb25a711ad768e2239bb2f92f02c9eaf26cf4909a3774de906106b107e5d", bytes: 177156 }
+  - { path: "dataset/P06/E4/ACC.csv", sha256: "260456c2eea4e36576f048e794ebc71616f1f11b2e3bc06502a879964cf5e482", bytes: 897441 }
+  - { path: "dataset/P06/E4/BVP.csv", sha256: "1fad44c0300bfe7d042ce64c47aed1bacfbe8833aa787df8d3d55f0eb8d8f5bf", bytes: 1175283 }
+  - { path: "dataset/P06/E4/HR.csv", sha256: "3f39c0042f9e0be43ff3bcfed5ed602b101f8caf374b1f076b5160a31f6aca84", bytes: 18328 }
+  - { path: "dataset/P06/VO2/DataAverage.csv", sha256: "88c4d1cafb6306a015a16bfd07faf58c52d06bdb8b850e150b06b0e33bed3019", bytes: 193559 }
+  - { path: "dataset/P07/E4/ACC.csv", sha256: "15335da91bcf6c7ac415ba7022dce3707ea301e11bc45debe612293a0085eb8d", bytes: 936365 }
+  - { path: "dataset/P07/E4/BVP.csv", sha256: "a320d7d221188fd825fb987b60e7357d71ec8c311a378225229e9dd0187a1dd5", bytes: 1148241 }
+  - { path: "dataset/P07/E4/HR.csv", sha256: "722b49c5fbaad7d3b3e3b99fa8cc6ec200e524e5b7c7f891f6230f91882df9b2", bytes: 18918 }
+  - { path: "dataset/P07/VO2/DataAverage.csv", sha256: "e9ba2acdb439946772944556049657957722c5d3e7e7582cdca4db3cd71b244d", bytes: 184609 }
+  - { path: "dataset/P08/E4/ACC.csv", sha256: "97c30edabf21c208d04e9b95342d38ead22b7ffcf1e3899c2e6f934d9966cfd7", bytes: 927303 }
+  - { path: "dataset/P08/E4/BVP.csv", sha256: "206832aa50aee9d7a70112b0b59e115761a3dea1fd0b0b6383528b3170c2e738", bytes: 1258506 }
+  - { path: "dataset/P08/E4/HR.csv", sha256: "4a539a314fad8276fc3377994714e35cf36b589098ae6eb3e76f071afcf2683b", bytes: 19648 }
+  - { path: "dataset/P08/VO2/DataAverage.csv", sha256: "04a2ff1b65897fdb6b98e41398a8c4329365df95f4c28bac8108395b3cf533d7", bytes: 175669 }
+  - { path: "dataset/P09/E4/ACC.csv", sha256: "dc0ac791438374ed1151c1b7b9c0e465bab76c04ce1a4f701788e0cc2392e2d5", bytes: 768409 }
+  - { path: "dataset/P09/E4/BVP.csv", sha256: "411bec91d5f116a9cb9b4258ad42d6bb95532d33f6446421bd2b234bbd21b86f", bytes: 955904 }
+  - { path: "dataset/P09/E4/HR.csv", sha256: "9636d01f9d0e79b0779439218ec78492c498e1f19e87db463031718e5baadc95", bytes: 15678 }
+  - { path: "dataset/P09/VO2/DataAverage.csv", sha256: "8d74f59a23dda52b6449b4918a7c8c485e7c5900f1ce613b2019505246e06c0d", bytes: 181148 }
+  - { path: "dataset/P10/E4/ACC.csv", sha256: "ea5be0c2401a413d39f3107ae1901f105020c68f9d30b7552e305b38880670bd", bytes: 1100892 }
+  - { path: "dataset/P10/E4/BVP.csv", sha256: "a7e82516962beeab757a892d1a3ca7af1f7f7dd3c604a1414ac288d4963f26f4", bytes: 1286971 }
+  - { path: "dataset/P10/E4/HR.csv", sha256: "ab403cc1da97f28f179798f44a9835aaa99e63730d5dc50ad3908255221cfd84", bytes: 21993 }
+  - { path: "dataset/P10/VO2/DataAverage.csv", sha256: "2cc81ddcacc58872fe58bd013897a884d2f42d7ad68cd279bd780241c207f3bc", bytes: 140754 }
+  - { path: "dataset/P11/E4/ACC.csv", sha256: "e0d3740810156e935adcb6b3fbd2c6f54ad4e15f5587d279435cfa66eb9510ce", bytes: 1470211 }
+  - { path: "dataset/P11/E4/BVP.csv", sha256: "dc4bcc71adc81834d9958b9ecde8b179cc9049077b34b4342c34709c7e74bf32", bytes: 1923079 }
+  - { path: "dataset/P11/E4/HR.csv", sha256: "15a856fa6170fc52e1fbd62c18f52122db0b37d66d97bc0f0bf0fb663c93a919", bytes: 30526 }
+  - { path: "dataset/P11/VO2/DataAverage.csv", sha256: "aaa99ee5e088e1b43d4fb65259cbfe83a11dbd7ac7a1f2297e197bf95d594568", bytes: 186575 }
+  - { path: "dataset/P12/E4/ACC.csv", sha256: "ef0f9e69fba34a1ee7bc28dc7dd36de32eefe6148f5afe752f8efff623fb8387", bytes: 1364295 }
+  - { path: "dataset/P12/E4/BVP.csv", sha256: "15a66164ac94aef4877f69f7ed63f0b0195fa5776315b8d0e0af4dccffef46ca", bytes: 1791500 }
+  - { path: "dataset/P12/E4/HR.csv", sha256: "7d313ea9d7c954421b099191302228b4498ccff8d430ba5234064d15bec075ae", bytes: 27930 }
+  - { path: "dataset/P12/VO2/DataAverage.csv", sha256: "5481a72144bdcf04e42a0bf2478a3516bebaf4adcf47b3d131f4a00c278464fb", bytes: 201136 }
+  - { path: "dataset/P13/E4/ACC.csv", sha256: "aa7768816b7469877eb10e71c12a37c0410d68cfd1808673098521d5011c385d", bytes: 842849 }
+  - { path: "dataset/P13/E4/BVP.csv", sha256: "eb375fbda827b09d681eed556f8c44ecd176e26874881a05d73f0b72f6ff5cfc", bytes: 997378 }
+  - { path: "dataset/P13/E4/HR.csv", sha256: "cec0dc471f26d8cd9a4dc99cc2549ffba485f43aad02dea1fada61ae14992d84", bytes: 15946 }
+  - { path: "dataset/P13/VO2/DataAverage.csv", sha256: "0b75e5015528b923b1dff0183574764c242262f898fa70a8d0059b71789b019a", bytes: 186746 }
+  - { path: "dataset/P14/E4/ACC.csv", sha256: "f885275b794e4aa21c9945053178fec2357395a16b1d62e3d28577a72d1a1f88", bytes: 848722 }
+  - { path: "dataset/P14/E4/BVP.csv", sha256: "6111328f339e3d57cc6ee617b8bfaf2654e852be4d29e19bf1f7bd480ee175bb", bytes: 1138264 }
+  - { path: "dataset/P14/E4/HR.csv", sha256: "9bb7b17e98e7245c9a31c43b2b2e9ef01e1bb5180618f0be6a3e733fcaf97912", bytes: 17566 }
+  - { path: "dataset/P14/VO2/DataAverage.csv", sha256: "c856afaaec7fbf047bb690f82717ab040b91c956c043a445252939bc2b6c6d40", bytes: 111688 }
+  - { path: "dataset/P15/E4/ACC.csv", sha256: "b3ec36619ed6a83e47d2df689fe68b85477346f3c3bae373a3a2aa12da7aee40", bytes: 1030483 }
+  - { path: "dataset/P15/E4/BVP.csv", sha256: "c2e4e6011dd73c4e371589d916d3074c8e64ac3209fbc266f37d6fb42c1dd751", bytes: 1292778 }
+  - { path: "dataset/P15/E4/HR.csv", sha256: "afa16596209b8b0b69ab1194f565b72a88a8d59367625468cf5b1a1009fe6733", bytes: 21529 }
+  - { path: "dataset/P15/VO2/DataAverage.csv", sha256: "6c2400f68269cd17bd5d0eeef875e1bb6b5a68b6b74e5b249a852aae85383aa9", bytes: 187664 }
+  - { path: "dataset/P16/E4/ACC.csv", sha256: "7c8362d8da5707d90b7a1e29b079723fedba30bef8318b547140adceac8a0913", bytes: 1480279 }
+  - { path: "dataset/P16/E4/BVP.csv", sha256: "205e636625eaf300c1bcffb44ca62dae7450772cad20455ada045fd5119d8373", bytes: 1860908 }
+  - { path: "dataset/P16/E4/HR.csv", sha256: "2002b21a7eb7053e6d5d4f7b22c01f3cfbf950c36ff8d95cb85c5fb7a1f26295", bytes: 29432 }
+  - { path: "dataset/P16/VO2/DataAverage.csv", sha256: "9c2fb5f2aee46988d5265f84ce6c32eb07005a4bc5e2f2d4a37801e7baae92b2", bytes: 151710 }
+  - { path: "dataset/P17/E4/ACC.csv", sha256: "a22f4379a998a9dbb94286e0c0653e0ef67c8c39fab485c22928b082155604b8", bytes: 1311844 }
+  - { path: "dataset/P17/E4/BVP.csv", sha256: "e8d2be13a39b65d43813c9a54bba6aa6ad40a93bfff128f58f08819b512665c9", bytes: 1732402 }
+  - { path: "dataset/P17/E4/HR.csv", sha256: "c5857c759037bb5f5a1039221d48385d5c0f2d0dde29375d0ad4601629aee99f", bytes: 27465 }
+  - { path: "dataset/P17/VO2/DataAverage.csv", sha256: "02106f76b3fda9819085ef1ee3de8d93555ce52c0752d9ff392001df169c17b8", bytes: 186240 }
+  - { path: "dataset/Study_Information.csv", sha256: "dce08d2722d82a98bc3df361154a12473014356fbbc7c2dd71eedca024369149", bytes: 3460 }

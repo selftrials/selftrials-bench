@@ -1,0 +1,127 @@
+{
+  "task": "af-rr",
+  "algorithm": {
+    "id": "ltaf-detection",
+    "repo": "https://github.com/tabaraei/LTAF-detection",
+    "commit": "3db1537958397916a83f5bda4afc1b50fe34bb78"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T09:31:18Z",
+  "seconds": 1819,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:f34ff5af1cdb12b86091864777c268294c30c59d1e3effacef0eeb13c1e02667"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "mitbih-af-1983",
+      "digest": "sha256:f58593f06b1d591f4bdaf7873173c475a2f3bbd89067ff90ba8cb284c6240f75",
+      "people": 25,
+      "total": 25,
+      "missed": [],
+      "units": 29895,
+      "metrics": {
+        "af-balanced-accuracy": {
+          "value": 0.9791,
+          "low": 0.9651,
+          "high": 0.9881
+        },
+        "af-sensitivity": {
+          "value": 0.9726,
+          "low": 0.9454,
+          "high": 0.9902
+        },
+        "af-specificity": {
+          "value": 0.9856,
+          "low": 0.9755,
+          "high": 0.9942
+        },
+        "af-f1": {
+          "value": 0.9742,
+          "low": 0.9535,
+          "high": 0.9863
+        },
+        "af-precision": {
+          "value": 0.9759,
+          "low": 0.9508,
+          "high": 0.9908
+        },
+        "af-episodes-found": {
+          "value": 0.7683,
+          "low": 0.6608,
+          "high": 0.9109
+        },
+        "af-episode-precision": {
+          "value": 0.8122,
+          "low": 0.6789,
+          "high": 0.9163
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "chest"
+    },
+    {
+      "id": "ltaf-2007",
+      "digest": "sha256:5554e1c3bc04e51414f9c98f55f11a51e743d172d947c2b477b501321d4e05ab",
+      "people": 84,
+      "total": 84,
+      "missed": [],
+      "units": 225738,
+      "metrics": {
+        "af-balanced-accuracy": {
+          "value": 0.9259,
+          "low": 0.8955,
+          "high": 0.9524
+        },
+        "af-sensitivity": {
+          "value": 0.8931,
+          "low": 0.8392,
+          "high": 0.9416
+        },
+        "af-specificity": {
+          "value": 0.9587,
+          "low": 0.924,
+          "high": 0.9829
+        },
+        "af-f1": {
+          "value": 0.926,
+          "low": 0.8921,
+          "high": 0.9533
+        },
+        "af-precision": {
+          "value": 0.9615,
+          "low": 0.9292,
+          "high": 0.9847
+        },
+        "af-episodes-found": {
+          "value": 0.6155,
+          "low": 0.5183,
+          "high": 0.7246
+        },
+        "af-episode-precision": {
+          "value": 0.7638,
+          "low": 0.6092,
+          "high": 0.8862
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "chest"
+    }
+  ]
+}

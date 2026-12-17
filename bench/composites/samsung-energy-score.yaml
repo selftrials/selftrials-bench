@@ -1,0 +1,98 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: samsung-energy-score
+maker: Samsung
+name: Energy Score
+family: energy
+type: energy_score.samsung
+open: false
+code: null
+licence: null
+scale: 0 to 100, where higher means more energy for the day, with no named bands
+about: How much energy you have for the day, from your sleep, your activity and your heart during the night.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Described in words: yesterday's activity is compared with your usual load (an acute to chronic workload ratio),
+      and sleep follows an "energy reservoir" model. The rule that joins the parts is not published.
+    sources: [samsung-newsroom-2024]
+  inputs:
+    state: published
+    says: >-
+      Activity, sleep (the 7-day average, regular sleep and wake times, how fast you fall asleep), and heart rate and
+      HRV during sleep. Age and sex set how much each counts.
+    sources: [samsung-newsroom-2024, samsung-energy-help]
+  weights:
+    state: not-published
+    says: Samsung says the weights depend on your age and sex and are set with AI, but gives no numbers.
+    checked: 2026-12-16
+    sources: [samsung-newsroom-2024, uga-2024, samsung-energy-help]
+  baseline:
+    state: partly
+    says: >-
+      Sleep uses a 7-day average and activity is compared with your usual, over a window that is not stated. A first
+      score comes after 24 hours of wear, and Samsung advises 7 days for a better one.
+    sources: [samsung-newsroom-2024, samsung-energy-help]
+  version:
+    state: not-published
+    says: >-
+      No version number or changelog. The help page says only that Galaxy Watch 7 and Watch Ultra work it out with
+      Galaxy AI, and that it needs Samsung Health 6.27 or later.
+    checked: 2026-12-16
+    sources: [samsung-energy-help]
+  validation:
+    state: partly
+    says: >-
+      Samsung's 2024 press release says a University of Georgia team, working with Samsung Research, found a
+      significant link between the score, cognitive tests and self-rated energy and fatigue. Neither page gives a
+      participant count or numbers, and no paper turned up.
+    by: both
+    paid_by: Not stated
+    sources: [samsung-newsroom-2024, uga-2024]
+inputs:
+  - name: Activity, yesterday's against your usual
+    task: steps-walk
+    sources: [samsung-newsroom-2024, samsung-ring-help]
+  - name: Sleep length, as a 7-day average
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [samsung-newsroom-2024]
+  - name: Regular sleep and wake times
+    task: sleep-wake-night
+    sources: [samsung-newsroom-2024]
+  - name: Time to fall asleep
+    type: sleep.latency
+    task: sleep-wake-night
+    sources: [samsung-newsroom-2024]
+  - name: Deep and REM sleep, named for the Galaxy Ring
+    task: sleep-stages-night
+    sources: [samsung-ring-help]
+  - name: Heart rate during sleep
+    type: hr
+    task: heart-rate-night
+    sources: [samsung-newsroom-2024, samsung-energy-help]
+  - name: HRV during sleep
+    task: hrv-night
+    sources: [samsung-newsroom-2024, samsung-ring-help]
+  - name: Age and sex, which set the weights
+    task: null
+    sources: [samsung-newsroom-2024, uga-2024]
+sources:
+  samsung-energy-help:
+    title: "Samsung Netherlands help: Energy Score on the Watch 8 (in Dutch)"
+    url: https://www.samsung.com/nl/support/mobile-devices/energy-score-watch8/
+    year: 2026
+  samsung-ring-help:
+    title: "Samsung Gulf help: how to check your Energy Score with the Galaxy Ring"
+    url: https://www.samsung.com/ae/support/mobile-devices/how-to-check-energy-score-with-the-galaxy-ring/
+    year: 2026
+  samsung-newsroom-2024:
+    title: "Samsung Newsroom: Samsung and the University of Georgia define and measure energy"
+    url: https://news.samsung.com/global/samsung-collaborates-with-the-university-of-georgia-to-define-and-measure-energy-for-innovative-digital-health-experiences
+    year: 2024
+  uga-2024:
+    title: "University of Georgia: Samsung Electronics and UGA to develop a new digital health experience"
+    url: https://coe.uga.edu/news/2024-07-samsung-electronics-uga-to-develop-new-digital-health-experience/
+    year: 2024

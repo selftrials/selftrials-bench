@@ -1,0 +1,25 @@
+id: accelee-hildebrand-nonlinear
+title: Hildebrand non-linear calories from raw acceleration (accelEE)
+about: "A curve instead of a line through Hildebrand and colleagues' wrist data (Ellingson and colleagues, Physiological Measurement 2017): oxygen uptake per kilogram is 0.901 times each second's ENMO to the power 0.534, with no cut point, so light movement counts above rest. Run here as accelEE's own R code (Hibbing, Children's Mercy Kansas City), whose answer per kilogram is multiplied by each person's own weight."
+repo: https://github.com/paulhibbing/accelEE
+commit: "c35bcae75616e97e1d9353e53a9a4e1e848abad7"
+version: "0.3.2"
+licence: MIT
+measures:
+  energy: {call: "adapter:HILDEBRAND[nonlinear]", form: view}
+  active-minutes: {call: "adapter:ACTIVE[nonlinear]", form: view}
+entry: py/bench/adapters/energy.py
+install: archive
+build: ["cp 'R/0a_global_vars_&_imports.R' R/globals.R"]
+keep: [R/globals.R, R/zz_utils.R, R/predict_model.R, R/vo2_EE.R, R/generic_features.R, R/Hildebrand.R]
+fits:
+  signals: [accel]
+  placement: [wrist]
+counts: "No counts. Raw acceleration in g on an even grid at the device's own rate where it is a multiple of 10 (the Fossil watch's 20, the ActiGraph's 60 a second), else by straight lines onto the multiple of 10 below it (the E4's 32 to 30), which accelEE requires. accelEE's own R files at this commit are sourced in R 4.2 from Debian 12 rather than the whole package, whose PAutilities dependency needs a newer ggplot2 than Debian has: hildebrand_nonlinear() at every default (with its warnings about clamped values turned off, which changes no value); it has one curve, made for the wrist, so a hip run is outside what it was made for. Its two calls into PAutilities are stood in for by the adapter: the litres-of-oxygen to kcal factor at accelEE's default exchange ratio of 0.85 (Lusk's 4.862) and the epoch length. The answer for a minute is the mean of its 60 seconds' kcal per kg per minute times the person's weight; a minute with a gap in the acceleration has no answer. For active minutes, each whole minute of a stretch whose kcal per kg per minute reaches 3 METs, one MET being 1 kcal per kg an hour, counts as one; the stretch's answer is how many do."
+env:
+  python: "3.12"
+  runtime_apt: [r-base-core, r-cran-dplyr, r-cran-lubridate, r-cran-magrittr, r-cran-rlang]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing here: fitted by Ellingson and colleagues on Hildebrand and colleagues' wrist data from their own lab"]
+reported: []

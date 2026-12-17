@@ -1,0 +1,115 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: noop-charge
+maker: NOOP
+name: Charge
+family: recovery
+type: null
+open: true
+code: https://github.com/ryanbr/noop/blob/2a1de7609843b095505274ad6fc811757210be80/Packages/StrandAnalytics/Sources/StrandAnalytics/RecoveryScorer.swift#L316-L392
+licence: PolyForm-Noncommercial-1.0.0
+scale: >-
+  0 to 100. Red is under 34, yellow 34 to 66, green 67 and up; a night right at your usual scores about 58.
+about: >-
+  NOOP's recovery score: how recovered you are, led by last night's HRV against your own baseline, worked out on
+  your own device from a WHOOP 4.0 strap's own signals.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: published
+    says: >-
+      A weighted average of z-scores for HRV, resting heart rate and breathing rate (both reversed), a sleep term
+      ((Rest score / 100 - 0.85) / 0.12) and minus the skin-temperature change in degrees C, over the terms
+      present. That z becomes 100 / (1 + e^(-1.6(z + 0.2))), held between 0 and 100.
+    sources: [code-charge, code-charge-inputs]
+  inputs:
+    state: published
+    says: >-
+      Nightly HRV (RMSSD), resting heart rate (lowest 5 minutes of the main sleep), breathing rate from the
+      heartbeat rhythm, the app's Rest sleep score, and skin-temperature change. Two more terms in the code are
+      not passed by the app.
+    sources: [code-charge, code-charge-inputs, code-rest, app-charge-explainer]
+  weights:
+    state: published
+    says: >-
+      HRV 0.55, resting heart rate 0.20, Rest 0.15, breathing rate 0.05, skin temperature 0.05, renormalised over
+      what was measured. HRV is required.
+    sources: [code-charge, app-charge-explainer]
+  baseline:
+    state: published
+    says: >-
+      HRV, resting heart rate, breathing and skin temperature each keep a running average (half-life 14 nights, 3
+      while new) and spread (half-life 21 nights), with freak nights clamped. A score needs 4 valid HRV nights.
+    sources: [code-baselines, code-charge]
+  version:
+    state: published
+    says: >-
+      App releases carry version numbers (12.0.0 on 4 October 2026), and the changelog lists Charge changes, such
+      as its baseline fixes.
+    sources: [changelog, releases]
+  validation:
+    state: not-published
+    says: >-
+      Not tested against any health outcome. A code comment says Charge tracked Oura's readiness at r about 0.71,
+      with no data or method published; that compares two scores, not a score with an outcome.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [code-charge, changelog]
+inputs:
+  - name: Nightly HRV (RMSSD)
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [code-charge-inputs]
+  - name: Resting heart rate (lowest 5 minutes of the main sleep)
+    type: hr.resting
+    task: resting-hr-night
+    sources: [code-charge-inputs]
+  - name: Breathing rate while asleep, from the heartbeat rhythm
+    type: resp_rate.nightly
+    task: breathing-rate-night
+    sources: [code-charge-inputs]
+  - name: Total sleep against your sleep need (through Rest)
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [code-rest]
+  - name: Sleep efficiency (through Rest)
+    type: sleep.efficiency
+    task: sleep-wake-night
+    sources: [code-rest]
+  - name: Deep and REM share of sleep (through Rest)
+    task: sleep-stages-night
+    sources: [code-rest]
+  - name: Skin-temperature change from your usual
+    type: skin_temp.deviation
+    task: null
+    sources: [code-charge, code-charge-inputs]
+sources:
+  code-charge:
+    title: "NOOP: the Charge score, in code"
+    url: https://github.com/ryanbr/noop/blob/2a1de7609843b095505274ad6fc811757210be80/Packages/StrandAnalytics/Sources/StrandAnalytics/RecoveryScorer.swift
+    year: 2026
+  code-charge-inputs:
+    title: "NOOP: what feeds Charge each night"
+    url: https://github.com/ryanbr/noop/blob/2a1de7609843b095505274ad6fc811757210be80/Packages/StrandAnalytics/Sources/StrandAnalytics/AnalyticsEngine.swift#L740-L948
+    year: 2026
+  code-rest:
+    title: "NOOP: the Rest sleep score"
+    url: https://github.com/ryanbr/noop/blob/2a1de7609843b095505274ad6fc811757210be80/Packages/StrandAnalytics/Sources/StrandAnalytics/AnalyticsEngine.swift#L1215-L1324
+    year: 2026
+  code-baselines:
+    title: "NOOP: personal baselines"
+    url: https://github.com/ryanbr/noop/blob/2a1de7609843b095505274ad6fc811757210be80/Packages/StrandAnalytics/Sources/StrandAnalytics/Baselines.swift
+    year: 2026
+  app-charge-explainer:
+    title: "NOOP: the app's own explanation of Charge"
+    url: https://github.com/ryanbr/noop/blob/2a1de7609843b095505274ad6fc811757210be80/Strand/Screens/IntelligenceView.swift#L206
+    year: 2026
+  changelog:
+    title: "NOOP: changelog"
+    url: https://github.com/ryanbr/noop/blob/2a1de7609843b095505274ad6fc811757210be80/CHANGELOG.md
+    year: 2026
+  releases:
+    title: "NOOP: releases"
+    url: https://github.com/ryanbr/noop/releases
+    year: 2026

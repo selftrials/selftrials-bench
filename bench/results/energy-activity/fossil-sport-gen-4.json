@@ -1,0 +1,63 @@
+{
+  "task": "energy-activity",
+  "device": {
+    "id": "fossil-sport-gen-4"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T09:27:18Z",
+  "seconds": 1,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "habitslab-2025",
+      "digest": "sha256:785c2984c3b7fd15f9fc4da11f7db007437d7389dc52f86c92e56d50549628a3",
+      "people": 25,
+      "total": 25,
+      "missed": [],
+      "units": 659,
+      "metrics": {
+        "mae-kcal": {
+          "value": 2.1296,
+          "low": 1.7693,
+          "high": 2.4983
+        },
+        "within-20-pct": {
+          "value": 0.4188,
+          "low": 0.371,
+          "high": 0.4669
+        },
+        "bias-kcal": {
+          "value": -1.8384,
+          "low": -2.2431,
+          "high": -1.4245
+        },
+        "loa-low-kcal": {
+          "value": -7.4826,
+          "low": -8.6291,
+          "high": -6.2814
+        },
+        "loa-high-kcal": {
+          "value": 3.8057,
+          "low": 3.2421,
+          "high": 4.3167
+        },
+        "answered": {
+          "value": 0.9772,
+          "low": 0.9625,
+          "high": 0.9907
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

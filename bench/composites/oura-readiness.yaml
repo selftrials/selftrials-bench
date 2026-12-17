@@ -1,0 +1,111 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: oura-readiness
+maker: Oura
+name: Readiness Score
+family: readiness
+type: readiness.oura
+open: false
+code: null
+licence: null
+scale: 0 to 100, where 85 and up is Optimal, 70 to 84 Good, 60 to 69 Fair and 59 or below Pay attention
+about: How prepared you are to take on the day, from your overnight recovery, your sleep and your body's signals.
+checked: 2026-12-16
+terms: "Built from Oura's public pages only. Nothing here comes from Oura's API or from an Oura ring, and Oura's own scores are never fitted or imitated."
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Oura says what moves some contributors, such as a lowest heart rate 3 to 5 bpm above your usual, or 6 hours of
+      sleep after your heart rate bottoms out. How the ten contributors become one number is not published.
+    sources: [oura-readiness-contributors, doherty-2025]
+  inputs:
+    state: published
+    says: >-
+      Ten contributors in three groups: recovery (HRV balance, resting heart rate, time in recovery state), sleep (total,
+      restorative, time awake, fragmentation) and body balance (temperature, breathing rate, nighttime breathing).
+    sources: [oura-readiness-contributors, oura-readiness-score]
+  weights:
+    state: not-published
+    says: Oura gives no share or order for the ten contributors.
+    checked: 2026-12-16
+    sources: [oura-readiness-contributors, oura-readiness-blog, doherty-2025]
+  baseline:
+    state: partly
+    says: >-
+      Most contributors are read against your own averages, where long-term means the past two months, and the first
+      two weeks build them. HRV balance leans on the past few weeks without an exact window, and restorative sleep is
+      compared with typical amounts for your age.
+    sources: [oura-readiness-contributors, oura-readiness-score]
+  version:
+    state: partly
+    says: >-
+      No version number or changelog. A December 2026 update dropped previous-day activity, activity balance, sleep
+      balance and sleep regularity, and added contributors such as respiratory rate and sleep fragmentation.
+    sources: [oura-readiness-blog, oura-readiness-contributors, doherty-2025]
+  validation:
+    state: published
+    says: >-
+      One university study of 12 young triathletes, on the score before the December 2026 update, found it did not
+      track rated effort or rated recovery in the older athletes who gave ratings. Oura publishes no test of the score.
+    by: independent
+    paid_by: Not stated
+    sources: [de-bot-2025, doherty-2025]
+inputs:
+  - name: HRV balance (nightly HRV against your usual)
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [oura-readiness-contributors]
+  - name: Resting heart rate (lowest of the night)
+    type: hr.lowest.nightly
+    task: resting-hr-night
+    sources: [oura-readiness-contributors]
+  - name: Time in recovery state (sleep after your heart rate reaches its low)
+    task: heart-rate-night
+    sources: [oura-readiness-contributors]
+  - name: Total sleep
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [oura-readiness-contributors]
+  - name: Restorative sleep (deep and REM)
+    task: sleep-stages-night
+    sources: [oura-readiness-contributors]
+  - name: Time awake during the night
+    type: sleep.waso
+    task: sleep-wake-night
+    sources: [oura-readiness-contributors]
+  - name: Sleep fragmentation (wake-ups and shifts into lighter sleep)
+    task: sleep-stages-night
+    sources: [oura-readiness-contributors]
+  - name: Nighttime skin temperature against your usual
+    type: skin_temp.deviation
+    task: null
+    sources: [oura-readiness-contributors, oura-readiness-blog]
+  - name: Respiratory rate
+    type: resp_rate.nightly
+    task: breathing-rate-night
+    sources: [oura-readiness-contributors]
+  - name: Nighttime breathing (suspected breathing disturbances)
+    task: null
+    sources: [oura-readiness-contributors]
+sources:
+  oura-readiness-contributors:
+    title: "Oura: Readiness contributors"
+    url: https://support.ouraring.com/hc/en-us/articles/360057791533
+    year: 2026
+  oura-readiness-score:
+    title: "Oura: Readiness Score"
+    url: https://support.ouraring.com/hc/en-us/articles/360025589793
+    year: 2026
+  oura-readiness-blog:
+    title: "Oura: Your Oura Readiness Score, with the December 2026 update"
+    url: https://ouraring.com/blog/readiness-score/
+    year: 2026
+  de-bot-2025:
+    title: "De Bot and others: Oura's Readiness Score against rated effort and recovery in young triathletes"
+    url: https://www.scitepress.org/Papers/2025/137331/137331.pdf
+    year: 2025
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

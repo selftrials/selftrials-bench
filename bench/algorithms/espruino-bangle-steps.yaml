@@ -1,0 +1,24 @@
+id: espruino-bangle-steps
+title: Bangle.js step counter (Espruino firmware)
+about: "The step counter that runs on the Bangle.js 2 open-source watch, in Espruino's firmware: the acceleration's magnitude is filtered, a gate opens only after a few samples of real movement, and peaks become steps once six come in a row at a walking rhythm (a third of a second to 1.3 seconds apart)."
+repo: https://github.com/espruino/Espruino
+commit: "2913ca0a7dd5d2e2ceb4d93e5f9a5ce3eca92b47"
+licence: MPL-2.0
+measures:
+  steps: {call: "adapter:COUNTERS[espruino]", form: view}
+  cadence: {call: "adapter:CADENCE[espruino]", form: view}
+entry: py/bench/adapters/steps.py
+install: archive
+build:
+  - "sed -n '/^unsigned short int int_sqrt32(unsigned int x) {/,/^}/p' src/jsutils.c > libs/misc/int_sqrt32.c"
+  - "echo 'unsigned short int int_sqrt32(unsigned int x);' > libs/misc/jsutils.h"
+  - "gcc -O2 -shared -fPIC -o stepcount.so libs/misc/stepcount.c libs/misc/int_sqrt32.c"
+keep: [stepcount.so]
+counts: "No counts. Espruino's libs/misc/stepcount.c is compiled on its own into a shared library, with the one function it takes from the rest of the firmware, int_sqrt32() from src/jsutils.c, cut out of that file unchanged; the one-line jsutils.h beside it only declares that function. Raw acceleration in g is put on an even grid at 12.5 a second by straight-line interpolation, as the watch samples, scaled to the watch's 8192 to 1 g, each axis clipped to a 16-bit register as the watch's would be, and x*x + y*y + z*z goes to stepcount_new() sample by sample from stepcount_init(). The steps are the sum of what it returns. For cadence the whole recording goes through once, and each minute's steps a minute are what it returned at the samples inside that minute."
+env:
+  python: "3.12"
+  apt: [gcc, libc6-dev]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["step recordings that Bangle.js owners shared on the Espruino forum, used to set its thresholds; not this dataset"]
+reported: []

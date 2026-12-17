@@ -1,0 +1,12 @@
+id: garmin-fenix-6
+title: Garmin fēnix 6
+maker: Garmin
+wearable: garmin
+about: "The fēnix 6 is a Garmin sports watch that estimates VO2max from heart rate against running speed on an outdoor run. Its own estimate is scored here against VO2max measured in a lab treadmill test, in 19 people, so the figure is provisional."
+outputs:
+  - task: vo2max-lab-test
+    dataset: carrier-2025
+    source: "The column Fenix VO2max After 10-15 min Run of the sheet VO2max Data in Sensors VO2max+Pulse Ox Data.xlsx, the authors' Harvard Dataverse file, one value a person."
+    made_by: "The study's paper (Carrier and colleagues, Sensors 2025) says the watch gave its estimate after a 10 to 15 minute outdoor run above 70% of the wearer's estimated maximum heart rate, from heart rate against running speed. The authors release the file under CC0. Garmin's developer terms bind those who use its API, and selftrials signed none: the values are read from the authors' published file."
+    how: "Each person with both the watch's estimate and a lab result gives one answer, scored against the lab's highest 30-second VO2max. The scored mean difference, +0.75 ml/kg/min, is the paper's; its mean absolute percentage error, 7.05%, is matched here to the hundredth. The watch's estimate after the lab test, also in the sheet, is not scored: it was formed with the test in view. Against the lab's 15-second window the mean difference is −0.26, and against its 1-minute window +1.77, both as the paper gives them."
+measured: []

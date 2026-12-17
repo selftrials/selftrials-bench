@@ -1,0 +1,20 @@
+id: verisense-steps-revised
+title: Verisense step count, Maylor's revised settings
+about: "The same Verisense R function, run with the settings Maylor and colleagues tuned for free-living wrist data (Sensors 2022), which counted daily steps closer to a thigh-worn activPAL than the original settings in 713 people."
+repo: https://github.com/ShimmerResearch/Verisense-Toolbox
+commit: "dc18f762410abb6f347a8612c1351b28aed3d180"
+licence: MIT
+measures:
+  steps: {call: "adapter:COUNTERS[verisense-revised]", form: view}
+  cadence: {call: "adapter:CADENCE[verisense-revised]", form: view}
+entry: py/bench/adapters/steps.py
+install: archive
+keep: [Verisense_step_algorithm/verisense_count_steps.R]
+counts: "No counts. Raw acceleration in g is put on an even grid at 15 a second by straight-line interpolation, and the whole recording goes to verisense_count_steps() in R 4.2 from Debian 12 with Maylor and colleagues' Verisense 2 settings from their Table 1: c(4, 4, 20, -1.0, 4, 4, 0.01, 1.25). The repository does not carry these settings; they are copied from the paper. The steps are the sum of its steps per second. For cadence each minute's steps a minute are the sum of its steps per second over the seconds whose middle falls inside that minute."
+env:
+  python: "3.12"
+  runtime_apt: [r-base-core]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["16 people from the SMART Work and Life study, tuned against a thigh-worn activPAL; not this dataset"]
+reported: []

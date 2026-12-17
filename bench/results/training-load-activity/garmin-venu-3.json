@@ -1,0 +1,63 @@
+{
+  "task": "training-load-activity",
+  "device": {
+    "id": "garmin-venu-3"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T15:31:25Z",
+  "seconds": 0,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "larcher-2026",
+      "digest": "sha256:e3c6fda3df7e3d9f5aa62649303bc557b3d9238b050b76382ced46216dc9ec98",
+      "people": 21,
+      "total": 21,
+      "missed": [],
+      "units": 807,
+      "metrics": {
+        "mae-trimp": {
+          "value": 9.3807,
+          "low": 5.8393,
+          "high": 15.3005
+        },
+        "within-10-pct": {
+          "value": 0.176,
+          "low": 0.1395,
+          "high": 0.2125
+        },
+        "bias-trimp": {
+          "value": -8.5912,
+          "low": -14.4173,
+          "high": -5.1045
+        },
+        "loa-low-trimp": {
+          "value": -53.1803,
+          "low": -87.6774,
+          "high": -21.9902
+        },
+        "loa-high-trimp": {
+          "value": 35.9979,
+          "low": 11.3377,
+          "high": 59.0887
+        },
+        "answered": {
+          "value": 0.404,
+          "low": 0.3636,
+          "high": 0.4402
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

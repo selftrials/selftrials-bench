@@ -1,0 +1,86 @@
+{
+  "task": "sleep-stages-night",
+  "algorithm": {
+    "id": "yasa",
+    "repo": "https://github.com/raphaelvallat/yasa",
+    "commit": "f3308ccd712d1889c67b28cc0e956034713496ae"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T05:39:36Z",
+  "seconds": 132,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:eeb94f12e31136f8e61d5d24a53a1081311bcd230d107490b613bb440cf9881d"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "boas-2024",
+      "digest": "sha256:10d3891131e270152b95346aad118f8298ccf630edb93847ffc5dcbd42c05764",
+      "people": 100,
+      "total": 100,
+      "missed": [],
+      "units": 94411,
+      "metrics": {
+        "cohen-kappa-3": {
+          "value": 0.6255,
+          "low": 0.5815,
+          "high": 0.6679
+        },
+        "accuracy-3": {
+          "value": 0.7939,
+          "low": 0.7677,
+          "high": 0.819
+        },
+        "wake-found": {
+          "value": 0.9551,
+          "low": 0.9304,
+          "high": 0.9735
+        },
+        "wake-precision": {
+          "value": 0.5177,
+          "low": 0.4653,
+          "high": 0.5717
+        },
+        "nrem-found": {
+          "value": 0.7845,
+          "low": 0.7544,
+          "high": 0.8118
+        },
+        "nrem-precision": {
+          "value": 0.961,
+          "low": 0.9516,
+          "high": 0.97
+        },
+        "rem-found": {
+          "value": 0.6659,
+          "low": 0.6098,
+          "high": 0.7255
+        },
+        "rem-precision": {
+          "value": 0.7272,
+          "low": 0.6868,
+          "high": 0.7643
+        },
+        "cohen-kappa-4": {
+          "value": 0.5429,
+          "low": 0.5095,
+          "high": 0.5759
+        },
+        "accuracy-4": {
+          "value": 0.7008,
+          "low": 0.6777,
+          "high": 0.7232
+        }
+      },
+      "placement": "head"
+    }
+  ]
+}

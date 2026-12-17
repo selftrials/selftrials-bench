@@ -1,0 +1,41 @@
+id: skdh-sleep-window
+title: Sleep window and Cole-Kripke on activity index (scikit-digital-health)
+about: scikit-digital-health's wrist sleep pipeline. It finds the night's sleep window from how much the arm's angle changes (after van Hees and colleagues, 2015 and 2018), then calls each minute inside it asleep or awake with Cole-Kripke weights scaled for the activity index; every minute outside the window is called awake.
+repo: https://github.com/pfizer-opensource/scikit-digital-health
+commit: "5c65ba36c2cb1993d56a4788e1a8019d9c45b8f2"
+version: "0.17.18"
+licence: MIT
+measures:
+  sleep-wake: {call: "adapter:SLEEP[window]", form: simple}
+entry: py/bench/adapters/skdh_sleep.py
+counts: No counts. Raw acceleration in g is put on an even grid at the watch's own usual rate (10 to 50 a second) by straight-line interpolation, starting on a whole minute; the pipeline itself filters it down to 20 a second. The data carry no clock time, so the lab recording is placed at 22:00, inside the pipeline's noon-to-noon day. The pipeline's defaults are kept except the shortest day it will read, lowered from 6 hours to 1 because these recordings hold one night, not whole days; a night it still cannot read is called awake throughout. Each 30-second stretch takes its minute's call; the pipeline drops the recording's last unfinished minute, and a stretch there takes the minute before it. Each gap of an hour or more with no sample is given to Sleep as non-wear through its documented wear argument, since skdh's own non-wear detection, after van Hees, judges 60-minute windows; in most of these recordings the watch recorded nothing for hours before the lab night, and a straight line across that gap reads as perfect stillness that the sleep window can join onto. Shorter dropouts, none over about 20 minutes, are drawn across. This was decided from the gaps themselves, before any score was taken.
+env:
+  python: "3.12"
+  apt: [gcc, g++, gfortran, pkg-config]
+  runtime_apt: [libgfortran5, libgomp1]
+  packages:
+    - "PyWavelets==1.10.0"
+    - "PyYAML==6.0.4"
+    - "avro==1.12.2"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "h5py==3.16.0"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "lightgbm==4.7.0"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.30.0"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "scikit-learn==1.9.1"
+    - "scipy==1.18.1"
+    - "threadpoolctl==3.8.0"
+    - "tzdata==2026.6"
+trained_on: ["the activity-index scale (0.243) and the window rule were set by the authors on their own recordings; not this dataset"]
+reported: []

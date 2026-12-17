@@ -1,0 +1,104 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: atria-recovery
+maker: Atria
+name: Recovery
+family: recovery
+type: null
+open: true
+code: https://github.com/adidshaft/atria/blob/8fedbbdfb6a2de7640c14b4f9ddfd80123c909fb/Atria/Atria/AtriaAnalytics.swift#L1371-L1609
+licence: MIT OR Apache-2.0
+scale: >-
+  1 to 99 percent. Green is 67 and up, yellow 34 to 66, red under 34; the wearer can move those cut-offs.
+about: >-
+  How recovered you are this morning, led by last night's HRV against your own baseline, worked out on an iPhone
+  from a WHOOP 4.0 strap's own signals.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: published
+    says: >-
+      Log HRV, resting heart rate (reversed), sleep and breathing rate each become a z-score against your own
+      history, are averaged by weight over what was measured, and the result z becomes 100 / (1 + e^(-1.6(z +
+      0.2))), held between 1 and 99. With no HRV it falls back to a sleep-led estimate labelled as such.
+    sources: [code-recovery]
+  inputs:
+    state: published
+    says: >-
+      Nightly HRV (RMSSD from beat intervals in a confirmed main sleep), resting heart rate, sleep hours and
+      efficiency, and breathing rate once it has 14 nights of its own baseline.
+    sources: [code-recovery, code-sleep-baseline]
+  weights:
+    state: published
+    says: >-
+      HRV 0.60, resting heart rate 0.20, sleep 0.15, breathing rate 0.05, renormalised over what was measured. Each
+      z is capped at 2.5 (2 for sleep and breathing).
+    sources: [code-recovery]
+  baseline:
+    state: published
+    says: >-
+      HRV against the median and spread of your overnight log HRV over the last 30 days, once 14 nights fall in
+      the last 21; resting heart rate against your last 21 days. Sleep against your median of up to 30 earlier
+      nights once 14 exist, and against 7 hours and 85 percent efficiency before that.
+    sources: [code-baseline, code-sleep-baseline, code-recovery]
+  version:
+    state: partly
+    says: >-
+      Code comments call it Recovery model v4, with dated notes from August 2026. The repository has no releases
+      and no changelog.
+    sources: [code-recovery, repo-tags]
+  validation:
+    state: not-published
+    says: >-
+      Not tested yet. The project's written plan is a 21-day check that it moves the right way after hard days,
+      short nights and illness, and against WHOOP's own recovery; it has not been run.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [validation-plan, readme]
+inputs:
+  - name: Nightly HRV (RMSSD in a confirmed main sleep, as a log)
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [code-recovery, code-baseline]
+  - name: Resting heart rate
+    type: hr.resting
+    task: resting-hr-night
+    sources: [code-recovery]
+  - name: Sleep duration
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [code-recovery, code-sleep-baseline]
+  - name: Sleep efficiency
+    type: sleep.efficiency
+    task: sleep-wake-night
+    sources: [code-recovery, code-sleep-baseline]
+  - name: Breathing rate while asleep
+    type: resp_rate.nightly
+    task: breathing-rate-night
+    sources: [code-recovery, code-sleep-baseline]
+sources:
+  code-recovery:
+    title: "atria: the Recovery score, in code"
+    url: https://github.com/adidshaft/atria/blob/8fedbbdfb6a2de7640c14b4f9ddfd80123c909fb/Atria/Atria/AtriaAnalytics.swift#L1296-L1920
+    year: 2026
+  code-baseline:
+    title: "atria: personal baselines for HRV and resting heart rate"
+    url: https://github.com/adidshaft/atria/blob/8fedbbdfb6a2de7640c14b4f9ddfd80123c909fb/Atria/Atria/Insights.swift#L7-L420
+    year: 2026
+  code-sleep-baseline:
+    title: "atria: sleep and breathing baselines"
+    url: https://github.com/adidshaft/atria/blob/8fedbbdfb6a2de7640c14b4f9ddfd80123c909fb/Atria/Atria/Sessions.swift#L60828-L60873
+    year: 2026
+  repo-tags:
+    title: "atria: tags (no releases)"
+    url: https://github.com/adidshaft/atria/tags
+    year: 2026
+  validation-plan:
+    title: "atria: metric validation plan, Recovery section"
+    url: https://github.com/adidshaft/atria/blob/8fedbbdfb6a2de7640c14b4f9ddfd80123c909fb/docs/METRIC_VALIDATION_PLAN.md#L200-L224
+    year: 2026
+  readme:
+    title: "atria: README, where each metric stands"
+    url: https://github.com/adidshaft/atria/blob/8fedbbdfb6a2de7640c14b4f9ddfd80123c909fb/README.md
+    year: 2026

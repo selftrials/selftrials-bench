@@ -1,0 +1,100 @@
+id: garmin-body-battery
+maker: Garmin
+name: Body Battery
+family: energy
+type: body_battery.garmin
+open: false
+code: null
+licence: null
+scale: >-
+  5 to 100 on current watches (older manuals say 0 to 100): 5 to 25 very low, 26 to 50 low, 51 to 75 medium and
+  76 to 100 high reserve energy
+about: How much energy you have in reserve right now, like a fuel gauge that sleep and rest fill and stress and activity drain.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Described in words only. Rest with Garmin stress below 25 charges it, stress above 25 and exercise drain it, and
+      the pull to sleep that builds while you are awake drains it until you sleep.
+    sources: [garmin-body-battery, firstbeat-stress-recovery]
+  inputs:
+    state: published
+    says: >-
+      Heart rate variability, heart rate, stress level, sleep, and movement and activity. Garmin says your fitness
+      (VO2 max) is built in too.
+    sources: [garmin-body-battery-manual, garmin-body-battery]
+  weights:
+    state: partly
+    says: >-
+      No numbers. Garmin says only that harder and longer activity and higher stress drain it faster, and that a
+      night's sleep is the biggest recharge.
+    sources: [garmin-body-battery, doherty-2025]
+  baseline:
+    state: partly
+    says: Resting heart rate and HRV are judged against your personal baseline, but Garmin does not say over how many days.
+    sources: [garmin-body-battery]
+  version:
+    state: partly
+    says: >-
+      No version number or changelog. Garmin announced "Body Battery improvements" with the Venu 3 in September 2023,
+      and newer manuals give a 5 to 100 range where older ones said 0 to 100.
+    sources: [garmin-venu3-2023, garmin-body-battery-manual, garmin-body-battery-manual-old]
+  validation:
+    state: published
+    says: >-
+      In 781 students who wore a Garmin vivosmart 4 for 3 months, Body Battery tracked how tired they said they felt
+      only weakly (standardized effect -0.08). No test by Garmin itself was found.
+    by: independent
+    paid_by: European Research Council (EU Horizon grant)
+    sources: [siepe-2025, doherty-2025]
+inputs:
+  - name: Heart rate variability, day and night
+    task: hrv-night
+    sources: [garmin-body-battery-manual, garmin-body-battery]
+  - name: Heart rate, day and night
+    type: hr
+    task: heart-rate-activity
+    sources: [garmin-body-battery]
+  - name: Garmin stress level (0 to 100)
+    type: stress.garmin
+    task: null
+    sources: [garmin-body-battery-manual, garmin-body-battery]
+  - name: Sleep, and how long you have been awake
+    type: sleep.session
+    task: sleep-wake-night
+    sources: [garmin-body-battery-manual, garmin-body-battery]
+  - name: Movement and workouts
+    task: steps-walk
+    sources: [garmin-body-battery-manual, garmin-body-battery]
+  - name: Fitness (VO2 max)
+    type: vo2max
+    task: null
+    sources: [garmin-body-battery]
+sources:
+  garmin-body-battery:
+    title: "Garmin: Body Battery energy monitoring"
+    url: https://www.garmin.com/en-US/garmin-technology/health-science/body-battery/
+  garmin-body-battery-manual:
+    title: "Garmin Instinct 3 AMOLED manual: Body Battery"
+    url: https://www8.garmin.com/manuals-apac/webhelp/instinct3amoled/EN-SG/GUID-0E29159A-707B-493E-A610-A1DA393DDABD-3340.html
+  garmin-body-battery-manual-old:
+    title: "Garmin Descent Mk2 manual: Body Battery, with the older 0 to 100 range"
+    url: https://www8.garmin.com/manuals/webhelp/GUID-120241CE-9583-49CD-A0BC-8839B887F7CA/EN-US/GUID-87E1392B-2C55-40B7-A1FF-3AB9252DA0A0.html
+    year: 2025
+  garmin-venu3-2023:
+    title: "Garmin: Venu 3 launch, with Body Battery improvements"
+    url: https://garmin.com.my/news/press-release/news-2023-sep-venu3
+    year: 2023
+  firstbeat-stress-recovery:
+    title: "Firstbeat: stress and recovery analysis from 24-hour heart rate variability (white paper)"
+    url: https://www.firstbeat.com/wp-content/uploads/2015/10/Stress-and-recovery_white-paper_20145.pdf
+    year: 2014
+  siepe-2025:
+    title: "Siepe and others: self-reports against Garmin sensor data in 781 students"
+    url: https://doi.org/10.1037/abn0001013
+    year: 2025
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

@@ -1,0 +1,43 @@
+{
+  "task": "heart-rate-activity",
+  "device": {
+    "id": "garmin-venu-2s"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-15T22:53:02Z",
+  "seconds": 4,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "neudorfer-2024",
+      "digest": "sha256:698b157a02001738b694a3b8c42423a9386d914e823ecdecadd46278999d7576",
+      "people": 32,
+      "total": 32,
+      "missed": [],
+      "units": 2680592,
+      "metrics": {
+        "mae-bpm": {
+          "value": 2.9218,
+          "low": 2.457,
+          "high": 3.4103
+        },
+        "within-10-bpm": {
+          "value": 0.9401,
+          "low": 0.924,
+          "high": 0.9546
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "task": "training-load-activity",
+  "device": {
+    "id": "empatica-e4"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T15:31:19Z",
+  "seconds": 2,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 15,
+      "metrics": {
+        "mae-trimp": {
+          "value": 10.2345,
+          "low": 4.1014,
+          "high": 19.4443
+        },
+        "within-10-pct": {
+          "value": 0.4667,
+          "low": 0.2,
+          "high": 0.7333
+        },
+        "bias-trimp": {
+          "value": -7.0021,
+          "low": -16.412,
+          "high": 0.1846
+        },
+        "loa-low-trimp": {
+          "value": -41.3781,
+          "low": -66.8385,
+          "high": -12.5866
+        },
+        "loa-high-trimp": {
+          "value": 27.3739,
+          "low": 8.2255,
+          "high": 38.682
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "galaxyppg-2025",
+      "digest": "sha256:165be0a268150f211206f3537f3ae63d9fd1636c56ddeaae55e5764f862ebd58",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 22,
+      "metrics": {
+        "mae-trimp": {
+          "value": 4.1935,
+          "low": 3.0463,
+          "high": 5.476
+        },
+        "within-10-pct": {
+          "value": 0.1364,
+          "low": 0.0,
+          "high": 0.2727
+        },
+        "bias-trimp": {
+          "value": -3.4649,
+          "low": -5.084,
+          "high": -1.8964
+        },
+        "loa-low-trimp": {
+          "value": -11.0103,
+          "low": -13.2485,
+          "high": -7.9731
+        },
+        "loa-high-trimp": {
+          "value": 4.0804,
+          "low": 1.2511,
+          "high": 6.5691
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

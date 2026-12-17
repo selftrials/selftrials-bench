@@ -1,0 +1,77 @@
+name: Submit an algorithm
+description: Point us at an open algorithm to run, when you'd rather not open a pull request yourself.
+title: "Run: "
+labels: [algorithm]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The quickest way in is a pull request that adds one file, `bench/algorithms/<id>.yaml`: the README's "Submit an algorithm" and, for a one-file algorithm on any measure, `bench/CONTRIBUTING.md` walk through it. This form is for when you'd rather a maintainer wrote that file. Nothing here runs your code: a maintainer reads it first.
+  - type: dropdown
+    id: measure
+    attributes:
+      label: Measure
+      description: What it works out. `bench/CONTRIBUTING.md` has a section for each, with the function it is called as and a starter in `bench/examples/`.
+      options:
+        - Heart rate (heart-rate)
+        - HRV, as RMSSD (hrv)
+        - Resting heart rate (resting-hr)
+        - Asleep or awake (sleep-wake)
+        - Sleep stages (sleep-stages)
+        - Steps (steps)
+        - Something else (say below)
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Public repository
+      description: Where the code is. selftrials runs only code anyone can read.
+      placeholder: https://github.com/your-name/your-repo
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The full 40-character hash of the version to run (`git rev-parse HEAD`).
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: The licence the repository is under at that commit, such as MIT or Apache-2.0.
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How to call it
+      description: The function or command, what it takes (units, sampling rate, which axes) and what it gives back.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What try gave
+      description: If you ran `selftrials-bench try` on it, paste the lines it printed. Its result is marked unverified and is never shown as ours, but it tells a maintainer the function runs.
+      render: text
+  - type: textarea
+    id: trained
+    attributes:
+      label: What it learned from
+      description: Every dataset it was trained or tuned on, or how its settings were chosen. A result on one of those is shown apart.
+    validations:
+      required: true
+  - type: textarea
+    id: reported
+    attributes:
+      label: Numbers its authors report
+      description: Any published figure for it, with the metric, the data it was measured on and a link. Leave empty if there are none.
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: Put my GitHub username on the result as "Submitted by".

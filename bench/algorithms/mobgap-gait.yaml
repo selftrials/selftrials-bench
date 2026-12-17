@@ -1,0 +1,67 @@
+id: mobgap-gait
+title: Mobilise-D gait sequences, steps and cadence (mobgap)
+about: "The Mobilise-D consortium's gait blocks as its pipeline for healthy walkers chains them (Kirk and colleagues, 2024; Micó-Amigo and colleagues, 2023). GsdIluz finds the stretches of walking from the vertical and forward acceleration; in each, IcdIonescu finds every initial contact of a foot, which is a step, and CadFromIcDetector, with Shin's improved contact finder and its regular-walking settings, gives the cadence of every second."
+repo: https://github.com/mobilise-d/mobgap
+commit: "5865121bb1432b987aedbcbade74c4f694e90d91"
+version: "1.2.0"
+licence: Apache-2.0
+measures:
+  steps: {call: "adapter:steps", form: view}
+  cadence: {call: "adapter:cadence", form: view}
+entry: py/bench/adapters/mobgap_gait.py
+fits:
+  placement: [lower-back]
+input_not_fitted: "It is made for a lower-back sensor read in its body frame, as mobgap's documentation says; OxWalk has none, so the bench gives it the dominant wrist, which it ranks and which has no body frame, and a sensor at the beltline above the dominant hip."
+counts: "No counts. Raw acceleration in g is put on an even grid at 100 a second by straight-line interpolation, the rate mobgap's blocks are written for, and turned to m/s2 in mobgap's body frame by OxWalk's hip axes: x up, y forward, z across. The wrist is read the same way, though its axes mean nothing of the kind. Gyroscope columns of zeros are added because mobgap's input check asks for them; none of the three blocks reads them, and the trained blocks of mobgap's full pipeline (the left-right classifier, stride length and walking speed) are never imported. Every setting is mobgap's default. The steps of a span are the initial contacts IcdIonescu finds inside it; the steps a minute of a window are CadFromIcDetector's per-second cadence averaged over the window's seconds, a second outside every gait sequence counting as none. Mobilise-D's own validation data is licensed for non-commercial use with no derivatives and is never read."
+env:
+  python: "3.12"
+  packages:
+    - "PyWavelets==1.8.0"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "et_xmlfile==2.0.0"
+    - "fonttools==4.69.1"
+    - "formulaic==1.2.2"
+    - "idna==3.22"
+    - "interface_meta==2.0.1"
+    - "intervaltree==3.2.1"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "llvmlite==0.50.0"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.31.0"
+    - "numba==0.68.1"
+    - "numpy==2.5.5"
+    - "openpyxl==3.1.5"
+    - "packaging==26.4"
+    - "pandas-flavor==0.8.1"
+    - "pandas==3.1.2"
+    - "patsy==1.0.3"
+    - "pillow==13.0.0"
+    - "pingouin==0.7.0"
+    - "platformdirs==4.15.1"
+    - "pooch==1.9.0"
+    - "pyparsing==3.3.4"
+    - "python-dateutil==4.0.0"
+    - "python-dotenv==1.2.4"
+    - "requests==2.34.2"
+    - "scikit-learn==1.10.0"
+    - "scipy==1.18.1"
+    - "seaborn==0.13.2"
+    - "sortedcontainers==2.4.0"
+    - "statsmodels==0.15.0"
+    - "tabulate==0.10.0"
+    - "threadpoolctl==3.8.0"
+    - "tpcp==3.9.0"
+    - "tqdm==4.70.2"
+    - "typing_extensions==4.16.0"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.1"
+    - "wrapt==2.5.2"
+    - "xarray==2026.12.0"
+    - "xxhash==4.1.0"
+trained_on: ["nothing that these three blocks use: their thresholds are fixed rules from their papers; not this dataset"]
+reported: []

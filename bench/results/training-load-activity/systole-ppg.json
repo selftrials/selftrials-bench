@@ -1,0 +1,148 @@
+{
+  "task": "training-load-activity",
+  "algorithm": {
+    "id": "systole-ppg",
+    "repo": "https://github.com/embodied-computation-group/systole",
+    "commit": "ebfcb0d5230727f2b34df9169cd8c05478280404"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T20:08:05Z",
+  "seconds": 47,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:894892de47e4fd7e9bbe3417993691694305cc4445e7a9854d606631f792cbcf"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 15,
+      "metrics": {
+        "mae-trimp": {
+          "value": 31.96,
+          "low": 19.6556,
+          "high": 47.8728
+        },
+        "within-10-pct": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "bias-trimp": {
+          "value": -31.96,
+          "low": -47.8728,
+          "high": -19.6556
+        },
+        "loa-low-trimp": {
+          "value": -90.0225,
+          "low": -131.7365,
+          "high": -35.7935
+        },
+        "loa-high-trimp": {
+          "value": 26.1024,
+          "low": -4.5365,
+          "high": 43.2028
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "galaxyppg-2025",
+      "digest": "sha256:165be0a268150f211206f3537f3ae63d9fd1636c56ddeaae55e5764f862ebd58",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 22,
+      "metrics": {
+        "mae-trimp": {
+          "value": 11.0165,
+          "low": 8.8228,
+          "high": 13.3279
+        },
+        "within-10-pct": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "bias-trimp": {
+          "value": -11.0165,
+          "low": -13.3279,
+          "high": -8.8228
+        },
+        "loa-low-trimp": {
+          "value": -21.7897,
+          "low": -25.6875,
+          "high": -16.658
+        },
+        "loa-high-trimp": {
+          "value": -0.2433,
+          "low": -3.5896,
+          "high": 2.3506
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "ptt-ppg-2022",
+      "digest": "sha256:9388db4cd097f52a14b569c5e60b255ed27a609eb52e177003f0e282eb3a1efd",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 66,
+      "metrics": {
+        "mae-trimp": {
+          "value": 0.9786,
+          "low": 0.6843,
+          "high": 1.3156
+        },
+        "within-10-pct": {
+          "value": 0.1364,
+          "low": 0.0455,
+          "high": 0.2424
+        },
+        "bias-trimp": {
+          "value": -0.8378,
+          "low": -1.2243,
+          "high": -0.4847
+        },
+        "loa-low-trimp": {
+          "value": -3.147,
+          "low": -4.25,
+          "high": -2.0033
+        },
+        "loa-high-trimp": {
+          "value": 1.4715,
+          "low": 0.6977,
+          "high": 2.087
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "finger"
+    }
+  ]
+}

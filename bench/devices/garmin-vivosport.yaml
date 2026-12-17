@@ -1,0 +1,12 @@
+id: garmin-vivosport
+title: Garmin Vivosport
+maker: Garmin
+wearable: garmin
+about: The Vivosport is a fitness band from Garmin that counts steps from its motion sensor. Its own step totals are scored here against steps counted from video, in older adults who wore it on the wrist while walking and doing everyday tasks.
+outputs:
+  - task: steps-walk
+    dataset: kastelic-2021
+    source: "The four GARMINvivosport_ columns of the sheet Data_controled in RawData_ValidityActivityTrackersOlderAdults_2021.xlsx, one total for each person's walk at their own pace, slow walk, dish tidying and card playing."
+    made_by: "The study's paper (Kastelic and colleagues, Sensors 2021) says a researcher transcribed the band's own step count, on its software version 4.20, before the first task and after each one, so each total is the band's count over one five-minute task."
+    how: "Each person gives one answer: the sum of the band's totals over every task that also has the video count, scored against the video count over the same tasks. All 28 of the dataset's people have the band's total for all four tasks, so no task is left out, and each task's pair of counts is kept in the run's log."
+measured: []

@@ -1,0 +1,114 @@
+{
+  "task": "training-load-activity",
+  "algorithm": {
+    "id": "neurokit2-ppg-msptdfast",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T20:37:04Z",
+  "seconds": 1207,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:cda1fba52ac20a2c5d6523ede0d3adcbe9dfa72f66434ac0bedf7d76e922a98d"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 15,
+      "metrics": {
+        "mae-trimp": {
+          "value": 15.1094,
+          "low": 5.8879,
+          "high": 28.0605
+        },
+        "within-10-pct": {
+          "value": 0.1333,
+          "low": 0.0,
+          "high": 0.3333
+        },
+        "bias-trimp": {
+          "value": -14.7793,
+          "low": -27.7858,
+          "high": -5.3788
+        },
+        "loa-low-trimp": {
+          "value": -61.157,
+          "low": -96.866,
+          "high": -14.3865
+        },
+        "loa-high-trimp": {
+          "value": 31.5983,
+          "low": 3.4536,
+          "high": 45.9956
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "ptt-ppg-2022",
+      "digest": "sha256:9388db4cd097f52a14b569c5e60b255ed27a609eb52e177003f0e282eb3a1efd",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 66,
+      "metrics": {
+        "mae-trimp": {
+          "value": 1.0594,
+          "low": 0.4736,
+          "high": 1.9373
+        },
+        "within-10-pct": {
+          "value": 0.5909,
+          "low": 0.4848,
+          "high": 0.697
+        },
+        "bias-trimp": {
+          "value": 0.2719,
+          "low": -0.3531,
+          "high": 1.2438
+        },
+        "loa-low-trimp": {
+          "value": -6.3087,
+          "low": -9.8878,
+          "high": -2.016
+        },
+        "loa-high-trimp": {
+          "value": 6.8526,
+          "low": 1.7938,
+          "high": 11.8022
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "finger"
+    }
+  ],
+  "failed": [
+    {
+      "id": "galaxyppg-2025",
+      "error": "exit code 1: ValueError: attempt to get argmin of an empty sequence",
+      "image": "sha256:cda1fba52ac20a2c5d6523ede0d3adcbe9dfa72f66434ac0bedf7d76e922a98d"
+    }
+  ]
+}

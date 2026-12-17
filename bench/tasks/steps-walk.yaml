@@ -1,0 +1,24 @@
+id: steps-walk
+title: Steps from wrist and hip motion
+about: Steps are counted from what a motion sensor on the wrist, and on OxWalk another at the hip, recorded while people went about their day, then checked against steps marked by hand from video. Step counts are the most common number a wearable shows.
+takes: [accel]
+gives: steps
+measure: steps
+condition: walk
+at: { kind: spans }
+unit: one person's video-annotated recording
+metric: { id: mape, name: "Mean error, percent of true steps", better: lower, about: "For each person, the gap between the algorithm's step count and the steps marked from video, as a percent of the marked steps, averaged over people." }
+also:
+  - { id: mae-steps, name: "Mean error, steps", better: lower, about: "For each person, the gap between the algorithm's step count and the steps marked from video, in steps, averaged over people." }
+note: On OxWalk every result is from selftrials running the method on all 39 people, from the dominant wrist and again from the dominant-side hip; the wrist is ranked and the hip is scored beside it on the same people. The two Verisense rows are one method, at its repository's settings and at the settings Maylor and colleagues published for free-living wrist data. Oxford's stepcount package, which was trained on OxWalk, is not run, because its licence allows only non-commercial academic use. Kastelic and colleagues' dataset of older adults holds three watches' own step totals and no motion signal, so only those watches are scored on it, on all 28 people. Its tasks are short structured ones in adults aged 67 to 84, who spent five minutes each walking at their own pace, walking slowly, tidying dishes and playing cards. The last two have few or no true steps, so a watch that counts arm movement as steps scores badly there. Each dataset's scores stay under its own heading, since a score on one can't be set beside a score on the other.
+datasets:
+  - id: oxwalk-2022
+    people: 39
+    devices: [axivity-ax3, axivity-ax3-hip]
+    reference: Steps marked by hand from video recorded at the same time, while each person wore Axivity AX3 sensors on the dominant wrist and hip.
+    split: { kind: all, note: "Every person is scored, each over their whole wrist recording at 100 a second, and again over their hip recording, which the authors synchronised with the wrist; the true count is every step marked on the wrist file. The wrist is ranked. The 25-a-second copies are pinned and left unread. The stepcount package's models were trained on this dataset, so a run of it here would carry that warning." }
+  - id: kastelic-2021
+    people: 28
+    unit: one person's four five-minute tasks together
+    reference: Steps counted by a researcher from video of each five-minute task, while each person wore all three watches together on the wrist of their non-dominant arm.
+    split: { kind: all, note: "Every person is scored on the controlled part of the study, in which adults aged 67 to 84 walked at their own pace, walked slowly, tidied dishes and played cards for five minutes each. A person's true count is the steps counted on video over those four tasks. Only the watches' own totals are scored, because the dataset holds no motion signal an algorithm could read. The sheets from the free-living days, which were checked against an ActiGraph with no video, are pinned and left unread." }

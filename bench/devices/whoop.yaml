@@ -1,0 +1,41 @@
+id: whoop
+title: WHOOP
+maker: WHOOP
+wearable: whoop-4
+about: "A screenless strap worn on the wrist that calls sleep and wake from movement and pulse. WHOOP publishes no open dataset with the strap's own answers, so it appears here only through figures from published validation studies, each with who was measured and who paid."
+outputs: []
+measured:
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: WHOOP 3.0
+    people: 53
+    who: "Healthy, physically active young adults (26 women, 27 men, mean age 25)."
+    reference: "Polysomnography in a sleep laboratory, one 9-hour night in bed, scored in 30-second stretches."
+    obtained: "30-second stages supplied by WHOOP staff who had not seen the sleep-laboratory results."
+    cite: "Miller DJ, Sargent C, Roach GD. Sensors 2022;22(16):6317."
+    url: https://doi.org/10.3390/s22166317
+    funded_by: "The Australian Institute of Sport."
+    maker_ties: "Three authors belong to a research group that receives funding and equipment from WHOOP, which supplied the data; the authors say WHOOP had no part in the design, conduct or reporting."
+    figures:
+      - { metric: cohen-kappa, value: 0.44 }
+      - { metric: accuracy, value: 0.86 }
+      - { metric: sleep-found, value: 0.90 }
+      - { metric: wake-found, value: 0.56 }
+    note: "For each person the device's clock was shifted by up to 2.5 minutes either way to the offset that agreed best with the sleep lab."
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: WHOOP 4.0
+    people: 40
+    who: "Adults at a hospital sleep clinic, both patients with suspected sleep apnoea and healthy volunteers (whole study: 62 people, 52 of them men, mean age 46)."
+    reference: "Polysomnography in a hospital sleep clinic over an 8-hour lights-out period, scored in 30-second stretches."
+    obtained: "Exported or viewed in the WHOOP app with its default settings; longer stretches split into 30-second ones."
+    cite: "Schyvens AM, Peters B, Van Oost NC, et al. Sleep Adv 2025;6(2):zpaf021."
+    url: https://doi.org/10.1093/sleepadvances/zpaf021
+    funded_by: "Flanders Innovation & Entrepreneurship (VLAIO), grant HBC.2021.0387."
+    maker_ties: "None declared."
+    figures:
+      - { metric: sleep-found, value: 0.9358 }
+      - { metric: wake-found, value: 0.4013 }
+    note: "Both figures are the average of each person's share. The paper's kappa is left out because it does not say whether it is two-class."

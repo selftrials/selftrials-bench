@@ -1,0 +1,36 @@
+id: sleep-totals-night
+title: A night's sleep totals from wrist motion
+about: The numbers a sleep app shows each morning, how long you slept, how much of the night in bed was sleep, how long you took to fall asleep and how long you lay awake after, worked out from a watch's asleep-or-awake call for each 30-second stretch of a night in a sleep lab and set beside the same totals from the lab's own scoring.
+takes: [accel]
+gives: sleep-wake
+measure: sleep-wake
+score: sleep-totals
+condition: night
+at: { kind: epochs }
+unit: 30-second stretch, added up over each night
+metric: { id: tst-mae-min, name: "Total sleep time, mean error in minutes", better: lower, about: "For each night, the gap in minutes between the total sleep the algorithm's calls add up to and the total the sleep lab scored, averaged over nights." }
+also:
+  - { id: tst-bias-min, name: "Total sleep time, mean difference in minutes", better: zero, about: "The algorithm's total sleep less the sleep lab's, averaged over nights: above zero means it counts too much sleep." }
+  - { id: tst-loa-low-min, name: "Total sleep time, lower limit of agreement", better: zero, about: "The mean difference less 1.96 standard deviations of the nightly differences: 95 nights in 100 should fall above it (Bland and Altman)." }
+  - { id: tst-loa-high-min, name: "Total sleep time, upper limit of agreement", better: zero, about: "The mean difference plus 1.96 standard deviations of the nightly differences: 95 nights in 100 should fall below it." }
+  - { id: se-bias-pct, name: "Sleep efficiency, mean difference in points", better: zero, about: "Sleep efficiency is the share of the scored night spent asleep, in percent. This is the algorithm's less the sleep lab's, averaged over nights." }
+  - { id: se-loa-low-pct, name: "Sleep efficiency, lower limit of agreement", better: zero, about: "The mean difference in sleep efficiency less 1.96 standard deviations of the nightly differences." }
+  - { id: se-loa-high-pct, name: "Sleep efficiency, upper limit of agreement", better: zero, about: "The mean difference in sleep efficiency plus 1.96 standard deviations of the nightly differences." }
+  - { id: sol-bias-min, name: "Time to fall asleep, mean difference in minutes", better: zero, about: "Sleep onset latency is the time from the start of the scored night to the first stretch called asleep. This is the algorithm's less the sleep lab's, averaged over nights." }
+  - { id: sol-loa-low-min, name: "Time to fall asleep, lower limit of agreement", better: zero, about: "The mean difference in sleep onset latency less 1.96 standard deviations of the nightly differences." }
+  - { id: sol-loa-high-min, name: "Time to fall asleep, upper limit of agreement", better: zero, about: "The mean difference in sleep onset latency plus 1.96 standard deviations of the nightly differences." }
+  - { id: waso-bias-min, name: "Awake after falling asleep, mean difference in minutes", better: zero, about: "Wake after sleep onset is the time awake from the first stretch asleep to the end of the scored night. This is the algorithm's less the sleep lab's, averaged over nights." }
+  - { id: waso-loa-low-min, name: "Awake after falling asleep, lower limit of agreement", better: zero, about: "The mean difference in wake after sleep onset less 1.96 standard deviations of the nightly differences." }
+  - { id: waso-loa-high-min, name: "Awake after falling asleep, upper limit of agreement", better: zero, about: "The mean difference in wake after sleep onset plus 1.96 standard deviations of the nightly differences." }
+note: The totals are added up from the same asleep-or-awake calls the asleep-or-awake task scores, on the same stretches, and follow the American Academy of Sleep Medicine's definitions over the stretches the lab scored. A stretch the lab left unscored, or that the watch recorded too little of to be called, counts on neither side. Each person's night counts once, so the intervals come from resampling people.
+datasets:
+  - id: walch-2019
+    people: 31
+    at: given
+    reference: Polysomnography in the University of Michigan sleep lab, scored by the lab in 30-second stretches as wake, N1, N2, N3 or REM. Every sleep stage counts as asleep; stretches the lab left unscored are left out.
+    split: { kind: all, note: "Every person is scored; nothing here is trained. Inputs are the Apple Watch's raw acceleration in g and its heart rate, from 12 hours before the lab recording to its end, with the start time of every stretch to call. A stretch in which the watch recorded under half its usual number of samples is neither called nor scored. Each person's file is one night." }
+  - id: newcastle-2015
+    people: 28
+    devices: [geneactiv-left, geneactiv-right]
+    reference: Polysomnography in the Freeman Hospital sleep clinic, Newcastle upon Tyne, scored by the clinic in 30-second stretches as wake, N1, N2, N3 or REM, and each night's totals added up from those stretches. The export holds no lights-off or lights-on time, so the night runs from the first scored stretch to the last one the wrist loggers recorded through.
+    split: { kind: all, note: "Every person is scored; nothing here is trained. The 28 are sleep-clinic patients, most with a sleep disorder, so they lie awake in the night far more than healthy sleepers. The ranked totals come from the left wrist's calls, which all 28 have, and the right wrist's are scored beside them on 27; handedness was not recorded, and the left is the usual actigraphy wrist because most people are right-handed. Four loggers stopped at 07:29, so those four nights end there for the clinic's totals and the algorithm's alike. Scores and loggers are lined up by their wall clocks, as the authors did." }

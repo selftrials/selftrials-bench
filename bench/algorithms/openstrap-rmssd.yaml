@@ -1,0 +1,24 @@
+id: openstrap-rmssd
+title: OpenStrap's nightly RMSSD, window by window, on the band's own beats
+about: "OpenStrap's analytics is an open Dart library that works out recovery, strain and sleep from a WHOOP 4.0 strap's beat intervals, the community's reading of what WHOOP sells. Its nightly HRV, sleepSessionWindowedRmssd, cleans the beats (intervals outside 300 to 2000 ms out, then Malik's 20% ectopic rule against a local median), needs at least 20 clean differences, and refuses a value whose differences look like timing jitter or whose beats add up to more time than passed. Here it is called on each five minutes as a session of its own, reading the device's own beat intervals."
+repo: https://github.com/OpenStrap/analytics
+commit: "f4c0b6485c6bf8d9baed3110e67fe2151c0f3f2f"
+version: "1.0.0, main of 2026-12-16"
+licence: AGPL-3.0
+measures:
+  hrv: {call: "adapter:HRV[openstrap]", form: simple}
+entry: py/bench/adapters/ppg_hr.py
+install: archive
+build:
+  - "A=$(dpkg --print-architecture | sed -e s/amd64/x64/) && curl -fsSL -o sdk.zip https://storage.googleapis.com/dart-archive/channels/stable/release/3.14.4/sdk/dartsdk-linux-$A-release.zip"
+  - "case $(dpkg --print-architecture) in arm64) S=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40 ;; amd64) S=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070 ;; esac && echo \"$S  sdk.zip\" | sha256sum -c -"
+  - "unzip -q sdk.zip && rm sdk.zip"
+keep: [dart-sdk, lib]
+counts: "No counts. The device's own beat intervals in milliseconds, each stamped where it closes, and each five-minute window's start go to a short Dart program that calls OpenStrap's sleepSessionWindowedRmssd(intervals, stamps, startSec: start, endSec: start + 300) at every other default, once per window, so each window is a session of its own: the jitter and coverage gates read that window alone, not the whole night as the app does. Its value is the answer; where it refuses (under 20 clean differences, a jitter verdict, or more beat time than time) the window has no answer. Stamps are shifted by one constant to be epoch seconds above zero, as it requires; no interval changes. The library has no runtime dependencies, so it runs from its own lib folder in Dart 3.14.4, the stable SDK of 2026-12-15, fetched and checked against Google's published SHA-256 in the build."
+env:
+  python: "3.12"
+  apt: [curl, unzip, ca-certificates]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing: its cleaning thresholds and gates are fixed rules, set by its authors on their own WHOOP nights"]
+reported: []

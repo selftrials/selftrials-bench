@@ -1,0 +1,71 @@
+id: apple-watch
+title: Apple Watch
+maker: Apple
+wearable: apple-watch
+about: "Apple's smartwatch, which calls sleep and wake from movement and pulse, works out heart rate from the wrist's light sensor and counts steps from its motion sensor. Apple publishes no open dataset with the watch's own answers, so it appears here only through figures from published validation studies, each with who was measured and who paid."
+outputs: []
+measured:
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Apple Watch Series 8
+    people: 29
+    who: "Healthy adults aged 20 to 50 with no sleep disorder."
+    reference: "Polysomnography during one inpatient night, scored in 30-second stretches."
+    obtained: "The watch's own output in 1-minute stages, each split into two 30-second stretches."
+    cite: "Robbins R, Weaver MD, Sullivan JP, et al. Sensors 2024;24(20):6532."
+    url: https://doi.org/10.3390/s24206532
+    funded_by: "Oura Ring Inc., with the clinical-research centre supported by Harvard Catalyst (NIH award UL1 TR002541) and Brigham and Women's Hospital."
+    maker_ties: "None with Apple; the study was paid for by Oura, a competing maker, and the first author sits on Oura's medical advisory board."
+    figures:
+      - { metric: cohen-kappa, value: 0.60 }
+      - { metric: accuracy, value: 0.93 }
+      - { metric: sleep-found, value: 0.97 }
+      - { metric: wake-found, value: 0.524 }
+    note: "Sleep found and wake found are each person's own share, averaged over people; wake found is read from the four-stage table. Stretches the watch did not record were counted as wake. Six of 35 people had no Apple Watch data."
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Apple Watch Series 8
+    people: 20
+    who: "Adults at a hospital sleep clinic, both patients with suspected sleep apnoea and healthy volunteers (whole study: 62 people, 52 of them men, mean age 46)."
+    reference: "Polysomnography in a hospital sleep clinic over an 8-hour lights-out period, scored in 30-second stretches."
+    obtained: "Exported or viewed from the watch's own sleep tracking with its default settings; longer stretches split into 30-second ones."
+    cite: "Schyvens AM, Peters B, Van Oost NC, et al. Sleep Adv 2025;6(2):zpaf021."
+    url: https://doi.org/10.1093/sleepadvances/zpaf021
+    funded_by: "Flanders Innovation & Entrepreneurship (VLAIO), grant HBC.2021.0387."
+    maker_ties: "None declared."
+    figures:
+      - { metric: sleep-found, value: 0.9627 }
+      - { metric: wake-found, value: 0.5215 }
+    note: "Both figures are the average of each person's share. The paper's kappa is left out because it does not say whether it is two-class."
+  - task: heart-rate-activity
+    placement: wrist
+    condition: activity
+    model: Apple Watch 4
+    people: 53
+    who: "Adults aged 18 to 54 (32 women, 21 men), chosen so that all six Fitzpatrick skin tones were about equally represented."
+    reference: "A chest ECG patch (Bittium Faros 180)."
+    obtained: "The watch's own heart rate, exported with an app other than Apple's because Apple's own apps offered no export."
+    cite: "Bent B, Goldstein BA, Kibbe WA, Dunn JP. npj Digit Med 2020;3:18."
+    url: https://doi.org/10.1038/s41746-020-0226-6
+    funded_by: "The first author's Duke FORGE Fellowship."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mae-bpm, value: 4.6 }
+    note: "Five minutes of treadmill walking, brisk enough to reach about half of maximum heart rate. Each person's mean error was averaged over people; at seated rest it was 4.4. The figures are in the paper's supplementary Table 3."
+  - task: steps-walk
+    placement: wrist
+    condition: walk
+    model: Apple Watch Series 1
+    people: 140
+    who: "Adults aged 41 to 85 without a walking impairment, recruited from the community."
+    reference: "Steps counted by hand by an observer during 5-minute walks on a level treadmill."
+    obtained: "Read off the watch's own step count at the end of each walk."
+    cite: "Mora-Gonzalez J, Gould ZR, Moore CC, et al. Int J Behav Nutr Phys Act 2022;19:117."
+    url: https://doi.org/10.1186/s12966-022-01350-9
+    funded_by: "The US National Institute on Aging (NIH grant 5R01AG049024)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mape, value: 3.12 }
+    note: "The walks were on a treadmill at a set 4.8 km/h (3.0 mph), which is far easier to count than the steps of an ordinary day that the bench's own task scores; slower walks gave much larger errors. Worn on the dominant wrist. The figure averages the two age groups' results."

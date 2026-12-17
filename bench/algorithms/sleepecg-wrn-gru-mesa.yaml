@@ -1,0 +1,43 @@
+id: sleepecg-wrn-gru-mesa
+title: "sleepecg wrn-gru-mesa: sleep stages from heartbeats"
+about: "sleepecg (Hofer and Brunner) works out heart rate variability around each 30-second stretch from the times of the heartbeats, from two minutes before its start to two and a half after, adds the clock time the night began, and a recurrent network (two GRU layers) trained on 1,773 nights of the MESA sleep study calls each stretch wake, non-REM or REM. This is its bundled wrn-gru-mesa model, trained unweighted, so REM, the rarest stage, is the one it misses most: its authors report it calls 30% of REM stretches non-REM. It does not tell light from deep sleep."
+repo: https://github.com/cbrnr/sleepecg
+commit: "5aa7d0e879620ed2210c36181cec6cba5c1fc46f"
+version: "1.1.0.dev0"
+licence: BSD-3-Clause
+measures:
+  sleep-stages: {call: "adapter:STAGERS[wrn-gru-mesa]", form: view, classes: 3}
+entry: py/bench/adapters/sleepecg_stages.py
+fits:
+  signals: [beats]
+counts: "No counts. Each night's beat intervals become heartbeat times from the first stretch to call; the recording's local clock time at that moment is the start time the model reads. sleepecg.stage() runs the bundled wrn-gru-mesa classifier, loaded with load_classifier('wrn-gru-mesa', 'SleepECG'), with its own feature settings (HRV in the time and frequency domain from 120 s before each stretch to 150 s after, intervals under 0.3 s or over 2 s left out). Age and sex, which the model also reads, are not given, so it puts each at its training average. It answers wake, nrem or rem, never light or deep, so it is scored on three stages only."
+env:
+  python: "3.12"
+  apt: [gcc, libc6-dev]
+  packages:
+    - "PyYAML==6.0.5"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "edfio==0.4.18"
+    - "fonttools==4.69.1"
+    - "idna==3.22"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "requests==2.34.2"
+    - "scipy==1.18.1"
+    - "tqdm==4.70.2"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.1"
+trained_on: ["mesa-sleep", "The bundled model was trained on 1,773 MESA nights and tested by its authors on 1,000 SHHS nights; neither study is HMC."]
+reported:
+  - { metric: cohen-kappa-3, value: 0.70, "on": "1,000 nights of the Sleep Heart Health Study, scored as wake, non-REM and REM, every stretch of every night together", url: "https://github.com/cbrnr/sleepecg/blob/5aa7d0e879620ed2210c36181cec6cba5c1fc46f/docs/classification.md" }
+  - { metric: accuracy-3, value: 0.83, "on": "the same 1,000 SHHS nights", url: "https://github.com/cbrnr/sleepecg/blob/5aa7d0e879620ed2210c36181cec6cba5c1fc46f/docs/classification.md" }

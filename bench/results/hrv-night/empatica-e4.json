@@ -1,0 +1,53 @@
+{
+  "task": "hrv-night",
+  "device": {
+    "id": "empatica-e4"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T02:05:02Z",
+  "seconds": 1,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 758,
+      "metrics": {
+        "mae-ms": {
+          "value": 11.6287,
+          "low": 7.3942,
+          "high": 16.5868
+        },
+        "within-10-pct": {
+          "value": 0.281,
+          "low": 0.1413,
+          "high": 0.4411
+        },
+        "answered": {
+          "value": 0.9301,
+          "low": 0.8448,
+          "high": 0.9841
+        },
+        "night-mae-ms": {
+          "value": 11.2508,
+          "low": 6.9388,
+          "high": 15.9707
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

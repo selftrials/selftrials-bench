@@ -1,0 +1,50 @@
+id: healthring-study1-2026
+title: "HealthRing, Study 1: a Samsung Galaxy Ring's heart rate beside a finger oximeter"
+url: https://zenodo.org/records/24684562
+doi: 10.5281/zenodo.24684562
+licence: { name: Creative Commons Attribution 4.0 International, url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Tang J, Wang K, Ding Y, Ji J, Wang Y, Wang Z, Zhang X, Chen P, Gao N, Shi Y, Wang Y. HealthRing RingDatasetV2.1 (release v2.1.1). Zenodo, 2026. https://doi.org/10.5281/zenodo.24684562. Described in: Tang J et al. HealthRing: Physiology Dataset for Health Sensing on Rings. Scientific Data 13, 1547 (2026). https://doi.org/10.1038/s41597-026-07289-x"
+version: "Zenodo release v2.1.1 of 2026-11-30 (v2.1.0's archive was truncated)"
+download: https://zenodo.org/records/24684562/files/
+sums: SHA256SUMS.txt
+# Parts 1 to 6 hold the 26 people with Galaxy Ring readings; parts 7 to 9 hold only people without, so are not pinned.
+# Each zip is fetched by the converter, read for its ring-1 tables' numbers and removed.
+digest: "sha256:5ba53f7dc629674d53163c586d83b4b3b11a247cf84b899fbac6cf9539f6fbdf"
+files:
+  - { path: README.md, url: "https://zenodo.org/records/24684562/files/README.md?download=1", sha256: "f0aa4b81f268e391df6ad88c4f482c549fbc04bf18bea82797ef6d88a0bf3776", bytes: 7107 }
+  - { path: LICENSE.txt, url: "https://zenodo.org/records/24684562/files/LICENSE.txt?download=1", sha256: "a6d096dd5584546e1d5dc3a4b0730f3f18466c94522272e21ad3f845371c0f6c", bytes: 535 }
+  - { path: file_manifest.csv, url: "https://zenodo.org/records/24684562/files/file_manifest.csv?download=1", sha256: "e8adb3b42284dc195f9ee9fff2488c3b35b7095043ddeb1c986e6284a35877b3", bytes: 10090 }
+  - { path: RingDatasetV2.1_Study12_part01.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study12_part01.zip?download=1", sha256: "64c192ea03b7b85c8ac94e245598dc1f251f8be914051d540986ccd41e3fbf3d", bytes: 357784325, after: convert }
+  - { path: RingDatasetV2.1_Study12_part02.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study12_part02.zip?download=1", sha256: "4e914f20dff398aef9779c287921c7fcb2ae0f1f4bd817b39f4c16a18da3aafb", bytes: 396162115, after: convert }
+  - { path: RingDatasetV2.1_Study12_part03.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study12_part03.zip?download=1", sha256: "3b6d1ed107c5c43998ee7892480e392fbec516f6ca9feb6e8b997257b300edb6", bytes: 346165119, after: convert }
+  - { path: RingDatasetV2.1_Study12_part04.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study12_part04.zip?download=1", sha256: "74752be5f6a3088e095209db34bce937153f1f3d9c94cd8c3fde0127004c4059", bytes: 377389468, after: convert }
+  - { path: RingDatasetV2.1_Study12_part05.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study12_part05.zip?download=1", sha256: "10bb83d2c5b0eda4cf5530400674bf917cb9d17161d501c10d10ea22cb5cdc97", bytes: 334535078, after: convert }
+  - { path: RingDatasetV2.1_Study12_part06.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study12_part06.zip?download=1", sha256: "f64ce0da0c3b9f41cbab210f04ff9b50d01ce27c777519230a5df1ca7e6f2e26", bytes: 373187366, after: convert }
+members:
+  - { path: RingDatasetV2.1/00000_ring1_processed.pkl, sha256: "7ebc9f8ca22ddc05e910ec72e03153ca7129a2bbc32173c5cc2175a65a9813ad", bytes: 37186036 }
+  - { path: RingDatasetV2.1/00001_ring1_processed.pkl, sha256: "a90d9d038ef342ad2d8bd285e942f754e7df1640c28da09796988682f6f2451c", bytes: 39033475 }
+  - { path: RingDatasetV2.1/00002_ring1_processed.pkl, sha256: "fc4fbb7ea801680543852c9fbe86666b65d8164b5dd0d6dfaa4e9fbb53503384", bytes: 77412719 }
+  - { path: RingDatasetV2.1/00003_ring1_processed.pkl, sha256: "ee063d963265f4eae47caf3632465ef25fe06ba9bd4439a6b1ffb08b80293f04", bytes: 42246537 }
+  - { path: RingDatasetV2.1/00004_ring1_processed.pkl, sha256: "aab59ed667b8c694f13fba842b8aa9d3c885c73988639c398734fbc9bde41bcc", bytes: 43510740 }
+  - { path: RingDatasetV2.1/00005_ring1_processed.pkl, sha256: "0d415fc14e91b736202783365eb01c67f12f39da54a586a26649fa45bb4adb2c", bytes: 59909284 }
+  - { path: RingDatasetV2.1/00006_ring1_processed.pkl, sha256: "dc2b63fdbd5f0d5c2a2a783aab90df72f523c89f09058c0bd0c65acf637ee403", bytes: 59725604 }
+  - { path: RingDatasetV2.1/00007_ring1_processed.pkl, sha256: "20c8e2e6a0bbe099089eac44a20cd17a401744341c2f7863c2c2d6f896712b61", bytes: 44025664 }
+  - { path: RingDatasetV2.1/00008_ring1_processed.pkl, sha256: "c2313805002b750ecab2366905b8ae7ea8e7906a5a95a660b82619728301050f", bytes: 37904326 }
+  - { path: RingDatasetV2.1/00009_ring1_processed.pkl, sha256: "5aa5708d6ad7358532c42ecf1812fa872efeff3e6e3d40a91cb45e436c60e55c", bytes: 41478156 }
+  - { path: RingDatasetV2.1/00010_ring1_processed.pkl, sha256: "a041cdc52a35b939f51fbca85f224131cd4b0231d3aa602ee032f4d0563596a5", bytes: 43454011 }
+  - { path: RingDatasetV2.1/00011_ring1_processed.pkl, sha256: "c713788eea1460c126dbc902b6cb224a99fb429cab6c5bc1be57f31d39bc00a4", bytes: 43901304 }
+  - { path: RingDatasetV2.1/00012_ring1_processed.pkl, sha256: "454200274a47907d9c4b93cff131ff16095693e8cb5cf731e6c9074434ea676c", bytes: 42014753 }
+  - { path: RingDatasetV2.1/00013_ring1_processed.pkl, sha256: "36fa8a77815e96aeddd78916cd3a4f8304ac0a9f3c8a69608a0212bf09858fef", bytes: 42986129 }
+  - { path: RingDatasetV2.1/00014_ring1_processed.pkl, sha256: "cff96db1e446e8e786f4405825e6c3e0fa7c5f2e5e5ad3e614f628e62986b39a", bytes: 41716561 }
+  - { path: RingDatasetV2.1/00015_ring1_processed.pkl, sha256: "019a52f3ef99299c37b009fdcab9c3e153cc8a0b147e0a2743a2caf290a55cf6", bytes: 100729313 }
+  - { path: RingDatasetV2.1/00016_ring1_processed.pkl, sha256: "6a0134864568e3ac808b47527aa4d3ad465674edf8e7fe6626c179cb626e9134", bytes: 134157764 }
+  - { path: RingDatasetV2.1/00017_ring1_processed.pkl, sha256: "b8d3aab0f9c4fb380668f994487baaf48487ea085bedd5a77e9045782aa0d9e9", bytes: 68386601 }
+  - { path: RingDatasetV2.1/00018_ring1_processed.pkl, sha256: "54e550b59f0c89a9b7268cf7895e37eb3d0b77c74f224ae578802cec1dea067c", bytes: 24898849 }
+  - { path: RingDatasetV2.1/00019_ring1_processed.pkl, sha256: "4b62d6eac19e06ee3c5d35c852da9827d1a6147aaf5c340eb59e69dec11c1b70", bytes: 41876428 }
+  - { path: RingDatasetV2.1/00020_ring1_processed.pkl, sha256: "4a26aa8738653e32747626a031120f16fa04de5fe7d9ebe2bac8c170fe1ec628", bytes: 159802244 }
+  - { path: RingDatasetV2.1/00021_ring1_processed.pkl, sha256: "a3f8e13f5246bac9e71f8614c7687eff4624105bd6ab0161c920c37916955b66", bytes: 42273369 }
+  - { path: RingDatasetV2.1/00022_ring1_processed.pkl, sha256: "2eeb878bb41a121c3d428e5638ea365a19bc4ce57e1a5e8aa3c040fc493b5a99", bytes: 43992224 }
+  - { path: RingDatasetV2.1/00023_ring1_processed.pkl, sha256: "c1ed598152a0c6bef94f1052242bbcd53e21a51401d6b9b90dfd19e22c5ea6bd", bytes: 121462695 }
+  - { path: RingDatasetV2.1/00024_ring1_processed.pkl, sha256: "e60f1b4549f39accff10da61946af4dc13e4141b74cb760392f99a0a81aa8871", bytes: 42255945 }
+  - { path: RingDatasetV2.1/00025_ring1_processed.pkl, sha256: "468710b39a23f02bd98b458deb4f2592df991b3e934b5271825bf0671f6e8d1f", bytes: 122393947 }

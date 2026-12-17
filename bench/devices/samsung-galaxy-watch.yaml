@@ -1,0 +1,22 @@
+id: samsung-galaxy-watch
+title: Samsung Galaxy Watch
+maker: Samsung
+wearable: samsung-galaxy-watch
+about: "Samsung's smartwatch line, which works out heart rate from the wrist's light sensor. No open dataset the bench holds has its answers yet, so it appears here only through figures from published validation studies, each with who was measured and who paid."
+outputs: []
+measured:
+  - task: heart-rate-activity
+    placement: wrist
+    condition: activity
+    model: Samsung Galaxy Watch Active2
+    people: 20
+    who: "Healthy adults, mean age 24; 23 took part and 3 were dropped for an unusable reference ECG."
+    reference: "A medically certified Holter ECG (Mind Media NeXus-10 MKI)."
+    obtained: "Samsung's own heart rate, read through the watch's Human Activity Monitor interface by the authors' own app and sampled once a second."
+    cite: "Nissen M, Slim S, Jäger K, et al. JMIR Form Res 2022;6(3):e33635."
+    url: https://doi.org/10.2196/33635
+    funded_by: "The German Federal Ministry of Health (grant ZMVI1-2519DAT400)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mae-bpm, value: 8.13 }
+    note: "About 20 minutes per person across ten tasks, from lying down and typing to stairs and squats, compared second by second after the clocks were lined up by correlation. Brisk walking alone gave 5.83. One person's very high readings during the resting tasks raise the figure."

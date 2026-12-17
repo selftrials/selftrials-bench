@@ -1,0 +1,83 @@
+id: selftrials-sleep-score
+maker: selftrials
+name: Sleep score
+family: sleep
+type: sleep_score.selftrials
+open: false
+code: null
+licence: null
+scale: 0 to 100, from 50 points for length, 30 for regularity and 20 for efficiency
+about: Last night out of 100, for sleeping long enough, at your usual times, without much time awake in bed.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: published
+    says: >-
+      Length points (0 below 4 hours, 50 from 7 to 9 hours, falling to 25 at 11 hours), plus 30 times the Sleep
+      Regularity Index over 100, plus efficiency points (0 at 65% of time in bed asleep, 20 at 85% or more).
+    sources: [methods-sleep, phillips-2017]
+  inputs:
+    state: published
+    says: Minutes asleep, time in bed against time asleep, and when you were asleep over the last week. Deep and REM sleep are left out.
+    sources: [methods-sleep]
+  weights:
+    state: published
+    says: 50 points for length, 30 for regularity and 20 for efficiency. The split follows Apple's, the only maker's split in print; it is a convention.
+    sources: [methods-sleep, apple-sleep-score]
+  baseline:
+    state: published
+    says: >-
+      No personal baseline: length and efficiency use fixed ranges for adults (7 to 9 hours, 7 to 8 from 65; 85%
+      efficiency), and regularity compares each of the last 7 days with the day before (5 pairs needed).
+    sources: [methods-sleep, hirshkowitz-2015, ohayon-2017]
+  version:
+    state: partly
+    says: Version 1, named in the code, which caches scores per version. There is no public changelog yet.
+    sources: [methods-sleep]
+  validation:
+    state: not-published
+    says: >-
+      Not tested against any health outcome, and the method card says so. Regular sleepers lived longer in a large UK
+      study, which is a link for one part, not a test of the score.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [methods-sleep, windred-2024]
+inputs:
+  - name: Time asleep
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [methods-sleep]
+  - name: Sleep efficiency (time asleep out of time in bed)
+    type: sleep.efficiency
+    task: sleep-wake-night
+    sources: [methods-sleep]
+  - name: When you were asleep and awake, minute by minute
+    type: sleep.session
+    task: sleep-wake-night
+    sources: [methods-sleep, phillips-2017]
+sources:
+  methods-sleep:
+    title: "selftrials methods: sleep score, with every constant"
+    url: https://selftrials.com/methods#sleep-score
+    year: 2026
+  phillips-2017:
+    title: "Phillips and others: the Sleep Regularity Index"
+    url: https://pubmed.ncbi.nlm.nih.gov/28607474/
+    year: 2017
+  apple-sleep-score:
+    title: "Apple: how the Apple Watch sleep score splits its points"
+    url: https://support.apple.com/guide/watch/apded441a669/watchos
+    year: 2025
+  hirshkowitz-2015:
+    title: "Hirshkowitz and others: 7 to 9 hours for adults, 7 to 8 from 65"
+    url: https://pubmed.ncbi.nlm.nih.gov/29073412/
+    year: 2015
+  ohayon-2017:
+    title: "Ohayon and others: 85% efficiency marks good sleep; no consensus on stages"
+    url: https://pubmed.ncbi.nlm.nih.gov/28346153/
+    year: 2017
+  windred-2024:
+    title: "Windred and others: sleep regularity and mortality in 60,977 UK adults"
+    url: https://pubmed.ncbi.nlm.nih.gov/37738616/
+    year: 2024

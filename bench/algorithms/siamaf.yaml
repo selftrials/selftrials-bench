@@ -1,0 +1,32 @@
+id: siamaf
+title: "SiamAF: one network for AF from ECG or light"
+about: "SiamAF (Guo, Ding, Do, Shah, Lee, Hu and Rudin, 2023) is a ResNet-34 trained on about 13,000 hospital patients' bedside ECG and fingertip light recorded together, with a loss that pushes what it learns from each signal to agree, so the one network reads either signal alone. It calls each 30 seconds AF or not."
+repo: https://github.com/chengstark/SiamAF
+commit: "c05be9e37d2013d0817aafc5b2e72b2f7649e95e"
+version: "main of 2024-06-06 (no releases)"
+licence: MIT
+measures:
+  af: {call: "adapter:siamaf", form: view}
+entry: py/bench/adapters/af_signal.py
+install: archive
+keep: [proposed/resnet1d.py, proposed/resnet_zoo.py, proposed/saved_models/final_model.pt]
+fits:
+  signals: [ppg, ecg]
+counts: "No counts. The proposed model's shipped weights (proposed/saved_models/final_model.pt) load into the repository's Res34SimSiam(512, 128, single_source_mode=True), as its model card shows, read with torch.load(weights_only=True). Each 30 seconds of the view's one signal is prepared as the model card's script does: an ECG is band-pass filtered (scipy butter order 1, 0.67 to 40 Hz at the signal's own rate, lfilter once forward), then the light or the ECG is resampled to 2,400 samples (scipy resample) and scaled to between 0 and 1; the classification head's larger class is the answer, AF being class 1. On af-ppg each window is one input. On af-ecg each recording is read in 30-second pieces from its start, the last ending at the recording's end, and is AF where the mean of the pieces' softmax AF probabilities is over a half; a recording under 30 seconds, or a piece with a gap or a flat signal, gets no answer."
+env:
+  python: "3.12"
+  packages:
+    - "Jinja2==3.1.6"
+    - "MarkupSafe==3.0.4"
+    - "filelock==4.6.1"
+    - "fsspec==2026.9.0"
+    - "mpmath==1.3.0"
+    - "networkx==3.7"
+    - "numpy==2.5.5"
+    - "scipy==1.18.1"
+    - "setuptools==84.2.1"
+    - "sympy==1.13.1"
+    - "torch==2.5.1"
+    - "typing_extensions==4.16.0"
+trained_on: ["Institution A's bedside monitors (the authors' private set of 28,539 hospital patients' ECG and light, labelled by the monitors' own alarms); neither MIMIC nor the 2017 challenge's recordings"]
+reported: []

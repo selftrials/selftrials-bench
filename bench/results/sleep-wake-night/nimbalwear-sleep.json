@@ -1,0 +1,184 @@
+{
+  "task": "sleep-wake-night",
+  "algorithm": {
+    "id": "nimbalwear-sleep",
+    "repo": "https://github.com/nimbal/nimbalwear",
+    "commit": "01947e96347788cabf211e34465e473e83b3bf08"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T01:33:12Z",
+  "seconds": 257,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:cbe9a7e7a5d8021dc3b5e13a2580796049478495f92556aff28a6093385e8b64"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "walch-2019",
+      "digest": "sha256:1ad49945f3902dc73ab89edbb68f5b1776ee7a0c8ff2c1bc0c99eff2cb9d7e0f",
+      "people": 30,
+      "total": 31,
+      "missed": [
+        {
+          "person": "7749105",
+          "reason": "1.99 hours of recording: TypeError: Invalid comparison between dtype=datetime64[us] and ndarray (pandas/core/ops/invalid.py, line 55)"
+        }
+      ],
+      "units": 25285,
+      "metrics": {
+        "cohen-kappa": {
+          "value": 0.3325,
+          "low": 0.2768,
+          "high": 0.3842
+        },
+        "accuracy": {
+          "value": 0.8911,
+          "low": 0.8761,
+          "high": 0.9045
+        },
+        "sleep-found": {
+          "value": 0.9345,
+          "low": 0.9179,
+          "high": 0.9492
+        },
+        "wake-found": {
+          "value": 0.4179,
+          "low": 0.3574,
+          "high": 0.4863
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "newcastle-2015",
+      "device": "geneactiv-left",
+      "digest": "sha256:e32e4dc500799f3943bc89be73f3f7208e42352968b99b4fcf935b52b8955c5c",
+      "people": 28,
+      "total": 28,
+      "missed": [],
+      "units": 31972,
+      "metrics": {
+        "cohen-kappa": {
+          "value": 0.4202,
+          "low": 0.2987,
+          "high": 0.5363
+        },
+        "accuracy": {
+          "value": 0.7682,
+          "low": 0.7129,
+          "high": 0.8219
+        },
+        "sleep-found": {
+          "value": 0.8909,
+          "low": 0.851,
+          "high": 0.9257
+        },
+        "wake-found": {
+          "value": 0.4995,
+          "low": 0.3756,
+          "high": 0.6252
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "side": {
+          "left": {
+            "device": "geneactiv-left",
+            "people": 28,
+            "total": 28,
+            "missed": [],
+            "metrics": {
+              "cohen-kappa": {
+                "value": 0.4202,
+                "low": 0.2987,
+                "high": 0.5363
+              },
+              "accuracy": {
+                "value": 0.7682,
+                "low": 0.7129,
+                "high": 0.8219
+              },
+              "sleep-found": {
+                "value": 0.8909,
+                "low": 0.851,
+                "high": 0.9257
+              },
+              "wake-found": {
+                "value": 0.4995,
+                "low": 0.3756,
+                "high": 0.6252
+              }
+            }
+          },
+          "right": {
+            "device": "geneactiv-right",
+            "people": 27,
+            "total": 28,
+            "missed": [
+              {
+                "person": "MECSLEEP10",
+                "reason": "no geneactiv-right in the recording"
+              }
+            ],
+            "metrics": {
+              "cohen-kappa": {
+                "value": 0.4291,
+                "low": 0.3159,
+                "high": 0.54
+              },
+              "accuracy": {
+                "value": 0.766,
+                "low": 0.712,
+                "high": 0.8156
+              },
+              "sleep-found": {
+                "value": 0.8761,
+                "low": 0.8267,
+                "high": 0.9151
+              },
+              "wake-found": {
+                "value": 0.5295,
+                "low": 0.4019,
+                "high": 0.6597
+              }
+            }
+          },
+          "paired": {
+            "of": "right - left",
+            "people": 27,
+            "metrics": {
+              "cohen-kappa": {
+                "value": 0.011,
+                "low": -0.0319,
+                "high": 0.0489
+              },
+              "accuracy": {
+                "value": 0.0007,
+                "low": -0.0155,
+                "high": 0.0169
+              },
+              "sleep-found": {
+                "value": -0.0127,
+                "low": -0.0438,
+                "high": 0.0134
+              },
+              "wake-found": {
+                "value": 0.0294,
+                "low": -0.0239,
+                "high": 0.0814
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

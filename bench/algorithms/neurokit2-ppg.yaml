@@ -1,0 +1,46 @@
+id: neurokit2-ppg
+title: NeuroKit2 PPG pipeline (Elgendi peaks)
+about: "NeuroKit2's ppg_process() with its defaults: the PPG is band-pass filtered, systolic peaks are found with Elgendi and colleagues' two moving averages (2013), and the rate between peaks is interpolated to every sample. It reads PPG alone and has no use for the accelerometer."
+repo: https://github.com/neuropsychology/NeuroKit
+commit: "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+version: "0.3.0"
+licence: MIT
+measures:
+  heart-rate: {call: "adapter:METHODS[neurokit]", form: simple}
+  training-load: {call: "adapter:LOAD[neurokit]", form: view}
+  hrv: {call: "adapter:HRV[neurokit]", form: view}
+  resting-hr: {call: "adapter:RESTING[neurokit]", form: view}
+entry: py/bench/adapters/ppg_hr.py
+install: pypi
+counts: "No counts. The whole recording's PPG (64 a second on PPG-DaLiA, 25 on GalaxyPPG) goes to nk.ppg_process(ppg, sampling_rate=rate) at that rate with every other setting at its default, and each 8-second window takes the mean of the library's own PPG_Rate column over the samples inside it. A window with no rate inside it takes the nearest earlier window's heart rate (windows before its first answer take that first answer), and the run's log counts them. NeuroKit2 is installed from its PyPI release 0.3.0, the release of tag v0.3.0 at this commit, because the repository's archive carries its large documentation data. Through the night the whole recording's PPG goes to nk.ppg_process(ppg, sampling_rate=rate) once, and its PPG_Peaks are the beats. On the night tasks the beats it finds feed the rules those tasks fix for everyone: RMSSD of neighbouring intervals that are both normal (300 to 2000 ms, within 20% of the window's median) in each five minutes, with no answer where under 30 such pairs are, and, for the lowest heart rate, each minute's mean beat-to-beat rate and the lowest mean of five minutes in a row. On training-load-activity the same heart rate, in 8-second windows one every 2 seconds across each whole session, feeds the task's fixed TRIMP rule: each whole minute takes the mean of the windows that start in it, where half of them have a heart rate, a minute without one takes the minute before's, and a session is answered only where half its minutes have one."
+env:
+  python: "3.12"
+  packages:
+    - "PyWavelets==1.10.0"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "idna==3.21"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.30.0"
+    - "neurokit2==0.3.0"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "requests==2.34.2"
+    - "scikit-learn==1.9.1"
+    - "scipy==1.18.1"
+    - "setuptools==81.0.0"
+    - "threadpoolctl==3.8.0"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.0"
+trained_on: ["nothing: its thresholds are fixed rules from Elgendi and colleagues, 2013"]
+reported: []

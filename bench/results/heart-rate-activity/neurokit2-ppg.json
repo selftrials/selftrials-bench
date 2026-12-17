@@ -1,0 +1,109 @@
+{
+  "task": "heart-rate-activity",
+  "algorithm": {
+    "id": "neurokit2-ppg",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T19:15:09Z",
+  "seconds": 134,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:f1aa38c45f9e8af169e63cb572aced02399959e7886881a402dc46ae6519fa89"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 64697,
+      "metrics": {
+        "mae-bpm": {
+          "value": 13.2091,
+          "low": 9.9866,
+          "high": 17.1726
+        },
+        "within-10-bpm": {
+          "value": 0.5805,
+          "low": 0.4863,
+          "high": 0.6611
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "galaxyppg-2025",
+      "digest": "sha256:165be0a268150f211206f3537f3ae63d9fd1636c56ddeaae55e5764f862ebd58",
+      "people": 23,
+      "total": 23,
+      "missed": [],
+      "units": 40129,
+      "metrics": {
+        "mae-bpm": {
+          "value": 38.5421,
+          "low": 34.7042,
+          "high": 42.9963
+        },
+        "within-10-bpm": {
+          "value": 0.0736,
+          "low": 0.0446,
+          "high": 0.1109
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "ptt-ppg-2022",
+      "digest": "sha256:9388db4cd097f52a14b569c5e60b255ed27a609eb52e177003f0e282eb3a1efd",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 15953,
+      "metrics": {
+        "mae-bpm": {
+          "value": 7.2867,
+          "low": 5.6032,
+          "high": 9.0037
+        },
+        "within-10-bpm": {
+          "value": 0.7327,
+          "low": 0.6668,
+          "high": 0.8001
+        }
+      },
+      "placement": "finger"
+    },
+    {
+      "id": "healthring-2026",
+      "digest": "sha256:4a6698052d7f22e2195b5d3648184a4ad74f0ac568fc5895f950cd225a10d261",
+      "people": 20,
+      "total": 20,
+      "missed": [],
+      "units": 12878,
+      "metrics": {
+        "mae-bpm": {
+          "value": 46.7409,
+          "low": 37.8797,
+          "high": 55.365
+        },
+        "within-10-bpm": {
+          "value": 0.1424,
+          "low": 0.0654,
+          "high": 0.228
+        }
+      },
+      "placement": "finger"
+    }
+  ]
+}

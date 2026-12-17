@@ -1,0 +1,11 @@
+id: fitbit-sense
+title: Fitbit Sense
+maker: Fitbit (Google)
+about: "The Sense is a Fitbit watch, worn on the wrist, with a light sensor for heart rate, a motion sensor, a skin-temperature sensor and a skin-conductance (EDA) sensor. In 2021 it gave a daily Stress Management Score, 1 to 100, higher for fewer physical signs of stress. Its daily score is set here beside how stressed its wearers said they felt; that is agreement with a feeling, not accuracy, and it is never ranked."
+outputs:
+  - task: stress-daily
+    dataset: lifesnaps-2022
+    source: "The stress_score column of daily_fitbit_sema_df_unprocessed.csv in the Zenodo record's rais_anonymized.zip: one Stress Management Score a day per person."
+    made_by: "The LifeSnaps authors exported it from Fitbit's own service for each participant who agreed. selftrials signed no Fitbit or Google terms to get it."
+    how: "Each day with a check-in takes the score Fitbit gave that day, read as 100 less the score so that higher means more stress; a day with no score, or the file's 0, is left unanswered and counts against the share answered, never filled in."
+measured: []

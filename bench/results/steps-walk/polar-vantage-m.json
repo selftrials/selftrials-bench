@@ -1,0 +1,43 @@
+{
+  "task": "steps-walk",
+  "device": {
+    "id": "polar-vantage-m"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-15T22:53:35Z",
+  "seconds": 1,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "kastelic-2021",
+      "digest": "sha256:ff6e31e51ac4bf862ecb0ca6b6267f8f58936abe25a5e775ba0e3e1aaeb596e4",
+      "people": 28,
+      "total": 28,
+      "missed": [],
+      "units": 28,
+      "metrics": {
+        "mape": {
+          "value": 23.0856,
+          "low": 16.966,
+          "high": 30.0401
+        },
+        "mae-steps": {
+          "value": 259.0357,
+          "low": 192.7482,
+          "high": 331.0375
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

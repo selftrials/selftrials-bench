@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem in the runner
+    url: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
+    about: Report it privately from this repository's Security tab, never in a public issue. SECURITY.md says what counts.
+  - name: Try a step counter in your browser
+    url: https://selftrials.com/benchmarks/steps-walk/try
+    about: Paste a count_steps function and see how it does on sample recordings before you send anything.

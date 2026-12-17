@@ -1,0 +1,115 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: withings-health-improvement-score
+maker: Withings
+name: Health Improvement Score
+family: health
+type: null
+open: false
+code: null
+licence: null
+scale: 1 to 100, with no named bands
+about: A snapshot of your overall health from the measurements your Withings devices take, for Withings+ subscribers.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: not-published
+    says: The score is made of several Health Score cards, but how they combine is not stated.
+    checked: 2026-12-16
+    sources: [withings-his-help, doherty-2025]
+  inputs:
+    state: published
+    says: >-
+      Activity (steps, active minutes), body (weight, body fat, muscle mass), heart (resting heart rate, blood
+      pressure, vascular age, ECGs), sleep (length and quality) and nutrition (blood glucose, calories, urine tests).
+      The breathing and cycle cards do not count.
+    sources: [withings-his-help]
+  weights:
+    state: not-published
+    says: No share is given for any card or measurement.
+    checked: 2026-12-16
+    sources: [withings-his-help]
+  baseline:
+    state: not-published
+    says: No time window or baseline is stated.
+    checked: 2026-12-16
+    sources: [withings-his-help, withings-release-notes]
+  version:
+    state: partly
+    says: >-
+      Version 2 came with app 6.4 in March 2024, and its release note names only a limit on how far the score can move
+      and a new engagement score. For BodyScan 2 and BodyFit owners, the Health tab has replaced it.
+    sources: [withings-release-notes, withings-his-help, withings-health-tab]
+  validation:
+    state: not-published
+    says: No study comparing the score with any health outcome was found, and Withings cites none.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [withings-his-help, doherty-2025]
+inputs:
+  - name: Steps
+    type: steps.total
+    task: steps-walk
+    sources: [withings-his-help]
+  - name: Active minutes
+    type: active_minutes
+    task: steps-walk
+    sources: [withings-his-help]
+  - name: Weight
+    type: weight
+    task: null
+    sources: [withings-his-help]
+  - name: Body fat, from Withings scales
+    type: body_fat
+    task: null
+    sources: [withings-his-help]
+  - name: Muscle mass, from Withings scales
+    type: muscle_mass
+    task: null
+    sources: [withings-his-help]
+  - name: Resting heart rate
+    type: hr.resting
+    task: resting-hr-night
+    sources: [withings-his-help]
+  - name: Blood pressure
+    task: null
+    sources: [withings-his-help]
+  - name: Vascular age
+    task: null
+    sources: [withings-his-help]
+  - name: ECG recordings
+    type: ecg.recording
+    task: null
+    sources: [withings-his-help]
+  - name: Sleep length
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [withings-his-help]
+  - name: Sleep quality, not defined further
+    task: null
+    sources: [withings-his-help]
+  - name: Blood glucose
+    type: glucose
+    task: null
+    sources: [withings-his-help]
+  - name: Calories
+    task: null
+    sources: [withings-his-help]
+  - name: Urine tests from U-Scan
+    task: null
+    sources: [withings-his-help]
+sources:
+  withings-his-help:
+    title: "Withings Support: Withings+ Health Improvement Score"
+    url: https://support.withings.com/hc/en-us/articles/15547200464273-Withings-Health-Improvement-Score
+  withings-release-notes:
+    title: "Withings Support: Withings App release notes, 6.0 and later"
+    url: https://support.withings.com/hc/en-us/articles/50919996512145-Withings-App-Release-Notes-6-0
+  withings-health-tab:
+    title: "Withings Support: Withings+ Health tab"
+    url: https://support.withings.com/hc/en-us/articles/47322547760401-Withings-Health-Tab
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

@@ -1,0 +1,39 @@
+id: polar
+title: Polar
+maker: Polar
+about: "Polar's sports watches, which call sleep and wake from movement and pulse and count steps from the wrist's motion sensor. The Polar models whose own answers a held dataset stores are scored here, each in a file of its own; this one holds figures from published validation studies of other Polar models, each with who was measured and who paid."
+outputs: []
+measured:
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Polar Vantage V
+    people: 53
+    who: "Healthy, physically active young adults (26 women, 27 men, mean age 25)."
+    reference: "Polysomnography in a sleep laboratory, one 9-hour night in bed, scored in 30-second stretches."
+    obtained: "Exported from the Polar app on iOS in 30-second stages."
+    cite: "Miller DJ, Sargent C, Roach GD. Sensors 2022;22(16):6317."
+    url: https://doi.org/10.3390/s22166317
+    funded_by: "The Australian Institute of Sport."
+    maker_ties: "None declared with Polar; three authors belong to a research group that receives funding and equipment from WHOOP, a competing maker."
+    figures:
+      - { metric: cohen-kappa, value: 0.44 }
+      - { metric: accuracy, value: 0.87 }
+      - { metric: sleep-found, value: 0.92 }
+      - { metric: wake-found, value: 0.51 }
+    note: "For each person the device's clock was shifted by up to 2.5 minutes either way to the offset that agreed best with the sleep lab."
+  - task: steps-walk
+    placement: wrist
+    condition: walk
+    model: Polar M600
+    people: 65
+    who: "Older adults aged 61 to 85 without a walking impairment, recruited from the community."
+    reference: "Steps counted by hand by an observer during 5-minute walks on a level treadmill."
+    obtained: "Read off the watch's own step count at the end of each walk."
+    cite: "Mora-Gonzalez J, Gould ZR, Moore CC, et al. Int J Behav Nutr Phys Act 2022;19:117."
+    url: https://doi.org/10.1186/s12966-022-01350-9
+    funded_by: "The US National Institute on Aging (NIH grant 5R01AG049024)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mape, value: 6.00 }
+    note: "The walks were on a treadmill at a set 4.8 km/h (3.0 mph), which is far easier to count than the steps of an ordinary day that the bench's own task scores; slower walks gave much larger errors. Worn on the non-dominant wrist."

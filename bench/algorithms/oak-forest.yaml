@@ -1,0 +1,49 @@
+id: oak-forest
+title: Oak walking recognition and step count (forest)
+about: "Oak, from the Onnela lab's forest library (Straczkiewicz and colleagues, npj Digital Medicine 2023): a continuous wavelet transform of the acceleration's magnitude finds stretches where one frequency in the range of steps (1.4 to 2.3 a second) leads for at least 3 seconds, and the steps are that frequency summed over every second of walking. It was made to work the same on a phone, a watch or a hip sensor."
+repo: https://github.com/onnela-lab/forest
+commit: "7ba88ee9597d6bd19344c2487a3d1427b35aebf7"
+version: "1.0.1beta"
+licence: BSD-3-Clause
+measures:
+  steps: {call: "adapter:COUNTERS[oak]", form: view}
+  cadence: {call: "adapter:CADENCE[oak]", form: view}
+entry: py/bench/adapters/steps.py
+counts: "No counts. The whole recording's raw acceleration in g goes to forest.oak.preprocess.preprocess_bout(), which puts it on 10 a second and takes the magnitude less 1 g, and then to forest.oak.analysis.find_walking() with every setting at its default; the steps are the sum of the cadence it gives per second, as forest's own daily summary adds them. The recording is read as one bout. For cadence each minute's steps a minute are the sum of its per-second cadence over the seconds whose middle falls inside that minute."
+env:
+  python: "3.12"
+  packages:
+    - "PyYAML==6.0.4"
+    - "audioread==3.1.0"
+    - "certifi==2026.11.20"
+    - "cffi==2.1.1"
+    - "charset-normalizer==3.5.3"
+    - "flatbuffers==25.12.19"
+    - "holidays==0.110"
+    - "idna==3.21"
+    - "llvmlite==0.50.0"
+    - "numba==0.68.1"
+    - "numpy==2.5.5"
+    - "openrouteservice==2.4.0"
+    - "pandas==3.1.2"
+    - "poetry-semver==0.1.0"
+    - "poetry2conda==0.3.0"
+    - "pycparser==3.12"
+    - "pyproj==3.8.0"
+    - "python-dateutil==4.0.0"
+    - "ratelimit==2.2.1"
+    - "requests==2.34.2"
+    - "responses==0.26.3"
+    - "scipy==1.18.1"
+    - "shapely==2.2.0"
+    - "soundfile==0.14.0"
+    - "ssqueezepy==0.6.6"
+    - "timezonefinder-data==4.2026.6"
+    - "timezonefinder==9.2.0"
+    - "toml==0.10.2"
+    - "typing_extensions==4.16.0"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.0"
+    - "zstandard==0.26.0"
+trained_on: ["nothing: its thresholds are fixed rules the authors chose on their own recordings"]
+reported: []

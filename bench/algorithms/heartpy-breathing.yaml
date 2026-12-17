@@ -1,0 +1,30 @@
+id: heartpy-breathing
+title: HeartPy breathing rate, each window read alone
+about: "HeartPy (van Gent et al. 2019) finds the pulse peaks in a light signal and works out the breathing rate from how the time between beats rises and falls with each breath (respiratory sinus arrhythmia): the beat intervals are resampled to an even rate, band-passed to 0.1 to 0.4 Hz, and the peak of their spectrum is the breathing rate. It was made for finger and wrist light signals at rest."
+repo: https://github.com/paulvangentcom/heartrate_analysis_python
+commit: "ef48d23b73d216cf81c558ad427cd938a5d2f319"
+version: "1.2.8"
+licence: MIT
+measures:
+  breathing: {call: "adapter:heartpy_breathing", form: view}
+entry: py/bench/adapters/ppg_breathing.py
+fits:
+  signals: [ppg]
+counts: "No counts. Each window of the light signal (PPG) on its even grid, a minute at night and 32 seconds by day, at 256 a second, goes to hp.process(window, rate) with every setting at its default, and the answer is its breathingrate times 60. HeartPy is made to read segments, so it reads each window alone. A window HeartPy rejects as a bad signal, or that touches a gap, is left unanswered and counts against the share answered; the run's log counts them."
+env:
+  python: "3.12"
+  packages:
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "scipy==1.18.1"
+    - "tzdata==2026.6"
+trained_on: ["nothing: its thresholds are fixed rules, set by the author on his own recordings"]
+reported: []

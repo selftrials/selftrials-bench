@@ -1,0 +1,69 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: whoop-stress-monitor
+maker: WHOOP
+name: Stress Monitor
+family: stress
+type: stress.whoop
+open: false
+code: null
+licence: null
+scale: 0 to 3, from 0 for low stress to 3 for your peak stress
+about: Your stress level through the day, from your heart rate and HRV against your own recent baseline.
+checked: 2026-12-16
+terms: "Built from WHOOP's public pages only. Nothing here comes from WHOOP's API or from a WHOOP strap, and WHOOP's own scores are never fitted or imitated."
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Heart rate and HRV in the moment are compared with your past 14 days, and motion is used to tell exercise from
+      other stress. The rule that gives the 0 to 3 number is not published.
+    sources: [whoop-stress-monitor, doherty-2025]
+  inputs:
+    state: published
+    says: Heart rate, HRV and motion.
+    sources: [whoop-stress-monitor]
+  weights:
+    state: not-published
+    says: No share is given for heart rate against HRV, or for how much motion holds the score down.
+    checked: 2026-12-16
+    sources: [whoop-stress-monitor, doherty-2025]
+  baseline:
+    state: published
+    says: Your own past 14 days.
+    sources: [whoop-stress-monitor, doherty-2025]
+  version:
+    state: not-published
+    says: No version number or changelog. WHOOP dated only the launch, in March 2023.
+    checked: 2026-12-16
+    sources: [whoop-stress-monitor]
+  validation:
+    state: not-published
+    says: >-
+      WHOOP says it built the score in its own lab, where heart rate changes tracked blood pressure, but it has published
+      no test of the score itself. No independent test was found.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [whoop-stress-monitor, doherty-2025]
+inputs:
+  - name: Heart rate in the moment
+    type: hr
+    task: heart-rate-activity
+    sources: [whoop-stress-monitor]
+  - name: HRV in the moment
+    type: hrv.rmssd
+    task: null
+    sources: [whoop-stress-monitor]
+  - name: Motion (to set exercise apart from other stress)
+    task: null
+    sources: [whoop-stress-monitor]
+sources:
+  whoop-stress-monitor:
+    title: "WHOOP: Introducing Stress Monitor"
+    url: https://www.whoop.com/ca/en/thelocker/introducing-stress-monitor-a-new-way-to-monitor-manage-stress/
+    year: 2023
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

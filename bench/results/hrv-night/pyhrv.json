@@ -1,0 +1,56 @@
+{
+  "task": "hrv-night",
+  "algorithm": {
+    "id": "pyhrv",
+    "repo": "https://github.com/PGomes92/pyhrv",
+    "commit": "e90219caf2da601d46abf68df3a5f9ad104a88b8"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T19:18:36Z",
+  "seconds": 5,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:144ab22a8efafca783c06a8822165ff76b38ddadcc94e4808d70f3ea2d7d893f"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 758,
+      "metrics": {
+        "mae-ms": {
+          "value": 18.9302,
+          "low": 10.5516,
+          "high": 29.1939
+        },
+        "within-10-pct": {
+          "value": 0.1847,
+          "low": 0.0641,
+          "high": 0.3357
+        },
+        "answered": {
+          "value": 0.9697,
+          "low": 0.9404,
+          "high": 0.9929
+        },
+        "night-mae-ms": {
+          "value": 18.5729,
+          "low": 10.5153,
+          "high": 28.3697
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: openstrap-readiness
+maker: OpenStrap
+name: Recovery
+family: recovery
+type: null
+open: true
+code: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/lib/src/onehz/wellness/readiness_composite.dart
+licence: AGPL-3.0
+scale: >-
+  0 to 100, where 50 is a night right at your own usual. Under 26 is "Rest today", 26 to 37 "Take it easy",
+  37 to 61 "Steady", and 61 and up "Good to go".
+about: >-
+  How recovered you are against your own usual nights, from last night's HRV, resting heart rate, breathing and
+  skin temperature, worked out on your phone from a WHOOP strap's own signals (the code calls it the readiness
+  composite).
+checked: 2026-12-16
+transparency:
+  formula:
+    state: published
+    says: >-
+      Each input's distance from its own baseline (median and MAD) is signed so higher is better, HRV and resting
+      heart rate are averaged into one term, and the terms are averaged by weight over the inputs present. That
+      z becomes 100 / (1 + e^-z), rescaled to the spread of your own past scores once 14 exist.
+    sources: [code-readiness, app-readiness-inputs]
+  inputs:
+    state: published
+    says: >-
+      Nightly HRV (log RMSSD over the sleep), resting heart rate (lowest 30-minute average while asleep), breathing
+      rate while asleep, and skin temperature. On a WHOOP 4.0 the skin-temperature input is refused for now.
+    sources: [code-readiness, app-readiness-inputs, app-algo-version]
+  weights:
+    state: published
+    says: >-
+      HRV and resting heart rate together 0.70 (half each when both are there), breathing rate 0.20, skin
+      temperature 0.10, renormalised over what was measured. At least two inputs and half the weight are needed.
+    sources: [code-readiness, algorithms]
+  baseline:
+    state: published
+    says: >-
+      Each input against its own last 28 stored nights from the same kind of device, with 14 needed. The 0 to 100
+      mapping is recalibrated to the spread and centre of your last 28 scores once 14 exist.
+    sources: [code-readiness, app-baseline-window]
+  version:
+    state: partly
+    says: >-
+      The analytics package has no tagged release and its changelog has no readiness entry. The app stamps an
+      algorithm version (147 now) on each scored day and notes every bump in its source; the readiness code last
+      changed on 10 October 2026.
+    sources: [analytics-changelog, readiness-history, app-algo-version, app-releases]
+  validation:
+    state: not-published
+    says: >-
+      Not tested against any health outcome. The band cut-offs come from the score's expected spread (5, 20 and 75
+      percent of nights), not from outcomes.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [app-bands, readiness-tests]
+inputs:
+  - name: Nightly HRV (log RMSSD over the sleep)
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [app-readiness-inputs]
+  - name: Resting heart rate (lowest 30-minute average while asleep)
+    type: hr.resting
+    task: resting-hr-night
+    sources: [app-readiness-inputs]
+  - name: Breathing rate while asleep, from the heartbeat rhythm
+    type: resp_rate.nightly
+    task: breathing-rate-night
+    sources: [app-readiness-inputs, algorithms]
+  - name: Nightly skin temperature (raw sensor counts on a WHOOP 4.0)
+    task: null
+    sources: [code-readiness, app-readiness-inputs]
+sources:
+  code-readiness:
+    title: "OpenStrap analytics: the readiness composite, in code"
+    url: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/lib/src/onehz/wellness/readiness_composite.dart
+    year: 2026
+  algorithms:
+    title: "OpenStrap analytics: algorithm index"
+    url: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/ALGORITHMS.md
+    year: 2026
+  analytics-changelog:
+    title: "OpenStrap analytics: changelog"
+    url: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/CHANGELOG.md
+    year: 2026
+  readiness-history:
+    title: "OpenStrap analytics: change history of the readiness code"
+    url: https://github.com/OpenStrap/analytics/commits/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/lib/src/onehz/wellness/readiness_composite.dart
+    year: 2026
+  readiness-tests:
+    title: "OpenStrap analytics: readiness calibration tests"
+    url: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/test/onehz/readiness_calibration_test.dart
+    year: 2026
+  app-readiness-inputs:
+    title: "OpenStrap app: what feeds the readiness composite each night"
+    url: https://github.com/OpenStrap/edge/blob/415e32bfb8882e88c822c9e6b8d5caa2d9c87472/lib/compute/onehz_pipeline.dart#L1184-L1224
+    year: 2026
+  app-baseline-window:
+    title: "OpenStrap app: the 28-night baseline window"
+    url: https://github.com/OpenStrap/edge/blob/415e32bfb8882e88c822c9e6b8d5caa2d9c87472/lib/compute/derivation_engine.dart#L2393-L2394
+    year: 2026
+  app-algo-version:
+    title: "OpenStrap app: algorithm version and its notes"
+    url: https://github.com/OpenStrap/edge/blob/415e32bfb8882e88c822c9e6b8d5caa2d9c87472/lib/compute/derivation_engine.dart#L2020-L2048
+    year: 2026
+  app-bands:
+    title: "OpenStrap app: the Recovery bands and why they sit where they do"
+    url: https://github.com/OpenStrap/edge/blob/415e32bfb8882e88c822c9e6b8d5caa2d9c87472/lib/ui2/screens/home_screen.dart#L893-L937
+    year: 2026
+  app-releases:
+    title: "OpenStrap app: releases"
+    url: https://github.com/OpenStrap/edge/releases
+    year: 2026

@@ -1,0 +1,90 @@
+id: polar-sleep-score
+maker: Polar
+name: Sleep score
+family: sleep
+type: sleep_score.polar
+open: false
+code: null
+licence: null
+scale: >-
+  1 to 100, with no named bands. Polar says a typical night scores 70 to 85 and the adult average is 71. Each of its
+  three themes is also rated poor, moderate or good.
+about: How long and how well you slept compared with the signs of a good night's sleep, from Polar's Sleep Plus Stages tracking.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      The plain average of six parts, each scored 1 to 100. Polar gives each part's best value (at least 8 hours and
+      your preferred sleep time, no long interruptions, continuity 5 of 5, actual sleep near 100%, REM 25%, deep about
+      17%) but not how other values turn into points.
+    sources: [polar-sps-whitepaper, polar-sps-support]
+  inputs:
+    state: published
+    says: Sleep time, long interruptions, continuity, actual sleep, REM sleep share and deep sleep share.
+    sources: [polar-sps-whitepaper, polar-accesslink]
+  weights:
+    state: published
+    says: The six parts count equally, so the three sleep solidity parts make up half the score.
+    sources: [polar-sps-whitepaper, polar-sps-support]
+  baseline:
+    state: published
+    says: >-
+      None for the score: it is judged against fixed targets, not your history. Your usual level from the past 28 days
+      is shown beside it from the third night.
+    sources: [polar-sps-whitepaper, polar-sps-support]
+  version:
+    state: not-published
+    says: The white paper is dated 18 September 2024. No version number or changelog was found.
+    checked: 2026-12-16
+    sources: [polar-sps-whitepaper]
+  validation:
+    state: published
+    says: >-
+      In the one test found, 24 runners in a study partly paid by Polar, the score had no link with gains in 3000 m
+      time (r about 0.1). Polar's validation studies cover sleep and stage detection, not the score.
+    by: both
+    paid_by: Polar, in part, with two Finnish sports research foundations
+    sources: [nuuttila-2025, polar-sps-whitepaper]
+inputs:
+  - name: Sleep time, against your preferred sleep time
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [polar-sps-whitepaper, polar-sps-support]
+  - name: Long interruptions
+    type: sleep.waso
+    task: sleep-wake-night
+    sources: [polar-sps-whitepaper, polar-sps-support]
+  - name: Continuity (1 to 5)
+    task: sleep-wake-night
+    sources: [polar-sps-whitepaper]
+  - name: Actual sleep (share of the night asleep)
+    type: sleep.efficiency
+    task: sleep-wake-night
+    sources: [polar-sps-whitepaper, polar-sps-support]
+  - name: REM sleep share
+    type: sleep.stage.rem.duration
+    task: sleep-stages-night
+    sources: [polar-sps-whitepaper, polar-sps-support]
+  - name: Deep sleep share
+    type: sleep.stage.deep.duration
+    task: sleep-stages-night
+    sources: [polar-sps-whitepaper, polar-sps-support]
+  - name: Your preferred sleep time setting
+    task: null
+    sources: [polar-sps-whitepaper]
+sources:
+  polar-sps-whitepaper:
+    title: "Polar: Sleep Plus Stages white paper"
+    url: https://www.polar.com/img/static/whitepapers/pdf/polar-sleep-plus-stages-white-paper.pdf
+    year: 2024
+  polar-sps-support:
+    title: "Polar support: Sleep Plus Stages sleep tracking"
+    url: https://support.polar.com/en/sleep-plus-stages-sleep-tracking
+  polar-accesslink:
+    title: "Polar AccessLink API: sleep score fields"
+    url: https://www.polar.com/accesslink-api/
+  nuuttila-2025:
+    title: "Nuuttila and others: nightly recovery from a Polar watch against training load and running performance"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11768492/
+    year: 2025

@@ -1,0 +1,21 @@
+id: resting-hr-night
+title: Lowest heart rate of the night from the wrist
+about: One number a night, the lowest heart rate held for five minutes, is worked out from what a band on the wrist recorded through a night in a sleep lab, then checked against the same rule on the sleep lab's own ECG. It is the resting or lowest heart rate wearables show each morning.
+takes: [ppg, beats]
+gives: resting-hr
+measure: resting-hr
+condition: night
+at: { kind: nights }
+unit: one night
+status: "Provisional: one dataset of 13 people, one night each."
+metric: { id: mae-bpm, name: "Mean error, beats per minute", better: lower, about: "The average gap in beats per minute between the algorithm's lowest heart rate of the night and the ECG's, over the 13 nights." }
+also:
+  - { id: within-5-bpm, name: Within 5 beats per minute, better: higher, about: "The share of nights where the algorithm's resting heart rate is within 5 beats per minute of the ECG's (ANSI/AAMI EC13's floor)." }
+  - { id: bias-bpm, name: "Mean difference, beats per minute", better: zero, about: "The algorithm's resting heart rate less the ECG's, averaged over nights: above zero means it reads high." }
+  - { id: answered, name: "Nights answered", better: higher, about: "The share of nights the algorithm gave a resting heart rate for." }
+note: "AAUWSS has 13 people, one night each, so every figure here is provisional. Makers each have a rule of their own (Oura the lowest of values taken every 10 minutes, Garmin the lowest 30-minute average in a day, WHOOP weighted toward the last deep sleep with no formula published), so this task fixes one rule for everyone, chosen before any score was seen: each minute's heart rate is the mean beat-to-beat heart rate of the beats in it, a minute with a missed or extra beat is left out, and the night's value is the lowest mean of five minutes in a row that all have one. The reference's nights by Oura's and Garmin's rules are in the dataset's reference notes, for scoring a maker's own number by its own rule once one is held. The E4 sells no resting heart rate; its row is the fixed rule applied to the band's own heart rate, once a second. The band's clock and the lab's drift apart by up to 40 seconds over a night, so the band's timestamps are first lined up with the lab's by where its beats fall against the ECG's."
+datasets:
+  - id: aauwss-2025
+    people: 13
+    reference: "The lowest mean of five minutes in a row of heart rate from the sleep lab's ECG (a Nox A1, 200 a second): R-peaks found by NeuroKit2's own detector, each minute's mean beat-to-beat heart rate kept where its beats pass the rule GalaxyPPG's reference uses, from the first scored stretch of the night to the end of the last."
+    split: { kind: all, note: "Every person is scored; nothing here is trained. Subjects 12 and 13's sleep lab recorder restarted in the night; their minutes with no ECG have no heart rate and break a run of five. The archive is read in place and never unpacked." }

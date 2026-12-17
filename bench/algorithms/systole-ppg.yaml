@@ -1,0 +1,54 @@
+id: systole-ppg
+title: Systole systolic peaks (rolling average)
+about: "Systole's ppg_peaks() with its defaults: the PPG is resampled to 1000 a second, clipping is corrected, and systolic peaks are found with a rolling mean and standard deviation (after van Gent and colleagues, 2019); heart_rate() then joins the beat-to-beat rates with straight lines into a continuous heart rate. It reads PPG alone and has no use for the accelerometer."
+repo: https://github.com/embodied-computation-group/systole
+commit: "ebfcb0d5230727f2b34df9169cd8c05478280404"
+version: "0.3.5"
+licence: Apache-2.0
+measures:
+  heart-rate: {call: "adapter:METHODS[systole]", form: simple}
+  training-load: {call: "adapter:LOAD[systole]", form: view}
+  hrv: {call: "adapter:HRV[systole]", form: view}
+  resting-hr: {call: "adapter:RESTING[systole]", form: view}
+entry: py/bench/adapters/ppg_hr.py
+counts: "No counts. The whole recording's PPG (64 a second on PPG-DaLiA, 25 on GalaxyPPG) goes to systole.detection.ppg_peaks(ppg, sfreq=rate) at that rate with every other setting at its default (its clipping correction was made for a finger pulse oximeter and is left on, as the default), then to systole.utils.heart_rate(peaks, sfreq=1000, unit='bpm', kind='linear'), and each 8-second window takes the mean of that heart rate inside it. A window with none takes the nearest earlier window's heart rate, and the run's log counts them. heart_rate()'s default, kind='cubic', is scipy's unconstrained cubic spline through the beat-to-beat rates; across the long gaps between found beats it swings below zero in every one of PPG-DaLiA's 15 recordings (to -499 beats per minute in S1), which no heart rate can be. Its docstring names 'linear', 'previous' and 'next' as the other kinds for instantaneous heart rate; 'linear' was chosen before any score was seen, because it never leaves the range of the rates it joins and is closest to NeuroKit2's monotone cubic, which the other libraries here use or resemble. Through the night the whole recording's PPG goes to ppg_peaks(ppg, sfreq=rate) once, and the peaks it marks (at 1000 a second) are the beats. On the night tasks the beats it finds feed the rules those tasks fix for everyone: RMSSD of neighbouring intervals that are both normal (300 to 2000 ms, within 20% of the window's median) in each five minutes, with no answer where under 30 such pairs are, and, for the lowest heart rate, each minute's mean beat-to-beat rate and the lowest mean of five minutes in a row. On training-load-activity the same heart rate, in 8-second windows one every 2 seconds across each whole session, feeds the task's fixed TRIMP rule: each whole minute takes the mean of the windows that start in it, where half of them have a heart rate, a minute without one takes the minute before's, and a session is answered only where half its minutes have one."
+env:
+  python: "3.12"
+  packages:
+    - "Jinja2==3.1.6"
+    - "MarkupSafe==3.0.4"
+    - "PyYAML==6.0.4"
+    - "bokeh==3.10.2"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "idna==3.21"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "llvmlite==0.50.0"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.30.0"
+    - "numba==0.68.1"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "pyserial==3.5"
+    - "python-dateutil==4.0.0"
+    - "requests==2.34.2"
+    - "scipy==1.18.1"
+    - "seaborn==0.13.2"
+    - "setuptools==84.2.1"
+    - "sleepecg==0.6.0"
+    - "tabulate==0.10.0"
+    - "tornado==6.6.2"
+    - "tqdm==4.70.1"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.0"
+    - "xyzservices==2026.9.1"
+trained_on: ["nothing: its thresholds are fixed rules"]
+reported: []

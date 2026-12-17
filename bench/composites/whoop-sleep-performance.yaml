@@ -1,0 +1,91 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: whoop-sleep-performance
+maker: WHOOP
+name: Sleep Performance
+family: sleep
+type: sleep_performance.whoop
+open: false
+code: null
+licence: null
+scale: 0 to 100 percent, higher when your sleep came closer to what you needed
+about: How well last night's sleep met your body's need, and how regular, efficient and calm it was.
+checked: 2026-12-16
+terms: "Built from WHOOP's public pages only. Nothing here comes from WHOOP's API or from a WHOOP strap, and WHOOP's own scores are never fitted or imitated."
+transparency:
+  formula:
+    state: partly
+    says: >-
+      WHOOP names four parts: hours against need, consistency, efficiency and sleep stress. Its developer docs still
+      define it as time asleep over sleep needed, and the rule that joins the four is not published.
+    sources: [whoop-sleep-accuracy, whoop-api]
+  inputs:
+    state: published
+    says: >-
+      Hours slept against sleep need (built from a baseline, sleep debt, recent strain and naps), sleep consistency,
+      sleep efficiency and time in high stress overnight.
+    sources: [whoop-sleep-accuracy, whoop-sleep-need, whoop-api]
+  weights:
+    state: not-published
+    says: No share is given for any of the four parts.
+    checked: 2026-12-16
+    sources: [whoop-sleep-accuracy, whoop-sleep-update-2025]
+  baseline:
+    state: partly
+    says: >-
+      Consistency compares last night's bed and wake times with the previous four days. Baseline sleep need comes from
+      your history, over a span WHOOP doesn't give.
+    sources: [whoop-sleep-accuracy, whoop-api]
+  version:
+    state: partly
+    says: >-
+      No version number or changelog. A WHOOP team post in May 2025 announced the new score, which now adds
+      consistency, efficiency and sleep stress to hours against need.
+    sources: [whoop-sleep-update-2025, whoop-api]
+  validation:
+    state: not-published
+    says: >-
+      No test of the score against how rested people felt or how they performed was found. The sleep studies WHOOP
+      cites check sleep and sleep stages, not this score.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [whoop-sleep-accuracy]
+inputs:
+  - name: Hours asleep
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [whoop-sleep-accuracy, whoop-dev-sleep]
+  - name: Sleep need (baseline need, sleep debt, recent strain and naps)
+    task: null
+    sources: [whoop-sleep-need, whoop-api]
+  - name: Sleep consistency (bed and wake times against the previous four days)
+    task: sleep-wake-night
+    sources: [whoop-sleep-accuracy]
+  - name: Sleep efficiency
+    type: sleep.efficiency
+    task: sleep-wake-night
+    sources: [whoop-sleep-accuracy, whoop-api]
+  - name: Sleep stress (time in high stress overnight)
+    type: stress.whoop
+    task: null
+    sources: [whoop-sleep-accuracy]
+sources:
+  whoop-sleep-accuracy:
+    title: "WHOOP: Sleep accuracy, how WHOOP measures and scores sleep"
+    url: https://www.whoop.com/us/en/thelocker/how-well-whoop-measures-sleep/
+    year: 2026
+  whoop-sleep-update-2025:
+    title: "WHOOP community, WHOOP team answer: the new Sleep Performance score"
+    url: https://www.community.whoop.com/t/how-does-this-new-algorithm-improve-my-sleep-tracking-compared-to-the-old-version/490
+    year: 2025
+  whoop-sleep-need:
+    title: "WHOOP community, WHOOP team answer: how sleep need is worked out"
+    url: https://www.community.whoop.com/t/how-is-100-of-the-my-sleep-need-calculated/527
+    year: 2025
+  whoop-dev-sleep:
+    title: "WHOOP developer docs: Sleep"
+    url: https://developer.whoop.com/docs/developing/user-data/sleep
+  whoop-api:
+    title: "WHOOP developer API reference: score field definitions"
+    url: https://api.prod.whoop.com/developer/doc/openapi.json

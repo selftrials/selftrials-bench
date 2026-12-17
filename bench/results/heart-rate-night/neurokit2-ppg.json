@@ -1,0 +1,56 @@
+{
+  "task": "heart-rate-night",
+  "algorithm": {
+    "id": "neurokit2-ppg",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T03:04:43Z",
+  "seconds": 78,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:597592d43f2c04d776255721c780dde91dc681d0edf20377d2beab29d98490aa"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 4525,
+      "metrics": {
+        "mae-bpm": {
+          "value": 5.3638,
+          "low": 1.9329,
+          "high": 10.3002
+        },
+        "within-5-bpm": {
+          "value": 0.7266,
+          "low": 0.5451,
+          "high": 0.8816
+        },
+        "within-10-bpm": {
+          "value": 0.8197,
+          "low": 0.651,
+          "high": 0.9441
+        },
+        "bias-bpm": {
+          "value": 4.987,
+          "low": 1.5636,
+          "high": 9.9541
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

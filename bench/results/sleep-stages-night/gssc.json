@@ -1,0 +1,86 @@
+{
+  "task": "sleep-stages-night",
+  "algorithm": {
+    "id": "gssc",
+    "repo": "https://github.com/jshanna100/gssc",
+    "commit": "2da29b0715242f3a76b0daab2ba7d593a91eb7f8"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T06:02:34Z",
+  "seconds": 4025,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:563ff478f5585785c281d2aa76118c3c15e71a952b29109d373b5c4eb0c4f75e"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "boas-2024",
+      "digest": "sha256:10d3891131e270152b95346aad118f8298ccf630edb93847ffc5dcbd42c05764",
+      "people": 100,
+      "total": 100,
+      "missed": [],
+      "units": 94411,
+      "metrics": {
+        "cohen-kappa-3": {
+          "value": 0.8194,
+          "low": 0.7911,
+          "high": 0.8453
+        },
+        "accuracy-3": {
+          "value": 0.9077,
+          "low": 0.8923,
+          "high": 0.9212
+        },
+        "wake-found": {
+          "value": 0.9484,
+          "low": 0.9259,
+          "high": 0.9648
+        },
+        "wake-precision": {
+          "value": 0.78,
+          "low": 0.7342,
+          "high": 0.8224
+        },
+        "nrem-found": {
+          "value": 0.9011,
+          "low": 0.8821,
+          "high": 0.9188
+        },
+        "nrem-precision": {
+          "value": 0.9708,
+          "low": 0.9627,
+          "high": 0.9771
+        },
+        "rem-found": {
+          "value": 0.8939,
+          "low": 0.8718,
+          "high": 0.9143
+        },
+        "rem-precision": {
+          "value": 0.8224,
+          "low": 0.7866,
+          "high": 0.8559
+        },
+        "cohen-kappa-4": {
+          "value": 0.7125,
+          "low": 0.6864,
+          "high": 0.737
+        },
+        "accuracy-4": {
+          "value": 0.8235,
+          "low": 0.8063,
+          "high": 0.8386
+        }
+      },
+      "placement": "head"
+    }
+  ]
+}

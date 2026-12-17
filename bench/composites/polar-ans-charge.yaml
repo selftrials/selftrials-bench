@@ -1,0 +1,75 @@
+id: polar-ans-charge
+maker: Polar
+name: ANS charge
+family: recovery
+type: ans_charge.polar
+open: false
+code: null
+licence: null
+scale: >-
+  -10 to +10, where around 0 (-2 to +2) is your usual night. Polar also labels it much below usual, below usual,
+  usual, above usual or much above usual.
+about: >-
+  How your nervous system settled in the first hours of sleep compared with your usual night. It is one half of
+  Nightly Recharge.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Heart rate, HRV and breathing rate, each averaged over 4 hours from 30 minutes after you fall asleep, are set
+      against the average and standard deviation of your past 28 days. How the three are combined is not given.
+    sources: [polar-nr-whitepaper]
+  inputs:
+    state: published
+    says: Heart rate, HRV (RMSSD) and breathing rate, all read from beat-to-beat intervals at the wrist.
+    sources: [polar-nr-whitepaper, polar-accesslink]
+  weights:
+    state: partly
+    says: Only an order. Heart rate counts most and breathing rate least. No numbers.
+    sources: [polar-nr-whitepaper, polar-nr-support]
+  baseline:
+    state: published
+    says: Your past 28 days, outliers left out. The first value comes after 3 nights.
+    sources: [polar-nr-whitepaper, polar-nr-support]
+  version:
+    state: not-published
+    says: The white paper is dated 30 September 2019. No version number or changelog was found.
+    checked: 2026-12-16
+    sources: [polar-nr-whitepaper]
+  validation:
+    state: published
+    says: >-
+      In 24 runners, a lower average ANS charge over 2 weeks of heavier training went with smaller gains in 3000 m
+      time (r -0.60), in a University of Jyväskylä study with two Polar staff among the authors.
+    by: both
+    paid_by: Polar, in part, with two Finnish sports research foundations
+    sources: [nuuttila-2025]
+inputs:
+  - name: Heart rate, 4-hour average early in sleep
+    type: hr
+    task: heart-rate-night
+    sources: [polar-nr-whitepaper, polar-accesslink]
+  - name: HRV (RMSSD), 4-hour average early in sleep
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [polar-nr-whitepaper, polar-accesslink]
+  - name: Breathing rate, 4-hour average early in sleep
+    type: resp_rate.nightly
+    task: breathing-rate-night
+    sources: [polar-nr-whitepaper, polar-accesslink]
+sources:
+  polar-nr-whitepaper:
+    title: "Polar: Nightly Recharge white paper, section on ANS charge"
+    url: https://www.polar.com/img/static/whitepapers/pdf/polar-nightly-recharge-white-paper.pdf
+    year: 2019
+  polar-nr-support:
+    title: "Polar support: Nightly Recharge recovery measurement"
+    url: https://support.polar.com/en/nightly-recharge-recovery-measurement
+  polar-accesslink:
+    title: "Polar AccessLink API: ANS charge fields"
+    url: https://www.polar.com/accesslink-api/
+  nuuttila-2025:
+    title: "Nuuttila and others: nightly recovery from a Polar watch against training load and running performance"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11768492/
+    year: 2025

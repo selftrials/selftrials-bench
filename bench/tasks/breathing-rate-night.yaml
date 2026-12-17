@@ -1,0 +1,31 @@
+id: breathing-rate-night
+title: Breathing rate through the night
+about: Breaths a minute are worked out in each minute of a night in a sleep lab from a light sensor on the forehead, then checked against the rate the lab's breathing belts give for the same minute. Oura, WHOOP, Garmin, Fitbit and Apple all sell a nightly breathing rate worked out from their light sensors.
+takes: [ppg]
+gives: breathing
+measure: breathing
+condition: night
+at: { kind: windows, width_s: 60, step_s: 60 }
+unit: minute of the night
+status: "Provisional: one dataset, the forehead and the finger of 22 nights."
+metric: { id: mae-brpm, name: "Mean error, breaths a minute", better: lower, about: "The average gap between the method's breaths a minute and the belts', over every scored minute of every night together." }
+also:
+  - { id: night-mae-brpm, name: "Nightly breathing rate, mean error", better: lower, about: "Each night's mean of its scored minutes on both sides, as the makers' nightly breathing rate is reported, and the gap averaged over nights." }
+  - { id: within-2-brpm, name: "Within 2 breaths a minute", better: higher, about: "The share of scored minutes where the method is within 2 breaths a minute of the belts. No standard sets a tolerance; 2 breaths a minute is the band a 2025 validation study reported (Hostrup et al., Physiol. Meas. 46 035005). A minute the method gave no answer for is never within." }
+  - { id: bias-brpm, name: "Bias, breaths a minute", better: zero, about: "The mean of the method's rate less the belts', over every scored minute: above zero, it counts too fast." }
+  - { id: answered, name: "Minutes answered", better: higher, about: "The share of scored minutes the method gave a rate for." }
+note: "The reference rate is worked out by selftrials from the polysomnograph's thoracic and abdominal belts, each alone: NeuroKit2's rsp_clean and rsp_peaks with method biosppy (a 0.1 to 0.35 Hz band-pass, then each breath's peak; Carreiras et al. 2015, Makowski et al. 2021), and 60 × (peaks − 1) over the time from the minute's first breath to its last. A minute is scored only where both belts carry breathing and agree within 1 breath a minute; its rate is their mean. The band-pass cannot follow breathing faster than 21 a minute, which healthy adults asleep rarely exceed. The same nights' finger pulse oximeter is a second light signal, nearer a ring's; it is scored beside the forehead on the same minutes, and the forehead is ranked."
+listed:
+  - id: dreamt
+    title: "DREAMT: Dataset for Real-time sleep stage EstimAtion using Multisensor wearable Technology"
+    url: https://physionet.org/content/dreamt/
+    licence: { name: PhysioNet Restricted Health Data License 1.5.0, url: https://physionet.org/content/dreamt/view-license/2.2.0/ }
+    people: 100
+    held: false
+    why: Restricted. Only registered users who sign PhysioNet's data use agreement may download it, so it is listed and never held. It has a wrist light signal beside the lab's breathing belts.
+datasets:
+  - id: boas-2024
+    people: 22
+    devices: [bitbrain-ikon-sleep, finger-oximeter]
+    reference: "Breaths a minute worked out by selftrials from the polysomnograph's thoracic and abdominal breathing belts (see the note above), in each minute from the start of the scored night."
+    split: { kind: all, note: "Nothing here is trained. Inputs are the Bitbrain headband's forehead light signal at 256 a second, in nanoamperes after the recorder's 0.1 to 10 Hz band-pass. Each person's first night is used, so no one counts twice. 31 of those nights have the polysomnograph's breathing belts, and on 9 of them both belts are flat all night (under 0.3 µV in the breathing band, against about 50 to 120 on the others), so 22 nights are scored, every one with the forehead light signal and the finger oximeter's (at 256 a second), which is scored beside it. A minute where the belts disagree is left out; both rules read the belts alone, before any score." }

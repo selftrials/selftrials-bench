@@ -1,0 +1,101 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: ultrahuman-dynamic-recovery
+maker: Ultrahuman
+name: Dynamic Recovery
+family: recovery
+type: null
+open: false
+code: null
+licence: null
+scale: 0 to 100, where above 85 is optimal and 67 to 85 is high; lower bands are not named
+about: How close your body is to its rested baseline, updated through the day as your stress rhythm changes.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Each of five parts is graded against your own baseline and then combined, and your daytime stress rhythm can
+      move the score up to 10 points either way. The rule that combines them is not given.
+    sources: [uh-explainer]
+  inputs:
+    state: published
+    says: >-
+      Sleep Index (length, efficiency, stages, timing), overnight resting heart rate, HRV, skin temperature against
+      your usual, and stress rhythm (heart rate and HRV through the day).
+    sources: [uh-explainer]
+  weights:
+    state: partly
+    says: >-
+      Only one limit is given: stress rhythm moves the score by at most 10 points. The other four parts' shares are
+      not published.
+    sources: [uh-explainer]
+  baseline:
+    state: not-published
+    says: Each part is compared with your own baseline, but how many days that baseline covers is not stated.
+    checked: 2026-12-16
+    sources: [uh-explainer, uh-guide-2023]
+  version:
+    state: partly
+    says: >-
+      No version number or changelog. From May 2025, naps in the luteal phase count for more for members who track
+      their cycle, and a new sleep HRV method in September 2026 lowered scores by 2.0 points on average.
+    sources: [uh-cycle-2025, uh-hrv-2026]
+  validation:
+    state: not-published
+    says: >-
+      No study comparing the score with an outcome was found. Ultrahuman's own studies test inputs, such as sleep HRV
+      against a chest strap, not the score.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [uh-explainer, uh-hrv-2026, doherty-2025]
+inputs:
+  - name: Total sleep (Sleep Index)
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [uh-explainer]
+  - name: Sleep efficiency and timing (Sleep Index)
+    type: sleep.efficiency
+    task: sleep-wake-night
+    sources: [uh-explainer]
+  - name: Sleep stages (Sleep Index)
+    task: sleep-stages-night
+    sources: [uh-explainer]
+  - name: Overnight resting heart rate
+    type: hr.resting
+    task: resting-hr-night
+    sources: [uh-explainer]
+  - name: Nightly HRV against your baseline (HRV Form)
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [uh-explainer, doherty-2025]
+  - name: Skin temperature against your usual
+    type: skin_temp.deviation
+    task: null
+    sources: [uh-explainer]
+  - name: Stress rhythm, heart rate and HRV through the day
+    type: hr
+    task: heart-rate-activity
+    sources: [uh-explainer]
+sources:
+  uh-explainer:
+    title: "Ultrahuman: Dynamic Recovery Score explained"
+    url: https://www.ultrahuman.com/science/explainers/recovery-score/
+    year: 2026
+  uh-guide-2023:
+    title: "Ultrahuman: Ring AIR Dynamic Recovery"
+    url: https://www.ultrahuman.com/blog/ultrahuman-ring-recovery-score-guide/
+    year: 2023
+  uh-cycle-2025:
+    title: "Ultrahuman: introducing Cycle Aware Recovery"
+    url: https://www.ultrahuman.com/blog/cycle-aware-recovery/
+    year: 2025
+  uh-hrv-2026:
+    title: "Ultrahuman: the Ring's updated sleep HRV against a chest-strap ECG, 9 people"
+    url: https://www.ultrahuman.com/science/studies/ultrahuman-ring-hrv-accuracy/
+    year: 2026
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

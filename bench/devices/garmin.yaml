@@ -1,0 +1,116 @@
+id: garmin
+title: Garmin
+maker: Garmin
+wearable: garmin
+about: "Garmin's watches and bands, which call sleep and wake from movement and pulse, work out heart rate from the wrist's light sensor and count steps from its motion sensor. The Garmin models whose own answers a held dataset stores are scored here, each in a file of its own; this one holds figures from published validation studies of other Garmin models, each with who was measured and who paid."
+outputs: []
+measured:
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Garmin Forerunner 245 Music
+    people: 53
+    who: "Healthy, physically active young adults (26 women, 27 men, mean age 25)."
+    reference: "Polysomnography in a sleep laboratory, one 9-hour night in bed, scored in 30-second stretches."
+    obtained: "Exported from the Garmin app on iOS as 1-minute stages, each split into two 30-second stretches."
+    cite: "Miller DJ, Sargent C, Roach GD. Sensors 2022;22(16):6317."
+    url: https://doi.org/10.3390/s22166317
+    funded_by: "The Australian Institute of Sport."
+    maker_ties: "None declared with Garmin; three authors belong to a research group that receives funding and equipment from WHOOP, a competing maker."
+    figures:
+      - { metric: cohen-kappa, value: 0.35 }
+      - { metric: accuracy, value: 0.89 }
+      - { metric: sleep-found, value: 0.98 }
+      - { metric: wake-found, value: 0.27 }
+    note: "For each person the device's clock was shifted by up to 2.5 minutes either way to the offset that agreed best with the sleep lab."
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Garmin Vivosmart 4
+    people: 25
+    who: "Adults at a hospital sleep clinic, both patients with suspected sleep apnoea and healthy volunteers (whole study: 62 people, 52 of them men, mean age 46)."
+    reference: "Polysomnography in a hospital sleep clinic over an 8-hour lights-out period, scored in 30-second stretches."
+    obtained: "Exported or viewed in the Garmin app with its default settings; longer stretches split into 30-second ones."
+    cite: "Schyvens AM, Peters B, Van Oost NC, et al. Sleep Adv 2025;6(2):zpaf021."
+    url: https://doi.org/10.1093/sleepadvances/zpaf021
+    funded_by: "Flanders Innovation & Entrepreneurship (VLAIO), grant HBC.2021.0387."
+    maker_ties: "None declared."
+    figures:
+      - { metric: sleep-found, value: 0.9592 }
+      - { metric: wake-found, value: 0.2939 }
+    note: "Both figures are the average of each person's share. The paper's kappa is left out because it does not say whether it is two-class."
+  - task: heart-rate-activity
+    placement: wrist
+    condition: activity
+    model: Garmin Vivosmart 3
+    people: 53
+    who: "Adults aged 18 to 54 (32 women, 21 men), chosen so that all six Fitzpatrick skin tones were about equally represented."
+    reference: "A chest ECG patch (Bittium Faros 180)."
+    obtained: "Heart rate from the Garmin app."
+    cite: "Bent B, Goldstein BA, Kibbe WA, Dunn JP. npj Digit Med 2020;3:18."
+    url: https://doi.org/10.1038/s41746-020-0226-6
+    funded_by: "The first author's Duke FORGE Fellowship."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mae-bpm, value: 9.8 }
+    note: "Five minutes of treadmill walking, brisk enough to reach about half of maximum heart rate. Each person's mean error was averaged over people; at seated rest it was 7.0. The figures are in the paper's supplementary Table 3."
+  - task: steps-walk
+    placement: wrist
+    condition: walk
+    model: Garmin vivoactive 3
+    people: 66
+    who: "Older adults aged 61 to 85 without a walking impairment, recruited from the community."
+    reference: "Steps counted by hand by an observer during 5-minute walks on a level treadmill."
+    obtained: "Read off the watch's own step count at the end of each walk, with its Walk activity started."
+    cite: "Mora-Gonzalez J, Gould ZR, Moore CC, et al. Int J Behav Nutr Phys Act 2022;19:117."
+    url: https://doi.org/10.1186/s12966-022-01350-9
+    funded_by: "The US National Institute on Aging (NIH grant 5R01AG049024)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mape, value: 1.38 }
+    note: "The walks were on a treadmill at a set 4.8 km/h (3.0 mph), which is far easier to count than the steps of an ordinary day that the bench's own task scores; slower walks gave much larger errors. Worn on the non-dominant wrist."
+  - task: steps-walk
+    placement: wrist
+    condition: walk
+    model: Garmin vivoactive HR
+    people: 75
+    who: "Middle-aged adults aged 41 to 60 without a walking impairment, recruited from the community."
+    reference: "Steps counted by hand by an observer during 5-minute walks on a level treadmill."
+    obtained: "Read off the watch's own step count at the end of each walk."
+    cite: "Mora-Gonzalez J, Gould ZR, Moore CC, et al. Int J Behav Nutr Phys Act 2022;19:117."
+    url: https://doi.org/10.1186/s12966-022-01350-9
+    funded_by: "The US National Institute on Aging (NIH grant 5R01AG049024)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mape, value: 3.80 }
+    note: "The walks were on a treadmill at a set 4.8 km/h (3.0 mph), which is far easier to count than the steps of an ordinary day that the bench's own task scores; slower walks gave much larger errors. Worn on the non-dominant wrist."
+  - task: steps-walk
+    placement: wrist
+    condition: walk
+    model: Garmin vivofit 2
+    people: 78
+    who: "Young adults aged 21 to 40 without a walking impairment, recruited from the community."
+    reference: "Steps counted by hand by an observer during 5-minute walks on a level treadmill."
+    obtained: "Read off the band's own step count at the end of each walk."
+    cite: "Mora-Gonzalez J, Gould ZR, Moore CC, et al. Int J Behav Nutr Phys Act 2022;19:117."
+    url: https://doi.org/10.1186/s12966-022-01350-9
+    funded_by: "The US National Institute on Aging (NIH grant 5R01AG049024)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mape, value: 2.55 }
+    note: "The walks were on a treadmill at a set 4.8 km/h (3.0 mph), which is far easier to count than the steps of an ordinary day that the bench's own task scores; slower walks gave much larger errors. Worn on the non-dominant wrist."
+  - task: steps-walk
+    placement: wrist
+    condition: walk
+    model: Garmin vivofit 3
+    people: 72
+    who: "Middle-aged adults aged 41 to 60 without a walking impairment, recruited from the community."
+    reference: "Steps counted by hand by an observer during 5-minute walks on a level treadmill."
+    obtained: "Read off the band's own step count at the end of each walk."
+    cite: "Mora-Gonzalez J, Gould ZR, Moore CC, et al. Int J Behav Nutr Phys Act 2022;19:117."
+    url: https://doi.org/10.1186/s12966-022-01350-9
+    funded_by: "The US National Institute on Aging (NIH grant 5R01AG049024)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mape, value: 1.84 }
+    note: "The walks were on a treadmill at a set 4.8 km/h (3.0 mph), which is far easier to count than the steps of an ordinary day that the bench's own task scores; slower walks gave much larger errors. Worn on the non-dominant wrist."

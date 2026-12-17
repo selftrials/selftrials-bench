@@ -1,0 +1,76 @@
+{
+  "task": "af-ecg",
+  "algorithm": {
+    "id": "siamaf",
+    "repo": "https://github.com/chengstark/SiamAF",
+    "commit": "c05be9e37d2013d0817aafc5b2e72b2f7649e95e"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T16:20:08Z",
+  "seconds": 405,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:ed3cc732a899b386ab775154df473d53442e9ad7400c3c511ec6d74fda25e3d9"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "cinc-2017",
+      "digest": "sha256:25339ffb1dde5505382e2d9a966d6d4f577d20d14aec3892617c23d43b444e4e",
+      "people": 8249,
+      "total": 8249,
+      "missed": [],
+      "units": 8249,
+      "metrics": {
+        "af-balanced-accuracy": {
+          "value": 0.7826,
+          "low": 0.7663,
+          "high": 0.7986
+        },
+        "af-sensitivity": {
+          "value": 0.6807,
+          "low": 0.6478,
+          "high": 0.7131
+        },
+        "af-specificity": {
+          "value": 0.8845,
+          "low": 0.8772,
+          "high": 0.8916
+        },
+        "af-f1": {
+          "value": 0.7278,
+          "low": 0.7011,
+          "high": 0.7529
+        },
+        "af-precision": {
+          "value": 0.7818,
+          "low": 0.7522,
+          "high": 0.8119
+        },
+        "af-episodes-found": {
+          "value": 0.6807,
+          "low": 0.6478,
+          "high": 0.7131
+        },
+        "af-episode-precision": {
+          "value": 0.7818,
+          "low": 0.7522,
+          "high": 0.8119
+        },
+        "answered": {
+          "value": 0.8993,
+          "low": 0.893,
+          "high": 0.9054
+        }
+      },
+      "placement": "other"
+    }
+  ]
+}

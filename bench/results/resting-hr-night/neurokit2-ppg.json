@@ -1,0 +1,56 @@
+{
+  "task": "resting-hr-night",
+  "algorithm": {
+    "id": "neurokit2-ppg",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T03:07:20Z",
+  "seconds": 77,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:597592d43f2c04d776255721c780dde91dc681d0edf20377d2beab29d98490aa"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 13,
+      "metrics": {
+        "mae-bpm": {
+          "value": 3.0075,
+          "low": 1.172,
+          "high": 4.9897
+        },
+        "within-5-bpm": {
+          "value": 0.6154,
+          "low": 0.3827,
+          "high": 0.8462
+        },
+        "bias-bpm": {
+          "value": 3.0075,
+          "low": 1.172,
+          "high": 4.9897
+        },
+        "answered": {
+          "value": 0.9231,
+          "low": 0.7692,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+selftrials bench
+Copyright 2026 The selftrials authors
+
+Licensed under the Apache License, Version 2.0; see LICENSE.
+
+
+WHAT IS APACHE-2.0 HERE
+
+Every file in this repository: the runner (py/bench/selftrials_bench), the adapters (py/bench/adapters), the tests
+(py/bench/tests), the task, algorithm and result files (bench/), the workflow and templates (.github/) and this
+repository's own documents. A pull request someone sends adds its files under the same licence (see CONTRIBUTING.md).
+
+
+WHAT AN ADAPTER LOADS UNDER ITS OWN LICENCE
+
+An adapter is a short Python file that hands a task's inputs to someone else's algorithm. None of the algorithms, and
+none of the libraries below, are copied into this repository. Each is downloaded at the commit or version its
+algorithm file pins and installed only inside that algorithm's run image, when someone builds one. Each keeps its own
+licence, which binds whoever builds or shares that image.
+
+  py/bench/adapters/actigraphy.py imports, inside its image:
+    pyActigraphy (https://github.com/ghammad/pyActigraphy)          GPL-3.0
+    agcounts (https://github.com/actigraph/agcounts)                GPL-3.0
+  This adapter is Apache-2.0 source that imports GPL-3.0 libraries when it runs. Neither library is in this
+  repository, but the run image holds the adapter and both libraries together, and anyone who passes such an
+  image on should follow GPL-3.0's terms for it. selftrials publishes results from these images, never the images.
+
+  py/bench/adapters/ppg_hr.py imports, one algorithm at a time:
+    BeliefPPG (https://github.com/eth-siplab/BeliefPPG)             MIT
+    BioSPPy (https://github.com/scientisst/BioSPPy)                 BSD-3-Clause
+    HeartPy (https://github.com/paulvangentcom/heartrate_analysis_python)  MIT
+    NeuroKit2 (https://github.com/neuropsychology/NeuroKit)         MIT
+    Systole (https://github.com/embodied-computation-group/systole) Apache-2.0
+
+  py/bench/adapters/skdh_sleep.py imports:
+    scikit-digital-health (https://github.com/pfizer-opensource/scikit-digital-health)  MIT
+
+  py/bench/adapters/zangle_sleep.py imports:
+    nimbalwear (https://github.com/nimbal/nimbalwear)               MIT
+  and, for GGIR's method, runs GGIR (https://github.com/wadpac/GGIR, Apache-2.0) in R.
+
+  py/bench/adapters/steps.py imports or loads, one algorithm at a time:
+    forest, Oak (https://github.com/onnela-lab/forest)              BSD-3-Clause
+    Espruino's step counter, compiled from C
+      (https://github.com/espruino/Espruino)                        MPL-2.0
+    the Verisense step counter, run in R
+      (https://github.com/ShimmerResearch/Verisense-Toolbox)        MIT
+
+  py/bench/adapters/kraepelin.py loads, compiled from C:
+    PebbleOS's Kraepelin step and sleep code
+      (https://github.com/coredevices/PebbleOS)                     MIT (lib/kraepelin/kraepelin.c)
+
+  py/bench/adapters/steps_plain.py loads a contributor's one Python file, under the licence its own repository gives.
+
+Each algorithm file in bench/algorithms/ names its licence in `licence`; that file, not this list, is what a run
+uses. Every image also holds Python packages pinned in the algorithm file (numpy, pandas, scipy and others, each
+under its own licence) and Debian 12 packages some algorithms ask for (a C compiler while building; R, which is
+GPL-2.0 or later, for the algorithms written in R).
+
+The runner itself needs only numpy (BSD-3-Clause) and PyYAML (MIT); its tests also use pytest (MIT).
+
+
+DATA
+
+No data is held in this repository. Each task file names its datasets with their publishers' licences, and `fetch`
+downloads them from their publishers: OxWalk (CC BY), PPG-DaLiA (CC BY 4.0) and Walch et al.'s sleep data (Open
+Data Commons Attribution 1.0). Result files hold numbers worked out from those datasets.
+
+
+NAMES
+
+Product and company names in this repository (Apple Watch, ActiGraph, Bangle.js, Pebble, Shimmer and others) are
+trademarks of their owners. They are named only to say which device or method a file is about. This project is not
+affiliated with, sponsored or endorsed by any of them.

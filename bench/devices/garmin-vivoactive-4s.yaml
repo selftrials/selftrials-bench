@@ -1,0 +1,12 @@
+id: garmin-vivoactive-4s
+title: Garmin Vivoactive 4S
+maker: Garmin
+wearable: garmin
+about: The Vivoactive 4S is a smartwatch from Garmin that counts steps from its motion sensor. Its own step totals are scored here against steps counted from video, in older adults who wore it on the wrist while walking and doing everyday tasks.
+outputs:
+  - task: steps-walk
+    dataset: kastelic-2021
+    source: "The columns GARgrey_prefwalk and the three GARMINvivoactive_ columns of the sheet Data_controled in RawData_ValidityActivityTrackersOlderAdults_2021.xlsx, one total for each person's walk at their own pace, slow walk, dish tidying and card playing. The Vivosport has its own column for the walk at their own pace, so GARgrey is taken as this watch's."
+    made_by: "The study's paper (Kastelic and colleagues, Sensors 2021) says a researcher transcribed the watch's own step count, on its software version 4.70, before the first task and after each one, so each total is the watch's count over one five-minute task."
+    how: "Each person gives one answer: the sum of the watch's totals over every task that also has the video count, scored against the video count over the same tasks. All 28 of the dataset's people have the watch's total for all four tasks, so no task is left out, and each task's pair of counts is kept in the run's log."
+measured: []

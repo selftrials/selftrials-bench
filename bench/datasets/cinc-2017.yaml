@@ -1,0 +1,15 @@
+id: cinc-2017
+title: "PhysioNet/CinC Challenge 2017: AF from a short single-lead ECG"
+url: https://physionet.org/content/challenge-2017/1.0.0/
+doi: 10.22489/CinC.2017.065-469
+licence: { name: Open Data Commons Attribution License v1.0, url: https://physionet.org/content/challenge-2017/view-license/1.0.0/ }
+access: open
+cite: "Clifford GD, Liu C, Moody B, Lehman LH, Silva I, Li Q, Johnson AE, Mark RG. AF classification from a short single lead ECG recording: the PhysioNet/Computing in Cardiology Challenge 2017. Computing in Cardiology 2017;44. https://doi.org/10.22489/CinC.2017.065-469. Data: PhysioNet/Computing in Cardiology Challenge 2017 (version 1.0.0), PhysioNet. Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 2000;101(23):e215-e220."
+version: "1.0.0, labels REFERENCE-v3"
+download: https://physionet.org/files/challenge-2017/1.0.0/
+# The training archive (8,528 recordings) and the revised labels (v3) are pinned; the archive's own REFERENCE.csv holds
+# an earlier version and is not read. PhysioNet publishes no SHA256SUMS for this project, so the pins are the bench's own.
+digest: "sha256:25339ffb1dde5505382e2d9a966d6d4f577d20d14aec3892617c23d43b444e4e"
+files:
+  - { path: training2017.zip, sha256: "25fdbab36bb6724b66a4d2c26ff89f6b9d6ff87e6aed714d24cf5bf071cd1255", bytes: 99226822 }
+  - { path: REFERENCE-v3.csv, sha256: "ae517e474b0bc89a7517ad876b5b4dadc6c94f680d0665c04746db9432df855b", bytes: 76752 }

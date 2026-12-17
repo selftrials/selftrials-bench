@@ -1,0 +1,45 @@
+id: sleep-wake-night
+title: Asleep or awake from wrist motion
+about: Each 30-second stretch of a night in a sleep lab is called asleep or awake from what a watch on the wrist recorded, then checked against the sleep lab's own scoring. Most sleep numbers a wearable shows start from this call.
+takes: [accel]
+gives: sleep-wake
+measure: sleep-wake
+condition: night
+at: { kind: epochs }
+unit: 30-second stretch
+metric: { id: cohen-kappa, name: "Cohen's kappa", better: higher, about: "How much more often the algorithm agrees with the sleep lab than chance would, over every scored stretch of every person together; 1 is perfect and 0 is no better than chance." }
+also:
+  - { id: accuracy, name: Accuracy, better: higher, about: "The share of stretches called the same as the sleep lab." }
+  - { id: sleep-found, name: Sleep found, better: higher, about: "Of the stretches the sleep lab scored as sleep, the share the algorithm called asleep (sensitivity)." }
+  - { id: wake-found, name: Wake found, better: higher, about: "Of the stretches the sleep lab scored as wake, the share the algorithm called awake (specificity). Most wrist methods miss wake." }
+note: nimbalwear is scored on 30 of the 31 people and not ranked. Person 7749105's recording is 1.99 hours, under the 3 hours of wear detect_sleep() needs by default (min_wear_hours=3) before it looks for a sleep period window; it finds none, then stops with a TypeError while building its empty table of windows. It stops the same way with pandas 2.3.3 as with the pinned 3.0.6.
+listed:
+  - id: bidsleep-2026
+    title: "BIDSleep: multi-night sleep with Apple Watch and Dreem 2"
+    url: https://physionet.org/content/bidsleep-dataset/1.0.1/
+    licence: { name: Open Data Commons Attribution License v1.0, url: https://physionet.org/content/bidsleep-dataset/view-license/1.0.1/ }
+    people: 47
+    held: false
+    why: The licence allows holding it, but it is 27.9 GB and the machine these results are made on had too little disk. Its labels come from a Dreem 2 headband scored by an expert, not full polysomnography.
+  - id: dreamt
+    title: "DREAMT: Dataset for Real-time sleep stage EstimAtion using Multisensor wearable Technology"
+    url: https://physionet.org/content/dreamt/
+    licence: { name: PhysioNet Restricted Health Data License 1.5.0, url: https://physionet.org/content/dreamt/view-license/2.2.0/ }
+    held: false
+    why: Restricted. Only registered users who sign PhysioNet's data use agreement may download it, so it is listed and never held.
+  - id: mesa-sleep
+    title: Multi-Ethnic Study of Atherosclerosis (MESA) Sleep
+    url: https://sleepdata.org/datasets/mesa
+    held: false
+    why: The National Sleep Research Resource gives it only on an approved data access request and agreement, so it is listed and never held. Its page was down for maintenance when checked on 2026-12-06.
+datasets:
+  - id: walch-2019
+    people: 31
+    at: given
+    reference: Polysomnography in the University of Michigan sleep lab, scored by the lab in 30-second stretches as wake, N1, N2, N3 or REM. Every sleep stage counts as asleep; stretches the lab left unscored are left out.
+    split: { kind: all, note: "Every person is scored; nothing here is trained. Inputs are the Apple Watch's raw acceleration in g and its heart rate, from 12 hours before the lab recording to its end, with the start time of every stretch to call. A stretch in which the watch recorded under half its usual number of samples (its battery ran out, or it stopped sending) is neither called nor scored, as the dataset's authors cropped to the watch's valid window. The step-count folder is not held." }
+  - id: newcastle-2015
+    people: 28
+    devices: [geneactiv-left, geneactiv-right]
+    reference: Polysomnography in the Freeman Hospital sleep clinic, Newcastle upon Tyne, scored by the clinic in 30-second stretches as wake, N1, N2, N3 or REM. Every sleep stage counts as asleep. The export holds no lights-off or lights-on time, so every stretch it scored is used.
+    split: { kind: all, note: "Every person is scored; nothing here is trained. The 28 are sleep-clinic patients, most with a sleep disorder, so wake in the night is common. Each wore a GENEActiv logger on both wrists; the figure reads the left, which all 28 have, and the right is scored beside it on the 27 whose right logger is there. Handedness was not recorded; the left is the usual actigraphy wrist because most people are right-handed, so it is most often the non-dominant one. Inputs are its raw acceleration in g at 600/7 a second, from up to 12 hours before the night. Four loggers stopped at 07:29, so those nights end there and 722 later stretches are left out. Scores and loggers are lined up by their wall clocks, as the authors did. GGIR's rule and the HDCZA window that nimbalwear and scikit-digital-health build on were checked by their authors on these nights but set beforehand on other recordings." }

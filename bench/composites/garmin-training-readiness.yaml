@@ -1,0 +1,81 @@
+id: garmin-training-readiness
+maker: Garmin
+name: Training Readiness
+family: readiness
+type: training_readiness.garmin
+open: false
+code: null
+licence: null
+scale: "1 to 100: 1 to 24 poor, 25 to 49 low, 50 to 74 moderate, 75 to 94 high, 95 to 100 prime"
+about: Whether you are ready for a hard workout today, from your sleep, recovery, training load, HRV and stress.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Described in words. Garmin lists six factors and how each moves the score, which updates through the day as
+      recovery time runs down or you record a workout. No rule is given.
+    sources: [garmin-training-readiness, garmin-training-readiness-manual]
+  inputs:
+    state: published
+    says: Last night's sleep score, recovery time, HRV status, acute training load, sleep history and stress history.
+    sources: [garmin-training-readiness-manual, garmin-training-readiness]
+  weights:
+    state: partly
+    says: Only an order. Last night's sleep and recovery time are the "primary drivers"; the other four also count. No numbers.
+    sources: [garmin-training-readiness, doherty-2025]
+  baseline:
+    state: partly
+    says: >-
+      Each factor's window is given: the 3 nights before last night, 3 days of stress, a 7-day HRV average against
+      your baseline range, and a load that fades over 10 days. The HRV baseline's own window is not stated.
+    sources: [garmin-training-readiness, garmin-training-readiness-manual]
+  version:
+    state: not-published
+    says: No version number or changelog was found.
+    checked: 2026-12-16
+    sources: [garmin-training-readiness]
+  validation:
+    state: not-published
+    says: >-
+      No study testing the score against performance, illness or how people feel was found. Garmin says it is not
+      designed to predict performance.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [garmin-training-readiness, doherty-2025]
+inputs:
+  - name: Sleep score, last night
+    type: sleep_score.garmin
+    task: null
+    sources: [garmin-training-readiness-manual, garmin-training-readiness]
+  - name: Recovery time left from your last workout
+    task: null
+    sources: [garmin-training-readiness-manual, garmin-training-readiness]
+  - name: HRV status (7-night average against your baseline)
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [garmin-training-readiness, doherty-2025]
+  - name: Acute training load (last 10 days)
+    type: training_load.garmin
+    task: null
+    sources: [garmin-training-readiness-manual, garmin-training-readiness]
+  - name: Sleep history (the 3 nights before)
+    type: sleep_score.garmin
+    task: null
+    sources: [garmin-training-readiness-manual, garmin-training-readiness]
+  - name: Stress history (last 3 days, while awake)
+    type: stress.garmin
+    task: null
+    sources: [garmin-training-readiness-manual, garmin-training-readiness]
+sources:
+  garmin-training-readiness:
+    title: "Garmin: Training Readiness, how it is calculated"
+    url: https://www.garmin.com/en-US/garmin-technology/running-science/physiological-measurements/training-readiness/
+  garmin-training-readiness-manual:
+    title: "Garmin Instinct Crossover manual: Training Readiness"
+    url: https://www8.garmin.com/manuals/webhelp/GUID-64328278-25D1-45C2-BF05-6EC0CFD000D0/EN-US/GUID-C21BE0C8-A08E-4DA1-B6C6-2E0E2DDDB372.html
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

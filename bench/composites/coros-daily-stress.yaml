@@ -1,0 +1,70 @@
+id: coros-daily-stress
+maker: COROS
+name: Daily Stress
+family: stress
+type: null
+open: false
+code: null
+licence: null
+scale: >-
+  0 to 100 (COROS's feature page says 1 to 100), higher meaning more stress: up to 25 resting, 26 to 50 low,
+  51 to 75 medium, 76 to 100 high
+about: How much stress your body was under across the day, from heart rate by day and HRV at night.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      The day's score is the average of readings taken every 5 minutes, leaving out time the watch was off. How each
+      reading is made from heart rate and HRV is not given.
+    sources: [coros-daily-stress-story, coros-daily-stress-help]
+  inputs:
+    state: published
+    says: >-
+      Heart rate during the day and HRV during the night, each read every 5 minutes. A full day's score needs the
+      watch worn to sleep and for 16 hours in a row.
+    sources: [coros-daily-stress-story, coros-daily-stress-help]
+  weights:
+    state: not-published
+    says: COROS does not say how heart rate and HRV are balanced.
+    checked: 2026-12-16
+    sources: [coros-daily-stress-help, doherty-2025]
+  baseline:
+    state: partly
+    says: Your own baseline is taken into account and settles after about a week of wear. Its window is not stated.
+    sources: [coros-daily-stress-help]
+  version:
+    state: not-published
+    says: No version number or changelog for the score. COROS files its help page under the February 2024 watch update.
+    checked: 2026-12-16
+    sources: [coros-daily-stress-help]
+  validation:
+    state: not-published
+    says: No study testing Daily Stress against self-rated stress or any other outcome was found.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [coros-daily-stress-story, doherty-2025]
+inputs:
+  - name: Heart rate during the day, every 5 minutes
+    type: hr
+    task: heart-rate-activity
+    sources: [coros-daily-stress-story, coros-daily-stress-help]
+  - name: HRV (RMSSD) during the night, every 5 minutes
+    type: hrv.rmssd
+    task: hrv-night
+    sources: [coros-daily-stress-story, coros-hrv]
+sources:
+  coros-daily-stress-story:
+    title: "COROS: introducing Daily Stress"
+    url: https://coros.com/stories/coros-metrics/c/daily-stress
+  coros-daily-stress-help:
+    title: "COROS help center: Daily Stress"
+    url: https://support.coros.com/hc/en-us/articles/22933434857108-Daily-Stress
+  coros-hrv:
+    title: "COROS: what is HRV?"
+    url: https://coros.com/stories/coros-metrics/c/what-is-hrv
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

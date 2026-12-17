@@ -1,0 +1,91 @@
+id: ppg-dalia-2019
+title: PPG-DaLiA
+url: https://archive.ics.uci.edu/dataset/495/ppg+dalia
+doi: 10.24432/C53890
+licence: { name: Creative Commons Attribution 4.0 International, url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Reiss A, Indlekofer I, Schmidt P, Van Laerhoven K. Deep PPG: large-scale heart rate estimation with convolutional neural networks. Sensors 2019;19(14):3079. https://doi.org/10.3390/s19143079"
+version: "UCI archive of 2023-05-22"
+download: https://archive.ics.uci.edu/static/public/495/
+digest: "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778"
+files:
+  - { path: ppg+dalia.zip, sha256: "5772387956e34e2e2dc4c2ddbeb98cb70569d5112fa4c13ee98a17680b84a1f3", bytes: 2865111320 }
+members:
+  - { path: data.zip, sha256: "fcda4d13f6475e88a24f1ef9658627dc98e04dd5c5dd790cd2b0a1a22e31913b", bytes: 2864337783 }
+  - { path: data.zip/PPG_FieldStudy/PPG_FieldStudy_readme.pdf, sha256: "018a3bab7f1d02261ad4a42720f2235ac20e1c3c0a052f02ef91208096d4fc1b", bytes: 817798 }
+  - { path: data.zip/PPG_FieldStudy/S1/S1.pkl, sha256: "e4a35dfe711368d447a2a383e5dd98191594928ccb2ca8deeeda06cd6e628c14", bytes: 1454035828 }
+  - { path: data.zip/PPG_FieldStudy/S1/S1_E4.zip, sha256: "bd64c90ff3f53f2a7a72e8342a726cc01524a61ebe21a584e04c36586e9ab50b", bytes: 2608893 }
+  - { path: data.zip/PPG_FieldStudy/S1/S1_RespiBAN.h5, sha256: "5330f280b865155652c41858653e6a6c80a6b47d0da7ae514d2e97e224fe1799", bytes: 262752536 }
+  - { path: data.zip/PPG_FieldStudy/S1/S1_activity.csv, sha256: "b797e30eabd64052db5d447d39d39bfee8a6513d98e9411cc9595b05c58d99d2", bytes: 357 }
+  - { path: data.zip/PPG_FieldStudy/S1/S1_quest.csv, sha256: "6cb73d5800cf4458d75c52aa28a4a1873738cf52d776c29e25b1de5c51909352", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S2/S2.pkl, sha256: "5655a60bbc7c5e560f64bc238218284613c9528ae9e3c5517946d476fa8e4399", bytes: 1276598361 }
+  - { path: data.zip/PPG_FieldStudy/S2/S2_E4.zip, sha256: "79d85a2969237105251d1d89055e734e5b0bd81e9038152b02b2fda5be1222d9", bytes: 2185620 }
+  - { path: data.zip/PPG_FieldStudy/S2/S2_RespiBAN.h5, sha256: "db86793af3f321da358bc59ab5d7686030d75c1b1a409bc4b3d6b2934af44805", bytes: 233300580 }
+  - { path: data.zip/PPG_FieldStudy/S2/S2_activity.csv, sha256: "49e96c4c5925e57e47716648563912c01fc05407dec2f84a90d6642fd0e32474", bytes: 358 }
+  - { path: data.zip/PPG_FieldStudy/S2/S2_quest.csv, sha256: "bac8d07c1f55d9a6ec176ea2499712e0408f7b3c9f2a666e110fe41ecf6a17ae", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S3/S3.pkl, sha256: "0fe923d3a7e7fd60e5245e655a9c1d0a1c2c106ea3128e2dfe79ba0f2266f799", bytes: 1365790643 }
+  - { path: data.zip/PPG_FieldStudy/S3/S3_E4.zip, sha256: "537b41747c76ca66d1794f67e0585144853262b508f1cca3245a7141a2eac97a", bytes: 2433745 }
+  - { path: data.zip/PPG_FieldStudy/S3/S3_RespiBAN.h5, sha256: "aaf83b55fb9285680e612fcb0de3fe9eeb01d6abcd39e404a7c661f03762c929", bytes: 249089728 }
+  - { path: data.zip/PPG_FieldStudy/S3/S3_activity.csv, sha256: "82ca2e389a07f3cc7cc80fb5eb571c0ba6728bb235e3350055c86a299996e3d4", bytes: 357 }
+  - { path: data.zip/PPG_FieldStudy/S3/S3_quest.csv, sha256: "7cb67851cedd4c1ed89daad34ed74f592b9f8d01470c56ebabfb88b2920aee31", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S4/S4.pkl, sha256: "539c0f112507a5b8b21d90f648f932ad4ba8acaeb76fb3b06d1d06b033cafda2", bytes: 1435645404 }
+  - { path: data.zip/PPG_FieldStudy/S4/S4_E4.zip, sha256: "fc05a10a01cf05fd91a03f951457a6733748310337406fc03cf5f9bbc3339f82", bytes: 2500164 }
+  - { path: data.zip/PPG_FieldStudy/S4/S4_RespiBAN.h5, sha256: "544572858d5f13448794df2fe0605b5a5540703a5cba5daa060fe81664ef13c8", bytes: 260381640 }
+  - { path: data.zip/PPG_FieldStudy/S4/S4_activity.csv, sha256: "938e64f90c36da6be1fb4c5a217875708e0b42b3508bdf230497601221f4d80e", bytes: 358 }
+  - { path: data.zip/PPG_FieldStudy/S4/S4_quest.csv, sha256: "a64f7e539d597a71c6ea5f525576e39edad825788fd47889cd2008fddf97a82b", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S5/S5.pkl, sha256: "e9593717aa524e4c0ab37ba5603f7e6190fff1385251d5a9615342f38f55afb1", bytes: 1459596295 }
+  - { path: data.zip/PPG_FieldStudy/S5/S5_E4.zip, sha256: "3441c49fd66b67ea970c6f0901adce8d87f21dbbbb6be68c2ab375a8555bb3c1", bytes: 2782882 }
+  - { path: data.zip/PPG_FieldStudy/S5/S5_RespiBAN.h5, sha256: "c7223c1b6a7327575c5f76cc8038f0e4936e0b8cc324f7e6e5007df6de4bd2e5", bytes: 264610136 }
+  - { path: data.zip/PPG_FieldStudy/S5/S5_activity.csv, sha256: "fccee9e0c14d5c63827935a4f12d1a1cfa2d6fb8a103a997958a78319dbe1474", bytes: 357 }
+  - { path: data.zip/PPG_FieldStudy/S5/S5_quest.csv, sha256: "e83e1eec38503debcf34f1c283c385cfa1a1dc01c162b7f7405b801d73b5c6ea", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S6/S6.pkl, sha256: "c9fece7217d0ffd648e55ec9d139237bfb37b9958efb6cff072d438e46ba34e4", bytes: 825860436 }
+  - { path: data.zip/PPG_FieldStudy/S6/S6_E4.zip, sha256: "9d7792f8e82fe69b96f1e7900196cd2bcdf9b4000297b4dbb3a68444794bb461", bytes: 2832523 }
+  - { path: data.zip/PPG_FieldStudy/S6/S6_RespiBAN.h5, sha256: "a4e2599e919bc6cb212978a4cbf063696bb78bf97042f0b5971bdd8dfdcc280d", bytes: 281075588 }
+  - { path: data.zip/PPG_FieldStudy/S6/S6_activity.csv, sha256: "af9a469ad8bbd39b4de8cedc987f1195008bf9a43503a004fe7c0dab383fe730", bytes: 357 }
+  - { path: data.zip/PPG_FieldStudy/S6/S6_quest.csv, sha256: "ea8d3bb1b7d44d6b91091b123b73d3cda43aa86a123a985bd11d6af0a699969e", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S7/S7.pkl, sha256: "ea669d42137d1a90127bb7be3c5c5613f636a00814cd04c604c42586868b0390", bytes: 1465092431 }
+  - { path: data.zip/PPG_FieldStudy/S7/S7_E4.zip, sha256: "cd7819a9f2b40e13c546373f6541f7864bc75a0f66df4f18fbd10c20e4173486", bytes: 2612404 }
+  - { path: data.zip/PPG_FieldStudy/S7/S7_RespiBAN.h5, sha256: "132ca0ddf9260aa7fc0134f41dc7f667d5ef98c4be95b94ea093f9d0f543a420", bytes: 266644932 }
+  - { path: data.zip/PPG_FieldStudy/S7/S7_activity.csv, sha256: "2bd492d1671b68d8e442aabf3cf40458036f7ee8af3204c4bbc398e2851b6081", bytes: 357 }
+  - { path: data.zip/PPG_FieldStudy/S7/S7_quest.csv, sha256: "ae54b3f90a567790faf270b030f7d2855042a52b266d38d8ca581b0e23b7bba8", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S8/S8.pkl, sha256: "4072e197ff7ddbd184d721b6643215dd7101af93e1a9c00cbcca7827c94b4969", bytes: 1263659052 }
+  - { path: data.zip/PPG_FieldStudy/S8/S8_E4.zip, sha256: "d1079e11979a7b647be2e7a6849a2e6a6ff8479fe44f51983774c15c70bb41a6", bytes: 2167950 }
+  - { path: data.zip/PPG_FieldStudy/S8/S8_RespiBAN.h5, sha256: "76676a745d139a72ffccbdf0de7f4be57fb21145d1ff33738fb3e3d9d54b3adf", bytes: 229720560 }
+  - { path: data.zip/PPG_FieldStudy/S8/S8_activity.csv, sha256: "7c032565daf62a317c105332497a267fcab41a475ab25aa24a63d89625ac5afe", bytes: 357 }
+  - { path: data.zip/PPG_FieldStudy/S8/S8_quest.csv, sha256: "d574aa4918c385788f01fa19a3f7fc3ee163d5cee8a9e81cd3a1f4cdf8779ba9", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S9/S9.pkl, sha256: "68853d6ae4cc5d22dcf0b3a693a367305a6c28287cf5248a99c6f0f49c65cf56", bytes: 1346572259 }
+  - { path: data.zip/PPG_FieldStudy/S9/S9_E4.zip, sha256: "8310b039d660c6706ad51578b0169bfdf429c2a178be759b81a26836c787cfc4", bytes: 2386934 }
+  - { path: data.zip/PPG_FieldStudy/S9/S9_RespiBAN.h5, sha256: "dfdc54609c3d61b278287486aad557ffa038abfb9c07ffbfb9c9bdb059c76a97", bytes: 244338932 }
+  - { path: data.zip/PPG_FieldStudy/S9/S9_activity.csv, sha256: "c53668069931f8b5b3340ef27142fd5e463482277f200443449ac57c121d1341", bytes: 357 }
+  - { path: data.zip/PPG_FieldStudy/S9/S9_quest.csv, sha256: "c2aecd19ddd7b6d56a8e007d5ebbce1bdfcbc34ce80c9387332ce8ec66ea7327", bytes: 95 }
+  - { path: data.zip/PPG_FieldStudy/S10/S10.pkl, sha256: "bed48c8e38bdaed8fbd5e3f662b49d240119a98dfe4619e4902931a0335f4e4f", bytes: 1668779257 }
+  - { path: data.zip/PPG_FieldStudy/S10/S10_E4.zip, sha256: "3f27219884281109331cdb0aca1e6a2db2bf555e8936486cf4ba683e7ec81476", bytes: 2901463 }
+  - { path: data.zip/PPG_FieldStudy/S10/S10_RespiBAN.h5, sha256: "0f0666028fd9b640ccf45be454e358c54f6ae9737e9ee5e050c758c11bdc77c8", bytes: 302316492 }
+  - { path: data.zip/PPG_FieldStudy/S10/S10_activity.csv, sha256: "5b4f4b573a4d9a06975e24f5a04482343ddc1fe6642928f6046129a7b90ff838", bytes: 364 }
+  - { path: data.zip/PPG_FieldStudy/S10/S10_quest.csv, sha256: "d1dc479c9bffed38b22cf3c35ebb40754b6e6d963420fece6c5d2183cbdf1b57", bytes: 96 }
+  - { path: data.zip/PPG_FieldStudy/S11/S11.pkl, sha256: "5c5c4c0308478df56e2f464810fa949abbf25450c9c934edc5cb00beb7cecff5", bytes: 1418155321 }
+  - { path: data.zip/PPG_FieldStudy/S11/S11_E4.zip, sha256: "54ab92088acd8a78ad745aa1054ed727e7c3d55885480e5afa7dd63b867f1c01", bytes: 2560105 }
+  - { path: data.zip/PPG_FieldStudy/S11/S11_RespiBAN.h5, sha256: "373ce4756a87303e1980e7ee87663b64e25f320bdca7c3e3d24548d8d371469e", bytes: 256984656 }
+  - { path: data.zip/PPG_FieldStudy/S11/S11_activity.csv, sha256: "495d10f968e522ec02ada5cf672f922dc030aebd468ef8b3a43f5003d37620ef", bytes: 358 }
+  - { path: data.zip/PPG_FieldStudy/S11/S11_quest.csv, sha256: "2a3378f70ecc13480f3ebf72e3bc0042c5af21f434acbf852699a7a53b368b31", bytes: 96 }
+  - { path: data.zip/PPG_FieldStudy/S12/S12.pkl, sha256: "a7a5c802f0005a633c86956fe92dfe60b350f80b27bd2509880e50582dedd406", bytes: 1235620519 }
+  - { path: data.zip/PPG_FieldStudy/S12/S12_E4.zip, sha256: "e3b9a5901cebb8bf8702983991860ae0bcfc4a5c16d1e4f4807cc93114079c37", bytes: 2296237 }
+  - { path: data.zip/PPG_FieldStudy/S12/S12_RespiBAN.h5, sha256: "fff7559e8f89639d0ba899c77b46086b88a2ee934981996b5009e22d9bac9849", bytes: 225114328 }
+  - { path: data.zip/PPG_FieldStudy/S12/S12_activity.csv, sha256: "523b909bc5051957a748549c10466db74eb8d12ed1ebbe825312241ad0a8e77f", bytes: 358 }
+  - { path: data.zip/PPG_FieldStudy/S12/S12_quest.csv, sha256: "2e4cf08f4b426c99a3006af2ed1c2d7ed7823be27f92f10da7c0fe54ba3ad959", bytes: 97 }
+  - { path: data.zip/PPG_FieldStudy/S13/S13.pkl, sha256: "7ca31b91bf1825083707a4be1ce65612d864c7effa077d6780154419df5d9813", bytes: 1422151676 }
+  - { path: data.zip/PPG_FieldStudy/S13/S13_E4.zip, sha256: "9925fd89a0e8c82a90ac29f88e2dba62b3d736a4e43d944d4404dc016ea92c47", bytes: 2643596 }
+  - { path: data.zip/PPG_FieldStudy/S13/S13_RespiBAN.h5, sha256: "1ca2fd6cdd90e8184683bd2e176353dff7bcc8555f0ee824ecba61083e7f901c", bytes: 260155700 }
+  - { path: data.zip/PPG_FieldStudy/S13/S13_activity.csv, sha256: "8ce32c7437c03beabc8ddcf2a55bb84dc146da51564cf567716b6f08f4dbd923", bytes: 358 }
+  - { path: data.zip/PPG_FieldStudy/S13/S13_quest.csv, sha256: "cd893552769ff12df4e5bae8ecb4ae9de271fa81f55285b5f5383e785e00c6c7", bytes: 96 }
+  - { path: data.zip/PPG_FieldStudy/S14/S14.pkl, sha256: "c192b9090ac3c0107000d8424c038ccd11292cded1f6c46c97e2cae85c725392", bytes: 1399178026 }
+  - { path: data.zip/PPG_FieldStudy/S14/S14_E4.zip, sha256: "9354c398e762ce529420f9a5b6fb8207ea941e63c02afde99ab5066dc3028951", bytes: 2572689 }
+  - { path: data.zip/PPG_FieldStudy/S14/S14_RespiBAN.h5, sha256: "13d822450a373edcc5b96527ff437bddbee4c7ca95c870bfb40e0d5f5f88047e", bytes: 254867320 }
+  - { path: data.zip/PPG_FieldStudy/S14/S14_activity.csv, sha256: "27ed1294c350092967a4fd166971bcb892044f1656063ddbda2ca1cc856e03ab", bytes: 358 }
+  - { path: data.zip/PPG_FieldStudy/S14/S14_quest.csv, sha256: "842b445fd621b23fff54809e3e4179cce10369d191745f02b385c6749c95d617", bytes: 96 }
+  - { path: data.zip/PPG_FieldStudy/S15/S15.pkl, sha256: "1f080cbce67be7a0638787e745c3a73a50bab7db4be0da3b6c84288d42aa3497", bytes: 1242403295 }
+  - { path: data.zip/PPG_FieldStudy/S15/S15_E4.zip, sha256: "f392c867f76dd656f2b55e72cbb682cbedf74a1e39890e05bcc139cf856953fd", bytes: 2147508 }
+  - { path: data.zip/PPG_FieldStudy/S15/S15_RespiBAN.h5, sha256: "f025795cd751a1d2664921df8a128bae3d19461a09de1ce71d38d0fcd31b85a5", bytes: 225854848 }
+  - { path: data.zip/PPG_FieldStudy/S15/S15_activity.csv, sha256: "488d4943580d8615513d702c030a31f3d36be017fbb4ee2190b24a659d78dd4d", bytes: 358 }
+  - { path: data.zip/PPG_FieldStudy/S15/S15_quest.csv, sha256: "f279ad0717d01e06198f3288d8ac8aafbae2066d66baf136c5019645a1cdb0f4", bytes: 96 }
+  - { path: readme.pdf, sha256: "018a3bab7f1d02261ad4a42720f2235ac20e1c3c0a052f02ef91208096d4fc1b", bytes: 817798 }

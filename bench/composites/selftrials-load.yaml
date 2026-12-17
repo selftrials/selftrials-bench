@@ -1,0 +1,80 @@
+id: selftrials-load
+maker: selftrials
+name: Load
+family: load
+type: load.selftrials
+open: false
+code: null
+licence: null
+scale: Points with no top, where more means more work that day. Not out of 100, and not WHOOP's 0 to 21.
+about: How hard you worked today, from your workouts' minutes and heart rate, plus steps beyond 5,000.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: published
+    says: >-
+      Each workout's minutes times a weight from 1 to 5 for its average heart rate as a share of your maximum (from
+      50, 60, 70, 80 and 90%), added up, plus one point for every 100 steps beyond 5,000.
+    sources: [methods-load, edwards-zones]
+  inputs:
+    state: published
+    says: Workouts with their minutes and average heart rate, daily steps, and your age for the maximum heart rate.
+    sources: [methods-load]
+  weights:
+    state: published
+    says: >-
+      Edwards' five heart-rate zones weigh a minute 1 to 5. A workout without heart rate counts at the middle weight, 3,
+      and the day says "estimated".
+    sources: [methods-load, edwards-zones]
+  baseline:
+    state: published
+    says: >-
+      The day itself has no baseline. Beside it sit the daily averages over the last 7 days (5 needed) and the last 6
+      weeks (28 needed), with no ratio between them.
+    sources: [methods-load, coggan-2008, impellizzeri-2020]
+  version:
+    state: partly
+    says: Version 1, named in the code, which caches scores per version. There is no public changelog yet.
+    sources: [methods-load]
+  validation:
+    state: not-published
+    says: >-
+      Not tested against performance, injury or how people feel. The averages are a relative indicator, not a
+      predictor, and there is no injury-risk ratio because the evidence doesn't support one.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [methods-load, impellizzeri-2020]
+inputs:
+  - name: Workout heart rate
+    type: workout
+    task: heart-rate-activity
+    sources: [methods-load]
+  - name: Workout minutes
+    type: workout
+    task: null
+    sources: [methods-load]
+  - name: Daily steps
+    type: steps.total
+    task: steps-walk
+    sources: [methods-load]
+  - name: Age, for the maximum heart rate (208 minus 0.7 times age)
+    task: null
+    sources: [methods-load]
+sources:
+  methods-load:
+    title: "selftrials methods: load, with every constant"
+    url: https://selftrials.com/methods#load
+    year: 2026
+  edwards-zones:
+    title: "Edwards' heart-rate zones, as reproduced in Frontiers in Physiology"
+    url: https://doi.org/10.3389/fphys.2020.00480
+    year: 2020
+  coggan-2008:
+    title: "Coggan: 7- and 42-day training load averages"
+    url: https://www.trainingpeaks.com/learn/articles/the-science-of-the-performance-manager/
+    year: 2008
+  impellizzeri-2020:
+    title: "Impellizzeri and others: no evidence for the acute-to-chronic ratio"
+    url: https://pubmed.ncbi.nlm.nih.gov/32502973/
+    year: 2020

@@ -1,0 +1,40 @@
+name: Question a result
+description: A number on the results pages, or in bench/results/, looks wrong, or you got a different one.
+title: "Result: "
+labels: [result]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every result names the algorithm's commit, the dataset's digest and the runner's version, so it can be repeated: the README's "Repeat any result" says how. `uv run --project py/bench selftrials-bench compare` sets each result beside the figure its authors report.
+  - type: input
+    id: result
+    attributes:
+      label: Which result
+      description: Its file, or its page on the site.
+      placeholder: bench/results/steps-walk/oak-forest.json
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong
+      description: The number, what you expected instead, and why. A paper's figure is welcome, with a link and the data it was measured on.
+    validations:
+      required: true
+  - type: textarea
+    id: repeat
+    attributes:
+      label: If you ran it yourself
+      description: The commands you ran, what they printed, and your machine (processor, operating system, Docker version). `git diff bench/results` after `score` shows your numbers beside ours.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where you think the difference comes from
+      options:
+        - I don't know
+        - The adapter (how signal is turned into what the algorithm takes)
+        - The scoring
+        - The data or its labels
+        - The algorithm's own settings
+        - Something else

@@ -1,0 +1,855 @@
+{
+ "kind": "paired-recording-pool",
+ "recordings": 23,
+ "people": 23,
+ "nights": 0,
+ "sessions": 23,
+ "references": [
+  "Polar H10, its rr stream"
+ ],
+ "hrv_dropped": [],
+ "scorer": {
+  "name": "selftrials-recording score",
+  "version": "0.2.0",
+  "lag_bound_s": 120,
+  "hr_within_bpm": 5.0,
+  "hrv_window_s": 300,
+  "ppg_windows": {
+   "width_s": 8.0,
+   "step_s": 2.0
+  },
+  "numpy": "2.5.5",
+  "bodydata": "0.1.0"
+ },
+ "rows": [
+  {
+   "model": "Empatica E4",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "beliefppg",
+    "name": "BeliefPPG, a network that reads PPG with the accelerometer",
+    "version": "0.3.1",
+    "repo": "https://github.com/eth-siplab/BeliefPPG",
+    "commit": "751cf56f30244d715fdda424cd94f91817beac44"
+   },
+   "stream": "bvp",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 42046,
+   "mae": 3.227,
+   "mape_pct": 3.2067,
+   "bias": 0.0278,
+   "loa": [
+    -18.0149,
+    18.0706
+   ],
+   "within_5": 0.8894,
+   "coverage_mean": 0.9977,
+   "mae_per_recording": {
+    "min": 1.193,
+    "median": 3.1236,
+    "max": 7.2877
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 20,
+     "clock_lag": 3
+    },
+    "people": 23,
+    "readings": 42063,
+    "mae": 3.3507,
+    "mape_pct": 3.3347,
+    "bias": 0.031,
+    "loa": [
+     -18.4262,
+     18.4881
+    ],
+    "within_5": 0.8938,
+    "coverage_mean": 0.9983,
+    "mae_per_recording": {
+     "min": 1.193,
+     "median": 3.5136,
+     "max": 7.4225
+    }
+   }
+  },
+  {
+   "model": "Empatica E4",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "biosppy-ppg",
+    "name": "BioSPPy PPG pipeline (Elgendi onsets)",
+    "version": "2.2.4",
+    "repo": "https://github.com/scientisst/BioSPPy",
+    "commit": "c9bb683acec74c49a75c1d7e285df238eba693b7"
+   },
+   "stream": "bvp",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 41920,
+   "mae": 8.6373,
+   "mape_pct": 8.832,
+   "bias": 0.2041,
+   "loa": [
+    -32.6114,
+    33.0196
+   ],
+   "within_5": 0.6029,
+   "coverage_mean": 0.9945,
+   "mae_per_recording": {
+    "min": 4.9875,
+    "median": 8.9912,
+    "max": 13.8025
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 20,
+     "clock_lag": 3
+    },
+    "people": 23,
+    "readings": 42063,
+    "mae": 8.5596,
+    "mape_pct": 8.5926,
+    "bias": -0.0401,
+    "loa": [
+     -34.2409,
+     34.1606
+    ],
+    "within_5": 0.6298,
+    "coverage_mean": 0.9983,
+    "mae_per_recording": {
+     "min": 5.5145,
+     "median": 8.5737,
+     "max": 12.5312
+    }
+   }
+  },
+  {
+   "model": "Empatica E4",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "heartpy-ppg",
+    "name": "HeartPy peak detection, each window read alone",
+    "version": "1.2.8",
+    "repo": "https://github.com/paulvangentcom/heartrate_analysis_python",
+    "commit": "ef48d23b73d216cf81c558ad427cd938a5d2f319"
+   },
+   "stream": "bvp",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 41934,
+   "mae": 11.9135,
+   "mape_pct": 13.0963,
+   "bias": 5.3555,
+   "loa": [
+    -40.146,
+    50.857
+   ],
+   "within_5": 0.6037,
+   "coverage_mean": 0.995,
+   "mae_per_recording": {
+    "min": 5.2249,
+    "median": 10.7587,
+    "max": 19.836
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 20,
+     "clock_lag": 3
+    },
+    "people": 23,
+    "readings": 42063,
+    "mae": 11.6192,
+    "mape_pct": 12.562,
+    "bias": 5.2544,
+    "loa": [
+     -41.2959,
+     51.8046
+    ],
+    "within_5": 0.6525,
+    "coverage_mean": 0.9983,
+    "mae_per_recording": {
+     "min": 5.828,
+     "median": 10.757,
+     "max": 20.3127
+    }
+   }
+  },
+  {
+   "model": "Empatica E4",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "neurokit2-ppg",
+    "name": "NeuroKit2 PPG pipeline (Elgendi peaks)",
+    "version": "0.3.0",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+   },
+   "stream": "bvp",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 41866,
+   "mae": 9.6548,
+   "mape_pct": 9.1102,
+   "bias": -6.8251,
+   "loa": [
+    -42.4739,
+    28.8236
+   ],
+   "within_5": 0.6038,
+   "coverage_mean": 0.9934,
+   "mae_per_recording": {
+    "min": 3.3986,
+    "median": 9.3632,
+    "max": 18.9906
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 20,
+     "clock_lag": 3
+    },
+    "people": 23,
+    "readings": 42063,
+    "mae": 9.3295,
+    "mape_pct": 8.5596,
+    "bias": -7.0249,
+    "loa": [
+     -43.6998,
+     29.6501
+    ],
+    "within_5": 0.6548,
+    "coverage_mean": 0.9983,
+    "mae_per_recording": {
+     "min": 3.8592,
+     "median": 9.5292,
+     "max": 15.4234
+    }
+   }
+  },
+  {
+   "model": "Empatica E4",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "neurokit2-ppg-msptdfast",
+    "name": "NeuroKit2 PPG pipeline (MSPTDfast peaks)",
+    "version": "0.3.0",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+   },
+   "stream": "bvp",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 41853,
+   "mae": 8.4282,
+   "mape_pct": 8.076,
+   "bias": -4.1913,
+   "loa": [
+    -38.221,
+    29.8383
+   ],
+   "within_5": 0.6537,
+   "coverage_mean": 0.9934,
+   "mae_per_recording": {
+    "min": 3.9305,
+    "median": 7.9218,
+    "max": 13.6629
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 20,
+     "clock_lag": 3
+    },
+    "people": 23,
+    "readings": 42063,
+    "mae": 8.1146,
+    "mape_pct": 7.4773,
+    "bias": -4.4847,
+    "loa": [
+     -40.2219,
+     31.2524
+    ],
+    "within_5": 0.7177,
+    "coverage_mean": 0.9983,
+    "mae_per_recording": {
+     "min": 4.3755,
+     "median": 8.235,
+     "max": 11.9336
+    }
+   }
+  },
+  {
+   "model": "Empatica E4",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "systole-ppg",
+    "name": "Systole systolic peaks (rolling average)",
+    "version": "0.3.5",
+    "repo": "https://github.com/embodied-computation-group/systole",
+    "commit": "ebfcb0d5230727f2b34df9169cd8c05478280404"
+   },
+   "stream": "bvp",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 41954,
+   "mae": 17.9297,
+   "mape_pct": 19.115,
+   "bias": -16.9847,
+   "loa": [
+    -54.4476,
+    20.4781
+   ],
+   "within_5": 0.2607,
+   "coverage_mean": 0.9953,
+   "mae_per_recording": {
+    "min": 10.1088,
+    "median": 17.9157,
+    "max": 26.7612
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 20,
+     "clock_lag": 3
+    },
+    "people": 23,
+    "readings": 42063,
+    "mae": 17.8361,
+    "mape_pct": 18.8759,
+    "bias": -17.1923,
+    "loa": [
+     -55.3836,
+     20.9991
+    ],
+    "within_5": 0.2758,
+    "coverage_mean": 0.9983,
+    "mae_per_recording": {
+     "min": 10.1088,
+     "median": 17.2796,
+     "max": 26.7859
+    }
+   }
+  },
+  {
+   "model": "Empatica E4",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "as-sold"
+   },
+   "stream": "hr",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 83824,
+   "mae": 8.3221,
+   "mape_pct": 8.3628,
+   "bias": -3.6365,
+   "loa": [
+    -33.8949,
+    26.6218
+   ],
+   "within_5": 0.5688,
+   "coverage_mean": 0.9932,
+   "mae_per_recording": {
+    "min": 3.489,
+    "median": 8.3988,
+    "max": 14.763
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 20,
+     "clock_lag": 3
+    },
+    "people": 23,
+    "readings": 84339,
+    "mae": 10.1373,
+    "mape_pct": 10.0878,
+    "bias": -4.1764,
+    "loa": [
+     -39.0422,
+     30.6894
+    ],
+    "within_5": 0.5006,
+    "coverage_mean": 0.9994,
+    "mae_per_recording": {
+     "min": 5.9967,
+     "median": 9.8197,
+     "max": 15.2804
+    }
+   }
+  },
+  {
+   "model": "Empatica E4",
+   "measure": "hrv",
+   "by": {
+    "kind": "as-sold"
+   },
+   "stream": "ibi",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 158,
+   "mae": 7.0055,
+   "mape_pct": 31.1679,
+   "bias": 6.8441,
+   "loa": [
+    -2.5277,
+    16.2159
+   ],
+   "mae_per_recording": {
+    "min": 2.0191,
+    "median": 6.8189,
+    "max": 13.9376
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 20,
+     "clock_lag": 3
+    },
+    "people": 23,
+    "readings": 158,
+    "mae": 6.1969,
+    "mape_pct": 28.1991,
+    "bias": 6.0593,
+    "loa": [
+     -2.212,
+     14.3306
+    ],
+    "mae_per_recording": {
+     "min": 1.0536,
+     "median": 5.828,
+     "max": 12.3706
+    }
+   }
+  },
+  {
+   "model": "Samsung Galaxy Watch 5",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "beliefppg",
+    "name": "BeliefPPG, a network that reads PPG with the accelerometer",
+    "version": "0.3.1",
+    "repo": "https://github.com/eth-siplab/BeliefPPG",
+    "commit": "751cf56f30244d715fdda424cd94f91817beac44"
+   },
+   "stream": "ppg",
+   "recordings": 23,
+   "scored_recordings": 0,
+   "people": 0,
+   "nights": 0,
+   "sessions": 0,
+   "not_scored": [
+    "P02: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P03: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P04: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P05: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P06: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P07: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P08: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P09: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P10: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P11: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P12: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P13: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P14: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P15: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P16: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P17: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P18: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P19: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P20: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P21: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P22: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P23: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1",
+    "P24: exit code 1: ValueError: Digital filter critical frequencies must be 0 < Wn < 1"
+   ]
+  },
+  {
+   "model": "Samsung Galaxy Watch 5",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "biosppy-ppg",
+    "name": "BioSPPy PPG pipeline (Elgendi onsets)",
+    "version": "2.2.4",
+    "repo": "https://github.com/scientisst/BioSPPy",
+    "commit": "c9bb683acec74c49a75c1d7e285df238eba693b7"
+   },
+   "stream": "ppg",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 41839,
+   "mae": 13.3288,
+   "mape_pct": 13.079,
+   "bias": -10.0225,
+   "loa": [
+    -48.634,
+    28.589
+   ],
+   "within_5": 0.3995,
+   "coverage_mean": 0.9928,
+   "mae_per_recording": {
+    "min": 6.272,
+    "median": 14.4023,
+    "max": 19.1407
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 21,
+     "clock_lag": 2
+    },
+    "people": 23,
+    "readings": 42022,
+    "mae": 13.6284,
+    "mape_pct": 13.2355,
+    "bias": -10.3659,
+    "loa": [
+     -50.3392,
+     29.6074
+    ],
+    "within_5": 0.3944,
+    "coverage_mean": 0.9977,
+    "mae_per_recording": {
+     "min": 6.3707,
+     "median": 14.3232,
+     "max": 20.8847
+    }
+   }
+  },
+  {
+   "model": "Samsung Galaxy Watch 5",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "heartpy-ppg",
+    "name": "HeartPy peak detection, each window read alone",
+    "version": "1.2.8",
+    "repo": "https://github.com/paulvangentcom/heartrate_analysis_python",
+    "commit": "ef48d23b73d216cf81c558ad427cd938a5d2f319"
+   },
+   "stream": "ppg",
+   "recordings": 23,
+   "scored_recordings": 0,
+   "people": 0,
+   "nights": 0,
+   "sessions": 0,
+   "not_scored": [
+    "P02: exit code 1: the method gave no heart rate for any window",
+    "P03: exit code 1: the method gave no heart rate for any window",
+    "P04: exit code 1: the method gave no heart rate for any window",
+    "P05: exit code 1: the method gave no heart rate for any window",
+    "P06: exit code 1: the method gave no heart rate for any window",
+    "P07: exit code 1: the method gave no heart rate for any window",
+    "P08: exit code 1: the method gave no heart rate for any window",
+    "P09: exit code 1: the method gave no heart rate for any window",
+    "P10: exit code 1: the method gave no heart rate for any window",
+    "P11: exit code 1: the method gave no heart rate for any window",
+    "P12: exit code 1: the method gave no heart rate for any window",
+    "P13: exit code 1: the method gave no heart rate for any window",
+    "P14: exit code 1: the method gave no heart rate for any window",
+    "P15: exit code 1: the method gave no heart rate for any window",
+    "P16: exit code 1: the method gave no heart rate for any window",
+    "P17: exit code 1: the method gave no heart rate for any window",
+    "P18: exit code 1: the method gave no heart rate for any window",
+    "P19: exit code 1: the method gave no heart rate for any window",
+    "P20: exit code 1: the method gave no heart rate for any window",
+    "P21: exit code 1: the method gave no heart rate for any window",
+    "P22: exit code 1: the method gave no heart rate for any window",
+    "P23: exit code 1: the method gave no heart rate for any window",
+    "P24: exit code 1: the method gave no heart rate for any window"
+   ]
+  },
+  {
+   "model": "Samsung Galaxy Watch 5",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "neurokit2-ppg",
+    "name": "NeuroKit2 PPG pipeline (Elgendi peaks)",
+    "version": "0.3.0",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+   },
+   "stream": "ppg",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 41640,
+   "mae": 39.4894,
+   "mape_pct": 43.4626,
+   "bias": -39.4229,
+   "loa": [
+    -87.6277,
+    8.7819
+   ],
+   "within_5": 0.0315,
+   "coverage_mean": 0.988,
+   "mae_per_recording": {
+    "min": 18.3813,
+    "median": 36.5709,
+    "max": 73.3245
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 21,
+     "clock_lag": 2
+    },
+    "people": 23,
+    "readings": 42022,
+    "mae": 39.4126,
+    "mape_pct": 43.2109,
+    "bias": -39.3863,
+    "loa": [
+     -88.7381,
+     9.9655
+    ],
+    "within_5": 0.0286,
+    "coverage_mean": 0.9977,
+    "mae_per_recording": {
+     "min": 17.6126,
+     "median": 36.6343,
+     "max": 75.1921
+    }
+   }
+  },
+  {
+   "model": "Samsung Galaxy Watch 5",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "neurokit2-ppg-msptdfast",
+    "name": "NeuroKit2 PPG pipeline (MSPTDfast peaks)",
+    "version": "0.3.0",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+   },
+   "stream": "ppg",
+   "recordings": 23,
+   "scored_recordings": 0,
+   "people": 0,
+   "nights": 0,
+   "sessions": 0,
+   "not_scored": [
+    "P02: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P03: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P04: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P05: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P06: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P07: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P08: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P09: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P10: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P11: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P12: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P13: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P14: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P15: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P16: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P17: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P18: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P19: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P20: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P21: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P22: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P23: exit code 1: ValueError: attempt to get argmin of an empty sequence",
+    "P24: exit code 1: ValueError: attempt to get argmin of an empty sequence"
+   ]
+  },
+  {
+   "model": "Samsung Galaxy Watch 5",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "algorithm",
+    "id": "systole-ppg",
+    "name": "Systole systolic peaks (rolling average)",
+    "version": "0.3.5",
+    "repo": "https://github.com/embodied-computation-group/systole",
+    "commit": "ebfcb0d5230727f2b34df9169cd8c05478280404"
+   },
+   "stream": "ppg",
+   "recordings": 23,
+   "scored_recordings": 23,
+   "people": 23,
+   "nights": 0,
+   "sessions": 23,
+   "not_scored": [],
+   "readings": 41667,
+   "mae": 20.2428,
+   "mape_pct": 21.3743,
+   "bias": -18.8821,
+   "loa": [
+    -64.6975,
+    26.9332
+   ],
+   "within_5": 0.3305,
+   "coverage_mean": 0.9886,
+   "mae_per_recording": {
+    "min": 8.316,
+    "median": 20.7534,
+    "max": 35.4499
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 21,
+     "clock_lag": 2
+    },
+    "people": 23,
+    "readings": 42022,
+    "mae": 19.6899,
+    "mape_pct": 20.3471,
+    "bias": -18.9185,
+    "loa": [
+     -66.6705,
+     28.8335
+    ],
+    "within_5": 0.4084,
+    "coverage_mean": 0.9977,
+    "mae_per_recording": {
+     "min": 7.0027,
+     "median": 19.6967,
+     "max": 35.5338
+    }
+   }
+  },
+  {
+   "model": "Samsung Galaxy Watch 5",
+   "measure": "heart_rate",
+   "by": {
+    "kind": "as-sold"
+   },
+   "stream": "hr",
+   "recordings": 21,
+   "scored_recordings": 21,
+   "people": 21,
+   "nights": 0,
+   "sessions": 21,
+   "not_scored": [],
+   "readings": 66801,
+   "mae": 4.1629,
+   "mape_pct": 4.872,
+   "bias": -0.3193,
+   "loa": [
+    -13.6421,
+    13.0036
+   ],
+   "within_5": 0.7434,
+   "coverage_mean": 0.8672,
+   "mae_per_recording": {
+    "min": 1.772,
+    "median": 3.5257,
+    "max": 9.0234
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 19,
+     "clock_lag": 2
+    },
+    "people": 21,
+    "readings": 66949,
+    "mae": 4.3461,
+    "mape_pct": 5.0984,
+    "bias": -0.2843,
+    "loa": [
+     -14.4178,
+     13.8492
+    ],
+    "within_5": 0.7267,
+    "coverage_mean": 0.8691,
+    "mae_per_recording": {
+     "min": 1.9503,
+     "median": 4.025,
+     "max": 8.0598
+    }
+   }
+  },
+  {
+   "model": "Samsung Galaxy Watch 5",
+   "measure": "hrv",
+   "by": {
+    "kind": "as-sold"
+   },
+   "stream": "ibi",
+   "recordings": 21,
+   "scored_recordings": 21,
+   "people": 21,
+   "nights": 0,
+   "sessions": 21,
+   "not_scored": [],
+   "readings": 182,
+   "mae": 45.9015,
+   "mape_pct": 193.5215,
+   "bias": 45.9015,
+   "loa": [
+    -26.4408,
+    118.2437
+   ],
+   "mae_per_recording": {
+    "min": 12.7171,
+    "median": 46.8298,
+    "max": 79.4721
+   },
+   "headline": {
+    "figures": {
+     "as_stamped": 19,
+     "clock_lag": 2
+    },
+    "people": 21,
+    "readings": 184,
+    "mae": 9.7963,
+    "mape_pct": 43.8133,
+    "bias": 9.7913,
+    "loa": [
+     -0.4851,
+     20.0677
+    ],
+    "mae_per_recording": {
+     "min": 3.9568,
+     "median": 10.7779,
+     "max": 12.8465
+    }
+   }
+  }
+ ]
+}

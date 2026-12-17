@@ -1,0 +1,26 @@
+id: af-ecg
+title: Atrial fibrillation from a single-lead ECG
+about: "A short ECG from one lead, the kind a watch, a ring or a handheld recorder takes when you hold a finger on it, is called atrial fibrillation (AF) or not, then checked against the rhythm experts read off it. Apple's ECG app and Samsung's ECG Monitor sell this as an AF / sinus rhythm / inconclusive result."
+takes: [ecg]
+gives: af
+measure: af
+condition: rest
+at: { kind: spans }
+unit: one recording
+status: "Provisional: the short recordings come from AliveCor's handheld recorder, not a watch, and every method that can be run was trained elsewhere; the challenge's two winners, ENCASE and construe, were trained on these very recordings and need 2017's Python and TensorFlow 1.0 to run, so they are not scored yet."
+metric: { id: af-balanced-accuracy, name: "AF found and cleared, averaged", better: higher, about: "The mean of the share of AF recordings the method calls AF and the share of other recordings it calls not AF. It is the main score because it does not move with how much AF a dataset holds." }
+also:
+  - { id: af-sensitivity, name: AF found, better: higher, about: "Of the recordings the experts read as AF, the share the method called AF. One it gives no answer for is missed, as a watch's inconclusive result misses it." }
+  - { id: af-specificity, name: Other rhythms cleared, better: higher, about: "Of the recordings the experts read as any other rhythm (normal or another arrhythmia), the share the method called not AF. One it gives no answer for is not cleared." }
+  - { id: af-f1, name: "F1 for AF", better: higher, about: "The harmonic mean of AF found and AF calls right, as the 2017 challenge scored its AF class. It rises with how much AF a dataset holds." }
+  - { id: af-precision, name: AF calls right, better: higher, about: "Of the recordings the method called AF, the share the experts read as AF." }
+  - { id: af-episodes-found, name: AF episodes found, better: higher, about: "Each AF recording is one episode, so this equals AF found." }
+  - { id: af-episode-precision, name: AF alerts right, better: higher, about: "A run of answers called AF back to back is one alert. Of those, the share the experts read as AF." }
+  - { id: answered, name: Recordings answered, better: higher, about: "The share of scored recordings the method gave an answer for." }
+note: "On the challenge's recordings each recording is one answer, whatever its length (9 to 61 seconds); a recording the experts called too noisy to classify is left out, and one they called another rhythm counts as not AF. The challenge does not say which recordings come from the same person, so each recording is one person in the intervals, and the intervals are narrower than they would be by person. Methods get the ECG alone, in millivolts at 300 a second. MIMIC PERform's bedside ECG, the same patients af-ppg scores, is not used: its authors scaled each recording to between 0 and 1, so it is not in millivolts."
+datasets:
+  - id: cinc-2017
+    people: 8249
+    device: alivecor-ecg
+    reference: "Each recording's label in the challenge's revised reference (v3): normal rhythm, AF, another rhythm, or too noisy to classify, set by the organisers' experts and reviewed after the challenge."
+    split: { kind: all, note: "Every recording in the public training set is scored; the challenge's hidden test set was never released. 279 recordings the experts called too noisy are left out, which leaves 758 AF, 5,076 normal and 2,415 other. Every entry to the challenge, ENCASE and construe's among them, was trained on these recordings, and there is no other public set from the same recorder." }

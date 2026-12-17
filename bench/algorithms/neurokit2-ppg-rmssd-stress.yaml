@@ -1,0 +1,46 @@
+id: neurokit2-ppg-rmssd-stress
+title: NeuroKit2 heart rate variability (RMSSD), lower read as stress
+about: "NeuroKit2's ppg_process() with its defaults finds each beat in the wrist's light signal, and hrv_time() gives the RMSSD of the beats in each phase: how much one beat-to-beat interval differs from the next. Stress withdraws the vagal brake, so RMSSD falls; the answer is RMSSD negated, so less variability answers higher. Firstbeat's stress (sold by Garmin) and WHOOP's start from heart rate variability."
+repo: https://github.com/neuropsychology/NeuroKit
+commit: "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+version: "0.3.0"
+licence: MIT
+measures:
+  stress: {call: "adapter:negative_rmssd", form: view}
+entry: py/bench/adapters/stress.py
+install: pypi
+fits:
+  signals: [ppg]
+counts: "No counts. The whole recording's light signal (PPG), on its even grid, goes to nk.ppg_process(ppg, sampling_rate=rate) once with every setting at its default; the PPG_Peaks inside a phase go to nk.hrv_time(peaks, sampling_rate=rate), and the answer is its HRV_RMSSD negated. A phase with under 10 beats, or that the light signal does not cover, is left unanswered. No artefact correction is applied, as NeuroKit2's defaults apply none. NeuroKit2 is installed from its PyPI release 0.3.0."
+env:
+  python: "3.12"
+  packages:
+    - "PyWavelets==1.10.0"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "idna==3.21"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.30.0"
+    - "neurokit2==0.3.0"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "requests==2.34.2"
+    - "scikit-learn==1.9.1"
+    - "scipy==1.18.1"
+    - "setuptools==81.0.0"
+    - "threadpoolctl==3.8.0"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.0"
+unanswered: "Hongn's f07 wore the band with its cover on, so the light signal is left out of that recording and the method has nothing to read."
+trained_on: ["nothing: its thresholds are fixed rules from Elgendi and colleagues, 2013"]
+reported: []

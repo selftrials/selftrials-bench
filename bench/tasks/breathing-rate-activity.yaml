@@ -1,0 +1,23 @@
+id: breathing-rate-activity
+title: Breathing rate from the wrist light sensor during daily activities
+about: Breaths a minute are worked out from the wrist's light sensor in half-minute windows while people sit, climb stairs, cycle, drive, eat, walk and work, then checked against a breathing belt around the chest. WHOOP, Oura, Garmin, Fitbit and Apple sell breathing rate at night; by day, movement corrupts the light signal, so this is where a breathing method shows whether it holds up outside sleep.
+takes: [ppg]
+gives: breathing
+measure: breathing
+condition: activity
+at: { kind: windows, width_s: 32, step_s: 32 }
+unit: 32-second window
+status: "Provisional: one dataset, 15 people on one wrist, scored only where the belt's breaths can be counted two ways that agree."
+metric: { id: mae-brpm, name: "Mean error, breaths a minute", better: lower, about: "The average gap between the method's breaths a minute and the belt's, over every scored window of every person together." }
+also:
+  - { id: within-2-brpm, name: "Within 2 breaths a minute", better: higher, about: "The share of scored windows where the method is within 2 breaths a minute of the belt. No standard sets a tolerance; 2 breaths a minute is the band a 2025 validation study reported (Hostrup et al., Physiol. Meas. 46 035005). A window the method gave no answer for is never within." }
+  - { id: answered, name: "Windows answered", better: higher, about: "The share of scored windows the method gave a rate for." }
+  - { id: bias-brpm, name: "Bias, breaths a minute", better: zero, about: "The mean of the method's rate less the belt's, over every scored window: above zero, it counts too fast." }
+  - { id: loa-low-brpm, name: "Limits of agreement, lower", better: zero, about: "The bias less 1.96 standard deviations of the windows' differences (Bland and Altman)." }
+  - { id: loa-high-brpm, name: "Limits of agreement, upper", better: zero, about: "The bias plus 1.96 standard deviations of the windows' differences (Bland and Altman)." }
+note: "The reference rate is worked out by selftrials from the RespiBAN chest strap's inductive respiration belt (700 a second). The belt is band-passed 0.1 to 0.7 Hz, 6 to 42 breaths a minute, and each 32-second window's breaths are counted two ways from Schäfer and Kratky (Ann. Biomed. Eng. 2008;36:476), as Charlton's RRest toolbox codes them: Count-orig and Count-adv. A window is scored only where the belt carries breathing, the two counts agree within 2 breaths a minute (one breath in 32 seconds) and it lies wholly inside one of the protocol's activities. Its rate is their mean. The windows are adjacent and 32 seconds long, as in Charlton et al. 2016 (Physiol. Meas. 37:610). Breathing while talking and eating at lunch, and while walking, is irregular, and the two counts often disagree there, so those activities have fewer scored windows than sitting or working. For scale: answering the belt's own median, 19.3 breaths a minute, in every scored window would give a mean error of 4.2 and 38% within 2. GalaxyPPG, held for heart rate during activity, is not scored here: its Polar H10 strap records ECG and acceleration, and no breathing belt or flow sensor was worn."
+datasets:
+  - id: ppg-dalia-2019
+    people: 15
+    reference: "Breaths a minute worked out by selftrials from the RespiBAN chest strap's inductive respiration belt (see the note above), in each adjacent 32-second window from the start of the wrist's signal, kept only inside one of the protocol's eight activities."
+    split: { kind: all, note: "Every person is scored; nothing here is trained. Inputs are the Empatica E4's wrist light signal (its blood volume pulse, 64 a second) and acceleration (32 a second) on the non-dominant wrist. The activities are sitting, stairs, table soccer, cycling, driving, a lunch break, walking and desk work; the transient walks between them are left out. S1's belt reads flat through the drive, and S6's for most of the recording, so those windows have no reference. Both rules read the belt alone, before any score." }

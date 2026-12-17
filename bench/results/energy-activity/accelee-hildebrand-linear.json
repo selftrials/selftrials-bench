@@ -1,0 +1,224 @@
+{
+  "task": "energy-activity",
+  "algorithm": {
+    "id": "accelee-hildebrand-linear",
+    "repo": "https://github.com/paulhibbing/accelEE",
+    "commit": "c35bcae75616e97e1d9353e53a9a4e1e848abad7"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T09:21:16Z",
+  "seconds": 42,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:dd1181a207c9c8e38d0ecb511df419a8bab4057f2fcf22d4b37f39a270e70463"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "habitslab-2025",
+      "device": "fossil-sport-gen-4",
+      "digest": "sha256:785c2984c3b7fd15f9fc4da11f7db007437d7389dc52f86c92e56d50549628a3",
+      "people": 25,
+      "total": 25,
+      "missed": [],
+      "units": 659,
+      "metrics": {
+        "mae-kcal": {
+          "value": 1.4263,
+          "low": 1.194,
+          "high": 1.6727
+        },
+        "within-20-pct": {
+          "value": 0.4507,
+          "low": 0.3959,
+          "high": 0.5081
+        },
+        "bias-kcal": {
+          "value": -1.0022,
+          "low": -1.3307,
+          "high": -0.6852
+        },
+        "loa-low-kcal": {
+          "value": -4.8287,
+          "low": -5.6669,
+          "high": -3.954
+        },
+        "loa-high-kcal": {
+          "value": 2.8243,
+          "low": 2.3455,
+          "high": 3.2557
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "placement": {
+          "wrist": {
+            "device": "fossil-sport-gen-4",
+            "people": 25,
+            "total": 25,
+            "missed": [],
+            "metrics": {
+              "mae-kcal": {
+                "value": 1.4263,
+                "low": 1.194,
+                "high": 1.6727
+              },
+              "within-20-pct": {
+                "value": 0.4507,
+                "low": 0.3959,
+                "high": 0.5081
+              },
+              "bias-kcal": {
+                "value": -1.0022,
+                "low": -1.3307,
+                "high": -0.6852
+              },
+              "loa-low-kcal": {
+                "value": -4.8287,
+                "low": -5.6669,
+                "high": -3.954
+              },
+              "loa-high-kcal": {
+                "value": 2.8243,
+                "low": 2.3455,
+                "high": 3.2557
+              },
+              "answered": {
+                "value": 1.0,
+                "low": 1.0,
+                "high": 1.0
+              }
+            }
+          },
+          "hip": {
+            "device": "actigraph-gt3x-plus",
+            "people": 25,
+            "total": 25,
+            "missed": [],
+            "metrics": {
+              "mae-kcal": {
+                "value": 1.272,
+                "low": 1.0544,
+                "high": 1.5107
+              },
+              "within-20-pct": {
+                "value": 0.5159,
+                "low": 0.4435,
+                "high": 0.5814
+              },
+              "bias-kcal": {
+                "value": -1.0747,
+                "low": -1.3509,
+                "high": -0.8216
+              },
+              "loa-low-kcal": {
+                "value": -4.2804,
+                "low": -5.049,
+                "high": -3.4553
+              },
+              "loa-high-kcal": {
+                "value": 2.1311,
+                "low": 1.7177,
+                "high": 2.4635
+              },
+              "answered": {
+                "value": 1.0,
+                "low": 1.0,
+                "high": 1.0
+              }
+            }
+          },
+          "paired": {
+            "of": "hip - wrist",
+            "people": 25,
+            "metrics": {
+              "mae-kcal": {
+                "value": -0.1543,
+                "low": -0.2557,
+                "high": -0.0555
+              },
+              "within-20-pct": {
+                "value": 0.0653,
+                "low": 0.009,
+                "high": 0.1215
+              },
+              "bias-kcal": {
+                "value": -0.0725,
+                "low": -0.2302,
+                "high": 0.0659
+              },
+              "loa-low-kcal": {
+                "value": 0.5483,
+                "low": 0.2526,
+                "high": 0.8155
+              },
+              "loa-high-kcal": {
+                "value": -0.6932,
+                "low": -1.0178,
+                "high": -0.3681
+              },
+              "answered": {
+                "value": 0.0,
+                "low": 0.0,
+                "high": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "weee-2022",
+      "digest": "sha256:8b3f2cc30b4db3094d42c5e1a9138d2846b848d979f300b8f9279548e4d20c70",
+      "people": 17,
+      "total": 17,
+      "missed": [],
+      "units": 216,
+      "metrics": {
+        "mae-kcal": {
+          "value": 1.7159,
+          "low": 1.3838,
+          "high": 2.0524
+        },
+        "within-20-pct": {
+          "value": 0.3981,
+          "low": 0.3203,
+          "high": 0.4783
+        },
+        "bias-kcal": {
+          "value": -1.4452,
+          "low": -1.8809,
+          "high": -0.9593
+        },
+        "loa-low-kcal": {
+          "value": -5.8071,
+          "low": -6.78,
+          "high": -4.6909
+        },
+        "loa-high-kcal": {
+          "value": 2.9167,
+          "low": 2.2235,
+          "high": 3.6032
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+id: training-load-activity
+title: Training load from heart rate over a session
+about: "Watches and rings sell a training load, strain or effort score for each workout, worked out from how high your heart rate ran and for how long. Every such score sits on a formula the maker picks, so here one published formula, Banister's training impulse (TRIMP), is fixed for everyone, and only the heart rate it is fed changes: the chest's, or each method's or device's own. The gap shows how far heart-rate error moves a load score."
+takes: [ppg, accel, heart-rate]
+gives: training-load
+measure: training-load
+condition: activity
+at: { kind: spans }
+unit: one session, or one activity where a dataset records each apart
+status: "Provisional: the formula is fixed by selftrials, not by any maker, so this scores the heart rate under a load score, not any device's own load."
+metric: { id: mae-trimp, name: "Mean error, TRIMP", better: lower, about: "The average gap between the training load worked out from the method's heart rate and from the chest's, over every session of every person together, in TRIMP units (about one unit for each minute at a middling effort)." }
+also:
+  - { id: within-10-pct, name: Within 10 percent, better: higher, about: "The share of sessions where the method's training load is within 10% of the chest's. No standard sets a tolerance for training load; 10% was fixed before any score was seen." }
+  - { id: bias-trimp, name: "Mean difference, TRIMP", better: zero, about: "The method's training load less the chest's, averaged over sessions: below zero means it reads low." }
+  - { id: loa-low-trimp, name: "Lower limit of agreement", better: zero, about: "The mean difference less 1.96 standard deviations of the differences: 95 in 100 sessions sit above it." }
+  - { id: loa-high-trimp, name: "Upper limit of agreement", better: zero, about: "The mean difference plus 1.96 standard deviations of the differences: 95 in 100 sessions sit below it." }
+  - { id: answered, name: Share of sessions answered, better: higher, about: "The share of scored sessions the method gave a training load for. A method answers a session only where its heart rate covers half its minutes or more." }
+note: "Training load here is Banister's TRIMP: the sum over a session's whole minutes of x × c × e^(b × x), where x is how far that minute's heart rate sits between resting and maximum (held to 0 to 1), and c and b are Banister's for men (0.64, 1.92) or women (0.86, 1.67) (Morton, Fitz-Clarke and Banister, J Appl Physiol 1990;69:1171-1177). Resting heart rate is taken as 60 for everyone, and maximum heart rate as Tanaka's 208 − 0.7 × age (J Am Coll Cardiol 2001;37:153-156), the age the middle of the person's age band, or 30 where none is given; the men's pair is used where sex is not given, as on PPG-DaLiA, which gives neither. These anchors are the same for the chest and for every method, so the only thing that moves the score is the heart rate. Each minute's heart rate is the mean of the 8-second windows, one every 2 seconds, that start in it: from the chest's beats by the beat rule heart-rate-activity uses, from a method's own heart rate in the same windows, or the mean of a device's own readings in the minute. A minute without one takes the minute before's. A session is scored only where the chest gives a heart rate in 90% of its minutes or more, and a method or device answers it only where it gives one in half its minutes or more. A last part-minute is left out. Each dataset stays under its own heading, since the sessions differ in length and kind."
+datasets:
+  - id: ppg-dalia-2019
+    people: 15
+    reference: "TRIMP from the dataset authors' own chest-ECG heart rate (RespiBAN), in 8-second windows every 2 seconds: each minute the mean of the windows stamped in it."
+    split: { kind: all, note: "Every person is scored over their whole recording, about two and a half hours of everyday activities in and out of a lab, as one session. The dataset gives no sex or age, so everyone takes the men's pair and an age of 30. BeliefPPG was trained on PPG-DaLiA and is not run here." }
+  - id: galaxyppg-2025
+    people: 22
+    device: samsung-galaxy-watch-5
+    reference: "TRIMP from a Polar H10 chest strap's raw ECG: R-peaks found by NeuroKit2's own detector, then the mean beat-to-beat heart rate in 8-second windows every 2 seconds by heart-rate-activity's beat rule, each minute the mean of the windows that start in it and pass."
+    split: { kind: all, note: "Every person with the watch's raw signal is scored over their whole session, about an hour from rest and a spoken stress task through typing and standing to walking, jogging and running, as one session. Of the 23 with the watch's signal, P22's chest beats pass the beat rule in 53 of 59 minutes, under the 90% fixed before any score was seen, so 22 are scored. The methods read the Samsung Galaxy Watch 5's own light signal at 25 a second; the watch's and the Empatica E4's own heart rates are scored as devices." }
+  - id: ptt-ppg-2022
+    people: 22
+    device: ptt-proximal
+    reference: "TRIMP from a 3-lead ECG's R-peaks, found automatically and checked by hand by the dataset's authors, by the same beat rule and minutes."
+    split: { kind: all, note: "Each person's sitting, walking on the spot and running on the spot, about eight minutes each, are three sessions. The methods read the green light at the base of the left index finger, where a ring sits." }
+  - id: larcher-2026
+    at: given
+    people: 21
+    unit: one exercise session, as Polar's own training session marks it
+    reference: "TRIMP from a Polar H10 chest strap's heart rate, about once a second, as the authors exported it from Polar's training sessions: each minute the mean of the readings stamped in it."
+    split: { kind: all, note: "Every person is scored, each over about two months of their own exercise sessions, each recorded with the strap and one watch: a Fitbit Charge 6 or a Garmin Venu 3. The archive holds heart rates and no light signal, so only the two watches' own heart rates are scored. A watch answers a session only where its readings fall in half its minutes or more; the Garmin gives one reading a minute, so a session it recorded is answered on most minutes. Each watch's share of sessions answered counts every session, the other watch's included, so the Fitbit's 0.56 and the Garmin's 0.40 together cover all but about 3% of them." }

@@ -1,0 +1,53 @@
+{
+  "task": "resting-hr-night",
+  "device": {
+    "id": "empatica-e4"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T02:05:03Z",
+  "seconds": 1,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 13,
+      "metrics": {
+        "mae-bpm": {
+          "value": 1.8474,
+          "low": 0.8779,
+          "high": 3.0938
+        },
+        "within-5-bpm": {
+          "value": 0.9231,
+          "low": 0.7692,
+          "high": 1.0
+        },
+        "bias-bpm": {
+          "value": -1.1196,
+          "low": -2.5934,
+          "high": 0.2462
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

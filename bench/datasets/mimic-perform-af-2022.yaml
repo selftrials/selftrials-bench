@@ -1,0 +1,88 @@
+id: mimic-perform-af-2022
+title: "MIMIC PERform AF"
+url: https://zenodo.org/records/6807403
+doi: 10.5281/zenodo.6807403
+licence: { name: Open Database License v1.0, url: https://opendatacommons.org/licenses/odbl/1-0/ }
+access: open
+cite: "Charlton PH, Kotzen K, Mejía-Mejía E, Aston PJ, Budidha K, Mant J, Pettit C, Behar JA, Kyriacou PA. Detecting beats in the photoplethysmogram: benchmarking open-source algorithms. Physiological Measurement 2022;43:085007. Data: MIMIC PERform Datasets (version 0.1), Zenodo, 2022. https://doi.org/10.5281/zenodo.6807403. From the MIMIC-III Waveform Database (Moody B et al., PhysioNet 2020, https://doi.org/10.13026/c2607m), with AF annotations by Bashar SK et al., IEEE Access 2019;7:88357-88368 (CC BY 4.0)."
+version: "Zenodo version 0.1 of 2022-08-01"
+download: https://zenodo.org/records/6807403
+# Only the two CSV archives are pinned (the same recordings are also published as MATLAB and WFDB files). Each archive
+# is read in place; its members are pinned below.
+digest: "sha256:bbe80845862830c3e6b9d325d27e0e6398358b7481200c9587b5fa0df69f2fb2"
+files:
+  - { path: mimic_perform_af_csv.zip, url: "https://zenodo.org/api/records/6807403/files/mimic_perform_af_csv.zip/content", sha256: "04c259b062ca399b3f8255891f04d2a0856adbb2db0424c65edc8693ef6baab6", bytes: 27206049 }
+  - { path: mimic_perform_non_af_csv.zip, url: "https://zenodo.org/api/records/6807403/files/mimic_perform_non_af_csv.zip/content", sha256: "b537577a29d07226748d956a16cb53652a0c218f75e6d5133274472e5cc6169e", bytes: 23217818 }
+members:
+  - { path: mimic_perform_af_csv/LICENSE, sha256: "755d29e7d9ef63a82a2469c299a4bfed9281cf4405932c41bb222e580d60999d", bytes: 1763 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_001_data.csv, sha256: "7bc8c2b19f092e5db03ddb53ff479b6aafec09d0aa32756f0d76af7d71448248", bytes: 8274780 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_001_fix.txt, sha256: "c9032fd1fcca3aa420d47a95cad4a4043bcd932d0180da0d7ef26f0e0346aebe", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_002_data.csv, sha256: "f9397743c95a9452cb83a69108ace36fc88cdde7fb213ee1f3b64a09936faeaa", bytes: 6508547 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_002_fix.txt, sha256: "6cd172dc0a12ea1ff2465417935a0f429763b3316f1195bfebe65c5594cfd050", bytes: 302 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_003_data.csv, sha256: "6e579e5bd14a53f35fd717e1e26f9330e403ae118b6c69e36acf8eaef7e05f5f", bytes: 7701032 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_003_fix.txt, sha256: "eb032fd95d7c5982b84f4a9226a2b145f83f79892f997e1d8b574baa9cd94245", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_004_data.csv, sha256: "17036e3ab79e22743fb89f7f94e4b602e38fd6bbad1be6e44040a78fef4ea571", bytes: 8191083 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_004_fix.txt, sha256: "5918b21d016bfae14cfb52d6d7f6c7f995d4be08d3676276e038535e2b789bd7", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_005_data.csv, sha256: "8c724dac05fe3313ad3c52789a665d2ea9c0006bf753322c1de912d4fdfa8083", bytes: 5128927 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_005_fix.txt, sha256: "3e7b5d2b66ecdb31d9efdbc6baa40cf57a5a351f66a47e61982e373f0785211c", bytes: 273 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_006_data.csv, sha256: "39409f333bb83b0df2ef54f13a239faa9e25c5fc702ba6b9106979ae5d274b16", bytes: 6691767 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_006_fix.txt, sha256: "ad127ecfeadc94a78439c5c93aa430a3a640a711cc8d7864020dec21dd54e558", bytes: 358 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_007_data.csv, sha256: "f96175917a1932ebf3719549817ed53b112601ba57d8669a327f99ffbb053f7d", bytes: 6501112 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_007_fix.txt, sha256: "524d108818f1aa287426c467ae94d63e24f670c017b21274ce5de23aae0523d2", bytes: 317 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_008_data.csv, sha256: "430cae6904df6de625d4d7c8f4efd5958fdc4df3bef77f1ecf38eb852afbda2b", bytes: 9211650 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_008_fix.txt, sha256: "115cded47ae416cf4e3fe5b3189654311fe800618f5652006585e8dd87f30f33", bytes: 385 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_009_data.csv, sha256: "e85da3bc8e59e72615d6e840e8c555edb76fc0b5cb9712ce4ac0984116ef450a", bytes: 8019314 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_009_fix.txt, sha256: "485183d75aff4ae39ae08b7099c088e275ac8103ee1e704f5ab48c339638058e", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_010_data.csv, sha256: "5a8a55453da32e2fa1d28c7dc2ae8aa496f56a6b438751d6a0902c8ceca5cddd", bytes: 8383348 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_010_fix.txt, sha256: "7c669a01bda3daca4336a0725252d557e24542defeea7fa325c1400d1b9af423", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_011_data.csv, sha256: "9576fb867a23d88dfa4cff7a184f2f4ec4780a7256e92f21eafa5544db935a21", bytes: 8922236 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_011_fix.txt, sha256: "0c9f1c5bce5b0b821b7e875fe61a55df6b16154a35cf5c623fd01cd61c2820d3", bytes: 413 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_012_data.csv, sha256: "26ab07ef569a01b315d4fdf69e9bc86d3506baf426ec7287a2abdf4fb08123d6", bytes: 8960414 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_012_fix.txt, sha256: "8d693622b174cf1657055f8c248379f6548d7d030e7d353d7c46e9b1e7a43b70", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_013_data.csv, sha256: "089ee52d7c9e8cf1bdae938f4dbe59b3a444ba1f7ded67c02728854b7e96d3ed", bytes: 9273788 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_013_fix.txt, sha256: "872b1a36c92c31c06e2584f8ae9fc2ee5bdaaffda13ddf1c89f018a450dde2ca", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_014_data.csv, sha256: "a2127f6e8eff960c78714607892883ceda6ec8fbfe232fd3b29c46dabb0f331c", bytes: 8366071 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_014_fix.txt, sha256: "b1a75e507be9925fcddd4d01d282a5b36e7f3929f8d92ea52cb1fefd0105e4b2", bytes: 426 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_015_data.csv, sha256: "d1ec16b0a1e63db2350a85526889fb942e71a8c3106c6a8aa707d55f1e3d8dee", bytes: 9273780 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_015_fix.txt, sha256: "b7d87a22d1c5feeb0440cc3e500de56d913087a7e527b7883798f868e100cef9", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_016_data.csv, sha256: "36f62e63eacc0fd601b553f19be871753a6ecf585e99f2ff19472c963a4156b8", bytes: 8854350 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_016_fix.txt, sha256: "35b8451d782454c44889bc89c5b902a65c9e89a96adaba8d1a377c99a086f6d4", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_017_data.csv, sha256: "a3375b1bc3bd47614598b5ea944439c0acd22b46f3f5e75ff11e07ee31eefab1", bytes: 5144154 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_017_fix.txt, sha256: "b93f6f34e1026e533f868d577030284c77e5d9c1d49cb84426404efeff4f5db3", bytes: 274 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_018_data.csv, sha256: "bc7719cdebc6ca185f273e4dd7a76b69c26b09d26e73620650188771bd598e35", bytes: 9331382 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_018_fix.txt, sha256: "1a8a47164d113d5242239bd4e40874d687cfc1bc3ddabec11fc5a6c6bde0b5de", bytes: 371 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_019_data.csv, sha256: "455e0f7309d3a217b5b28a00905d61ed9e59a61d92017c887863e94e26f9802e", bytes: 8004386 }
+  - { path: mimic_perform_af_csv/mimic_perform_af_019_fix.txt, sha256: "7bd5e2634c40da0c7d9fdfd3963ffea7203bee8d7de332faa814641bf4a1ac82", bytes: 371 }
+  - { path: mimic_perform_non_af_csv/LICENSE, sha256: "755d29e7d9ef63a82a2469c299a4bfed9281cf4405932c41bb222e580d60999d", bytes: 1763 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_001_data.csv, sha256: "3eab5697f30ea9352e190960816423abb67447b874b571d040a1cab4c916d80a", bytes: 8216703 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_001_fix.txt, sha256: "d5c260632c14da58d763373f49b92506be931a451d679e7d3431a91473e51424", bytes: 389 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_002_data.csv, sha256: "3a29f804624aa2637954aa96cf02809971fa874c69e8d06387a238b46cb0ae24", bytes: 8984762 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_002_fix.txt, sha256: "3197c60403712728fb08fe93d50a2b965036d5e3ce254957f964cd04ae94aa35", bytes: 375 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_003_data.csv, sha256: "399d3d2140f56beaffa9a698e25505dd2723ef3b579a69cdb56afb71085d2ec6", bytes: 9393176 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_003_fix.txt, sha256: "070183ecd7657f254f9f67d7fb4847429c5ff736df25e03f686c9c01539e97ca", bytes: 375 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_004_data.csv, sha256: "25d35e199f0a290f1406939d8a96a9d2a2e9fcee44e0f999557f0e52216a2c8d", bytes: 9135964 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_004_fix.txt, sha256: "7e490608fb33173e65990cea854a4ed7f739d4a63e859fda0c18e7c3a13f6238", bytes: 375 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_005_data.csv, sha256: "52bbd70c477a4981ae2ddd11374d262d7cae50db0aa3926613e1a83486b56eef", bytes: 8017735 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_005_fix.txt, sha256: "0627da0860a5c7302d61465d4b128542ae67885ebca2be407bda6f2b93e1a72e", bytes: 417 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_006_data.csv, sha256: "cb97fb0f47b10e215448c1865cded9f07dd1f4bcf5dad9c61f88b28d6d7e47e0", bytes: 8054831 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_006_fix.txt, sha256: "72e6b03a212156776eb9a53199ca461ef391a930a943abbac50f048014959048", bytes: 403 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_007_data.csv, sha256: "a838d7904e610d130c7888f2e3996ba55324109a6958801f79df118b42e95162", bytes: 7796712 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_007_fix.txt, sha256: "27e083bdf4f39eadd2503941eaf1f95f0bef21b0c5fdd7abbb5f221471a6c5a6", bytes: 375 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_008_data.csv, sha256: "ef49478dbd7d7befb941cf986d41cb65baaf6bb7e1f2502b57d7227b7c633214", bytes: 5139379 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_008_fix.txt, sha256: "93fd0c6d3910f29dc8e719ea277a9ce47809313fe49146bab581b093bd657b23", bytes: 278 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_009_data.csv, sha256: "3d0a17c7279696503f2c30cebfcc1457a64a69fa64674cdfdee637852f0d310b", bytes: 9116612 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_009_fix.txt, sha256: "0fd3213966bf55b5447750c3ca9d3b7513a88c1b0faefcd2d09a3339cceca6af", bytes: 375 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_010_data.csv, sha256: "0dcc7ffbcceee3c52455513d2498e4b760a6639ae3ac79e65cc05b21838799c1", bytes: 8179014 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_010_fix.txt, sha256: "cf7d84ffba7f5941ad487e3d87636f17eac8bbb5ed5067a1344ea7f2af23ca47", bytes: 375 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_011_data.csv, sha256: "c004bdcd5fcdb1bfb7d330f334b5fa6dd8f62df3b2acfa478eab5dcb0d6333ea", bytes: 5139198 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_011_fix.txt, sha256: "cde2d935d84f50d9acb12766ec3b822e5f70ed1d43d5c46ca7fe8197ee5dabf3", bytes: 278 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_012_data.csv, sha256: "9102364aad7a09f5c6db16b65174fcb434574770c9cd4f71f3fec9784a31e959", bytes: 5102268 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_012_fix.txt, sha256: "edd8456abb417fb859ec0719dd13ab399da5c2b062474709492964326e844108", bytes: 278 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_013_data.csv, sha256: "71ce593b9a66ad9ec9e1a94e2013323e48b79e44754c642f7e1fcb15a6f44ee3", bytes: 6785346 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_013_fix.txt, sha256: "0bbd1fd24eac4058c368aac64b285acd75fec067a8d6d230648bbacc171bad8f", bytes: 375 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_014_data.csv, sha256: "88cfd4fd9d7b1531aae8688044197b4d21020b364f31935588ce903d7d7fcd12", bytes: 7963800 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_014_fix.txt, sha256: "df2dfb96c410c75ff34bc720f4f11947eec9d282488a3bb836f558806a33b21f", bytes: 375 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_015_data.csv, sha256: "3951979e22a186ed1cfd077dbfcff14164d65d446f5ea35a0145337f1c8c457f", bytes: 5131267 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_015_fix.txt, sha256: "98afb664fc93f48181cb88b217e73f2ab9831015edc252924ca2ac25779501a1", bytes: 292 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_016_data.csv, sha256: "41d986602176237bd673ad95d05da1fed67763b4d623129ca97312df590ba6ba", bytes: 9179097 }
+  - { path: mimic_perform_non_af_csv/mimic_perform_non_af_016_fix.txt, sha256: "e36d481614561052af1e964c0ac045c2400c26d0cfafeec9908426d5f409e880", bytes: 375 }

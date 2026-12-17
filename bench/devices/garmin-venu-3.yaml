@@ -1,0 +1,17 @@
+id: garmin-venu-3
+title: Garmin Venu 3
+maker: Garmin
+wearable: garmin
+about: The Venu 3 is a Garmin smartwatch, worn on the wrist, that works out heart rate from its light sensor. Its own heart rate, one reading a minute through people's own exercise sessions over about two months, is scored here against a Polar H10 chest strap worn at the same time.
+outputs:
+  - task: heart-rate-activity
+    dataset: larcher-2026
+    source: "The associated_device_records of each session file in the Zenodo record's raw_sessions_final.zip where associated_device_name is GarminFile: the watch's own heart rate with its time, beside the Polar strap's."
+    made_by: "The record's README calls it the Garmin's heart rate, sampled less often than once a second; the authors exported it from Garmin's own service and publish it under CC BY 4.0. Garmin's developer terms bind those who use its API, and selftrials signed none: the rows are read from the authors' published archive."
+    how: "Each watch reading inside a session is paired with the strap's reading stamped at the same second, on every person the watch has a reading for; a reading with no strap reading at that second, or a strap reading of 0, is left out and counted. Every Garmin reading is stamped on a whole minute; set against the strap's mean over the minute before its stamp instead, its error is 7.1 beats per minute rather than 8.6, so a reading may stand for the minute before it."
+  - task: training-load-activity
+    dataset: larcher-2026
+    source: "The associated_device_records of each session file in the Zenodo record's raw_sessions_final.zip where associated_device_name is GarminFile."
+    made_by: "The record's README calls it the Garmin's heart rate, sampled less often than once a second; the authors exported it from Garmin's own service and publish it under CC BY 4.0. selftrials signed no Garmin API terms: the rows are read from the authors' published archive."
+    how: "Banister's TRIMP by the task's fixed rule on the watch's own heart rate: each whole minute of the session the mean of the readings stamped in it, a minute without one taking the minute before's; a session is answered only where its readings fall in half its minutes or more. The watch gives one reading a minute, stamped on the minute, so each minute's value is that one reading."
+measured: []

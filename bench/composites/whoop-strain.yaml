@@ -1,0 +1,104 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: whoop-strain
+maker: WHOOP
+name: Strain
+family: load
+type: strain.whoop
+open: false
+code: null
+licence: null
+scale: >-
+  0 to 21 on a curve that gets harder to climb near the top: light 0 to 9, moderate 10 to 13, high 14 to 17 and all out
+  18 to 21
+about: How much cardiovascular and muscular load your body took on, for the whole day or for one workout.
+checked: 2026-12-16
+terms: "Built from WHOOP's public pages only. Nothing here comes from WHOOP's API or from a WHOOP strap, and WHOOP's own scores are never fitted or imitated."
+transparency:
+  formula:
+    state: partly
+    says: >-
+      A WHOOP patent turns heart rate into a share of your heart rate reserve, weights it, adds it up over the day and
+      stretches the total onto 0 to 21 with an arctangent curve. The weights, the curve's constants and the muscular part
+      are not published.
+    sources: [whoop-patent, whoop-strain]
+  inputs:
+    state: published
+    says: >-
+      Heart rate against your own resting and maximum, plus muscular load from strength work, estimated from the
+      activity and its length or from exercises you link or log.
+    sources: [whoop-strain, whoop-muscular-load, whoop-patent]
+  weights:
+    state: not-published
+    says: >-
+      WHOOP doesn't say how cardiovascular and muscular load are combined, and the patent gives no numbers for its heart
+      rate weighting.
+    checked: 2026-12-16
+    sources: [whoop-strain, whoop-patent, doherty-2025]
+  baseline:
+    state: partly
+    says: >-
+      Strain is worked out from your own heart rate range and fitness, so the same workout scores lower as you get
+      fitter. The period those personal values come from is not stated.
+    sources: [whoop-strain, whoop-patent]
+  version:
+    state: partly
+    says: >-
+      No version number or changelog. WHOOP's 2026 pages say Strain now adds muscular load on its own for strength
+      workouts, which raised Strain for the same sessions.
+    sources: [whoop-strain, whoop-muscular-load]
+  validation:
+    state: published
+    says: >-
+      Two small independent studies found Strain went with how hard athletes rated their sessions: weakly across 11
+      college athletes (r = 0.29), and in one swimmer over 169 sessions.
+    by: independent
+    paid_by: Neither study had outside funding
+    sources: [frey-2026, petrov-2026]
+inputs:
+  - name: Heart rate through the day and in workouts
+    type: hr
+    task: heart-rate-activity
+    sources: [whoop-strain, whoop-patent, whoop-api]
+  - name: Resting heart rate (for heart rate reserve)
+    type: hr.resting
+    task: resting-hr-night
+    sources: [whoop-patent]
+  - name: Maximum heart rate (for heart rate reserve)
+    task: null
+    sources: [whoop-patent, whoop-strain]
+  - name: Muscular load (from the activity and its length, linked exercises, or logged sets, reps and weights)
+    task: null
+    sources: [whoop-strain, whoop-muscular-load]
+  - name: Body mass (for muscular load)
+    type: weight
+    task: null
+    sources: [whoop-muscular-load]
+sources:
+  whoop-strain:
+    title: "WHOOP: Strain explained"
+    url: https://www.whoop.com/us/en/thelocker/how-does-whoop-strain-work-101/
+    year: 2026
+  whoop-muscular-load:
+    title: "WHOOP: How WHOOP measures muscular load"
+    url: https://www.whoop.com/us/en/thelocker/how-whoop-measures-muscular-load/
+    year: 2026
+  whoop-patent:
+    title: "WHOOP patent US20240021287A1: intensity and recovery scores from heart rate"
+    url: https://patents.google.com/patent/US20240021287A1/en
+    year: 2024
+  whoop-api:
+    title: "WHOOP developer API reference: score field definitions"
+    url: https://api.prod.whoop.com/developer/doc/openapi.json
+  frey-2026:
+    title: "Frey and others: WHOOP Strain against rated effort in women's college athletes"
+    url: https://doi.org/10.3389/fspor.2026.1849511
+    year: 2026
+  petrov-2026:
+    title: "Petrov and others: WHOOP Activity Strain against rated effort in one elite junior swimmer"
+    url: https://doi.org/10.3390/jfmk11030369
+    year: 2026
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

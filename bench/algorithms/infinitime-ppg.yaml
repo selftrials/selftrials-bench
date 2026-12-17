@@ -1,0 +1,26 @@
+id: infinitime-ppg
+title: InfiniTime heart rate (PineTime watch firmware)
+about: "The heart-rate algorithm that runs on the PineTime, the open-source watch, in its InfiniTime firmware (Ppg.cpp). It reads the HRS3300 light sensor ten times a second and, every half second, looks at the last 6.4 seconds: the signal is detrended, differenced and band-passed, its spectrum is taken and averaged with the last two, and the heart rate is the one clear peak between 30 and 240 beats a minute that stands well above the rest of the spectrum. Readings are averaged over the last ten seconds, and a noisy spectrum gives no reading. It has no use for the accelerometer."
+repo: https://github.com/InfiniTimeOrg/InfiniTime
+commit: "840348c7541c78adbc996c905528debaf5d46669"
+version: "1.16.1, then main to 2026-11-24"
+licence: GPL-3.0
+measures:
+  heart-rate: {call: "adapter:METHODS[infinitime]", form: simple}
+entry: py/bench/adapters/ppg_hr.py
+install: archive
+build:
+  - python -c 'import urllib.request as u; u.urlretrieve("https://github.com/kosme/arduinoFFT/archive/419d7b044e56b87de8efbcf76f09c04759628fb4.tar.gz", "fft.tgz")'
+  - echo '752d601bc2b3af66e676edd55536fadc7f6eee4ee73c7f5737c2ab4d96f952eb  fft.tgz' | sha256sum -c
+  - mkdir -p src/libs/arduinoFFT stub && tar -xzf fft.tgz -C src/libs/arduinoFFT --strip-components=1 && touch stub/nrf_log.h
+  - echo 'extern "C" int infinitime_ppg(const unsigned short* hrs, int n, int* out) { Pinetime::Controllers::Ppg ppg; ppg.Reset(true); for (int i = 0; i < n; i++) { int ambient = ppg.Preprocess(hrs[i], 0); int bpm = ppg.HeartRate(); if (ambient > 0) { ppg.Reset(true); bpm = 0; } if (bpm == -1) { ppg.Reset(false); bpm = 0; } else if (bpm == -2) { bpm = 0; } out[i] = bpm; } return n; }' > shim.cpp
+  - g++ -std=c++17 -O2 -shared -fPIC -static-libstdc++ -static-libgcc -Isrc -Istub -include src/components/heartrate/Ppg.h -o infinitime_ppg.so src/components/heartrate/Ppg.cpp shim.cpp
+keep: [infinitime_ppg.so]
+counts: "No counts. InfiniTime's src/components/heartrate/Ppg.cpp is compiled unchanged into a shared library with arduinoFFT, the FFT library the firmware pins as a submodule (kosme/arduinoFFT at 419d7b04, GPL-3.0, fetched and checked against its SHA-256), and an empty nrf_log.h in place of the Nordic SDK's logging header, which Ppg.cpp includes and does not call. A one-line shim, written in the build, feeds it as src/heartratetask/HeartRateTask.cpp does while the watch is measuring: Reset(true) at the start, then each sample goes to Preprocess() and HeartRate() is asked at once; -1 calls Reset(false) and, like -2, shows no reading. The PineTime samples its HRS3300 every 100 ms (Ppg::deltaTms), so the view's light is brought to 10 a second, each new sample the mean of the samples in its tenth of a second, as the sensor's own ADC integrates over its conversion. The HRS3300's counts have no counterpart in the views, and Ppg refuses a spectrum whose DC level after filtering reaches a fixed 0.5, so the size of the signal matters: each recording's light is set about the middle of the sensor's 16-bit range and scaled so its median change from one sample to the next is 5 counts, a pulse about 10 counts high. That figure was fixed before any score was seen, as the middle (on a log scale) of the 1 to 100 counts within which Ppg answers a clean synthetic pulse at 72 beats a minute; at 1,000 counts it answers nothing. There is no ambient light reading in the views, so Preprocess() is given 0 for it and the firmware's ambient light reset never fires. Each reading above zero is stamped at the end of its tenth of a second, and each 8-second window takes the mean of the readings inside it. A window with none takes the nearest earlier window's heart rate, and the run's log counts them. The light is read as the view gives it, and the spectrum does not depend on which way the pulse points. Scored here on 16 December 2026: mean error 7.0 to 8.0 beats a minute on PPG-DaLiA, GalaxyPPG and PTT PPG and 7.2 on the AAUWSS nights, but 23.4 on HealthRing's ring, where every light method here does worst."
+env:
+  python: "3.12"
+  apt: [g++]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing: its thresholds are fixed rules, set by the firmware's contributors on their own wrists"]
+reported: []

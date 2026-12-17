@@ -1,0 +1,29 @@
+id: heartpy-ppg
+title: HeartPy peak detection, each window read alone
+about: "HeartPy's process() with its defaults on each 8-second window of wrist PPG: a moving-average threshold finds the pulse peaks, peaks that make an implausible rhythm are rejected, and the heart rate is the mean interval between the peaks it keeps. It was made for PPG at rest and has no use for the accelerometer. The bench runs HeartPy exactly at its published defaults, with nothing filtered first, which is why it fails on some light signals."
+repo: https://github.com/paulvangentcom/heartrate_analysis_python
+commit: "ef48d23b73d216cf81c558ad427cd938a5d2f319"
+version: "1.2.8"
+licence: MIT
+measures:
+  heart-rate: {call: "adapter:METHODS[heartpy]", form: simple}
+  training-load: {call: "adapter:LOAD[heartpy]", form: view}
+entry: py/bench/adapters/ppg_hr.py
+counts: "No counts. Each 8-second window of the wrist PPG, the E4's at 64 a second on PPG-DaLiA and the Galaxy Watch 5's at 25 on GalaxyPPG, is handed to hp.process(window, rate) at that rate with every other setting at its default; nothing is filtered first. HeartPy is made to read segments, so it reads each window alone rather than the whole recording. A window HeartPy rejects as a bad signal takes the nearest earlier window's heart rate (windows before its first answer take that first answer), and the run's log counts them. On the overnight task each window is a minute: HeartPy reads that minute alone. On training-load-activity the same heart rate, in 8-second windows one every 2 seconds across each whole session, feeds the task's fixed TRIMP rule: each whole minute takes the mean of the windows that start in it, where half of them have a heart rate, a minute without one takes the minute before's, and a session is answered only where half its minutes have one."
+env:
+  python: "3.12"
+  packages:
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "scipy==1.18.1"
+    - "tzdata==2026.6"
+trained_on: ["nothing: its thresholds are fixed rules, set by the author on his own recordings"]
+reported: []

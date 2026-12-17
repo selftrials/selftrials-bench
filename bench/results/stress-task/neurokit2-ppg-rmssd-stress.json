@@ -1,0 +1,151 @@
+{
+  "task": "stress-task",
+  "algorithm": {
+    "id": "neurokit2-ppg-rmssd-stress",
+    "repo": "https://github.com/neuropsychology/NeuroKit",
+    "commit": "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T10:13:04Z",
+  "seconds": 61,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:52e2315c034c23c553bdd616d6e97a8b6b3f781da69a758d69e51b8e3e40ae83"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "hongn-2025",
+      "digest": "sha256:cbda069654afb1c61b53162f702e5cd043d454dfd667a97724f748862e5101bb",
+      "people": 35,
+      "total": 36,
+      "missed": [
+        {
+          "person": "f07",
+          "reason": "0.96 hours of recording: the recording holds no ppg from this device"
+        }
+      ],
+      "units": 262,
+      "metrics": {
+        "task-auroc": {
+          "value": 0.4055,
+          "low": 0.3164,
+          "high": 0.4967
+        },
+        "rating-spearman": {
+          "value": -0.0086,
+          "low": -0.1447,
+          "high": 0.1235
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "cogwear-2023",
+      "device": "empatica-e4",
+      "digest": "sha256:7d6dc2096158cdc990b89a3a90add1bb8b8b19e095d08eb77b98c58dd64e7353",
+      "people": 23,
+      "total": 23,
+      "missed": [],
+      "units": 46,
+      "metrics": {
+        "task-auroc": {
+          "value": 0.2609,
+          "low": 0.087,
+          "high": 0.4348
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "devices": {
+          "empatica-e4": {
+            "device": "empatica-e4",
+            "people": 23,
+            "total": 23,
+            "missed": [],
+            "metrics": {
+              "task-auroc": {
+                "value": 0.2609,
+                "low": 0.087,
+                "high": 0.4348
+              },
+              "answered": {
+                "value": 1.0,
+                "low": 1.0,
+                "high": 1.0
+              }
+            }
+          },
+          "samsung-galaxy-watch-4": {
+            "device": "samsung-galaxy-watch-4",
+            "people": 19,
+            "total": 23,
+            "missed": [
+              {
+                "person": "1",
+                "reason": "no samsung-galaxy-watch-4 in the recording"
+              },
+              {
+                "person": "3",
+                "reason": "no samsung-galaxy-watch-4 in the recording"
+              },
+              {
+                "person": "5",
+                "reason": "no samsung-galaxy-watch-4 in the recording"
+              },
+              {
+                "person": "7",
+                "reason": "no samsung-galaxy-watch-4 in the recording"
+              }
+            ],
+            "metrics": {
+              "task-auroc": {
+                "value": 0.375,
+                "low": 0.0,
+                "high": 0.75
+              },
+              "answered": {
+                "value": 0.6316,
+                "low": 0.4737,
+                "high": 0.7895
+              }
+            }
+          },
+          "paired": {
+            "of": "samsung-galaxy-watch-4 - empatica-e4",
+            "people": 19,
+            "metrics": {
+              "task-auroc": {
+                "value": 0.0592,
+                "low": -0.3158,
+                "high": 0.4868
+              },
+              "answered": {
+                "value": -0.3684,
+                "low": -0.5263,
+                "high": -0.2105
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+id: carrier-2025
+title: Carrier 2025, Garmin fēnix 6 VO2max against a lab test
+url: https://doi.org/10.7910/DVN/43AX9B
+doi: 10.7910/DVN/43AX9B
+licence: { name: CC0 1.0 Universal, url: https://creativecommons.org/publicdomain/zero/1.0/ }
+access: open
+cite: "Navalta J. Data for: Validation of Aerobic Capacity (VO2max) and Pulse Oximetry in Wearable Technology. Harvard Dataverse, V1, 2024. https://doi.org/10.7910/DVN/43AX9B. Paper: Carrier B, Marten Chaves S, Navalta JW. Sensors 2025;25(1):275. https://doi.org/10.3390/s25010275"
+version: "Dataverse version 1.0 (2024-12-30)"
+download: https://dataverse.harvard.edu/api/access/datafile/
+digest: "sha256:0d9ad75b9bb8fa8ea31474a3c112c1d14a8b1137a83b144b2b44c09f243a7c35"
+files:
+  - { path: "Sensors VO2max+Pulse Ox Data.xlsx", url: "https://dataverse.harvard.edu/api/access/datafile/10799216", sha256: "c562a3047eb58f8594ef41fcb7f7a369f3068fcbc98b584a98c1c60eee9a3ea6", bytes: 12149 }
+members:
+  - { path: "[Content_Types].xml", sha256: "22af0f790be579e922705f9bed071ec084a2757acc7f2ac75a16b36a3fd77c4c", bytes: 1304 }
+  - { path: "_rels/.rels", sha256: "73e5a29f48d5ab979eeda062493bc7e679265c1344ef936978b8becec5549497", bytes: 588 }
+  - { path: "xl/workbook.xml", sha256: "1a96a9716369a55bc0472a584d45689cd278cfb806307de89a0eb5f712588857", bytes: 2514 }
+  - { path: "xl/_rels/workbook.xml.rels", sha256: "15e353ac27ab7362603f4a0d0754a97885e8e2ce523615a3cd59b458ddcd60e9", bytes: 839 }
+  - { path: "xl/worksheets/sheet1.xml", sha256: "75bec0bc5ceb01e884e2e9b8447cbfe4d2c8fe556939619d13e2b65bfe749a3e", bytes: 7759 }
+  - { path: "xl/worksheets/sheet2.xml", sha256: "8b906c3bc48a1eaa4ff43bdc741395307f72adf566064c73c613d137bb981fd0", bytes: 8481 }
+  - { path: "xl/theme/theme1.xml", sha256: "0c8f48efbaa9f9470fd12aea56b8b7f992d43343c84808b46a0d1738ca46c7ab", bytes: 8721 }
+  - { path: "xl/styles.xml", sha256: "fa9442a5b94ca78cd72a0583f5ad9cf41797067bef77efc5de6587f1f7c17bc4", bytes: 1861 }
+  - { path: "xl/sharedStrings.xml", sha256: "92cad60b29b969e18f8f39e5d6152d49e3efe2af16c71c1544db02059784cfe8", bytes: 835 }
+  - { path: "docProps/core.xml", sha256: "36c9b46be476c8d825ca733719fa04df7c192297c60a27c8ca98c051394ed8c3", bytes: 621 }
+  - { path: "docProps/app.xml", sha256: "bc88241a7604b213a80d7fb529b7fe2255170dd83b631aaada5998e647c4ea52", bytes: 824 }

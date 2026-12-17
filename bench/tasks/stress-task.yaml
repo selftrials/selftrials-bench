@@ -1,0 +1,26 @@
+id: stress-task
+title: Telling a stress task from rest, from the wrist
+about: "Garmin, Fitbit, Samsung and WHOOP sell a stress level worked out on the wrist from heart rate, its variability or skin sweat (EDA). No stress level has a true value to check against, so here a method's stress answer for each phase of a lab protocol is checked by what it ranks within each person: does it put the stress tasks (mental arithmetic, arguing, counting backwards, a Stroop test) above the rests, and does it rise and fall with the person's own spoken ratings?"
+takes: [eda, ppg]
+gives: stress
+measure: stress
+condition: lab-test
+unit: one phase of the protocol, a stress task or a rest
+status: "Provisional: two small lab sets of 36 and 23 young adults, tasks of 30 seconds to 4 minutes; a lab stressor is not a stressful day."
+metric: { id: task-auroc, name: "Task told from rest (AUROC)", better: higher, about: "For each person, the chance that a stress task's answer is above a rest's, over every pair of one task and one rest (ties count half), then the mean over people. 0.5 is a coin toss and 1 puts every task above every rest. A person needs at least one task and one rest answered." }
+also:
+  - { id: rating-spearman, name: "Follows the person's own ratings", better: higher, about: "For each person, the rank correlation (Spearman) between the method's answers and the stress the person rated for each phase, then the mean over people. A person needs three rated phases answered, and ratings that are not all the same." }
+  - { id: answered, name: Share of phases answered, better: higher, about: "The share of scored phases the method gave an answer for. A phase it leaves out counts in neither figure above." }
+note: "There is no stress level to check against, so nothing here is an error in units: the reference is only which phase was a stress task and which a rest, as the protocol laid them out, and the stress the person said they felt. A method answers one number for each phase, higher for more stress, on any scale; only its order within one person counts, so a method's scale and each person's own level (a sweaty or a calm person) do not matter. A method trained to tell stress from rest has to have been trained on other people. The figures are means over people, with 95% intervals from resampling people. A phase's length is not the same for tasks and rests, so a method should answer per minute or per beat, not in totals."
+datasets:
+  - id: hongn-2025
+    people: 36
+    at: given
+    reference: "The phases of Hongn and colleagues' stress protocol, marked by button presses on the band: a 3-minute baseline and two rests against the Trier Mental Challenge Test (sums against the clock, aloud, with an annoying sound), 30 seconds each of arguing one's own opinion, arguing the opposite and counting back from 1022 in 13s, and, in the first 18 people, a Stroop test. Each phase's stress rating, 0 to 10, spoken aloud."
+    split: { kind: all, note: "Every person is scored; nothing here is trained by the bench. 36 adults aged 18 to 31 in Buenos Aires, with an Empatica E4 on the non-dominant wrist: 18 men in a lab (S01 to S18) and, months later, 17 women and a man at home with longer rests and a relaxing video (f01 to f18). f07 kept the band's cover on, so a method that reads the pulse has nothing for her; f14's baseline is in a file with no presses, so her rests are the two later ones." }
+  - id: cogwear-2023
+    people: 23
+    at: given
+    devices: [empatica-e4, samsung-galaxy-watch-4]
+    reference: "The two phases of CogWear's visit, each in its own files: a Stroop test (name the ink's colour, not the word, with four keys) as the task, and about 3 minutes of sitting still as rest. A Stroop test is a cognitive load more than a stress. No stress was rated."
+    split: { kind: all, note: "Every person is scored; nothing here is trained by the bench. 23 young adults in Warsaw: 11 in a pilot and 12 on the first of two visits two weeks apart (person 20's baseline repeats its Stroop files, so it is left out). With one task and one rest each, a person's AUROC is 1, 0.5 or 0, so the figure is the share of people whose task scored above their rest. The Stroop test came first and the baseline a minute or two after it. Ranked on the Empatica E4 (light, skin conductance and temperature); the Samsung Galaxy Watch4's raw green light is set beside it for methods that read the pulse. Pilot 3 wore no watch, and some pilot watch files have long gaps." }

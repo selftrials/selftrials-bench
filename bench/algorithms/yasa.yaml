@@ -1,0 +1,57 @@
+id: yasa
+title: YASA sleep staging on one forehead EEG channel
+about: "YASA (Vallat and Walker, eLife 2021) works out time and frequency features of one EEG channel over each 30-second stretch and the minutes around it, and a gradient-boosted tree model (LightGBM) calls each stretch wake, N1, N2, N3 or REM. Its shipped model was trained on 3,163 nights of central EEG (C4 or C3 against the opposite mastoid) from seven studies of the National Sleep Research Resource. Here it reads the headband's AF8 channel, referenced to the left mastoid, the nearest the headband has to what it was trained on; it gets no eye or chin channel and no age or sex."
+repo: https://github.com/raphaelvallat/yasa
+commit: "f3308ccd712d1889c67b28cc0e956034713496ae"
+version: "0.8.1"
+licence: BSD-3-Clause
+measures:
+  sleep-stages: {call: "adapter:STAGERS[yasa]", form: view}
+entry: py/bench/adapters/eeg_stages.py
+fits:
+  placement: [head]
+  signals: [eeg]
+counts: "No counts. The view's AF8 EEG at 256 a second becomes an MNE Raw in volts from the start of the scored night, and yasa.SleepStaging(raw, eeg_name='AF8').predict() calls every 30 seconds from there with the shipped EEG-only model (clf_eeg_lgb_0.5.0) and every other setting at its default; YASA resamples to 100 a second and filters on its own. Its five stages are answered as four: N1 and N2 are light, N3 deep."
+env:
+  python: "3.12"
+  runtime_apt: [libgomp1]
+  packages:
+    - "Jinja2==3.1.6"
+    - "MarkupSafe==3.0.4"
+    - "antropy==0.2.3"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "decorator==5.3.2"
+    - "fonttools==4.69.1"
+    - "idna==3.22"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "lazy-loader==0.6"
+    - "lightgbm==4.7.0"
+    - "llvmlite==0.50.0"
+    - "lspopt==1.4.0"
+    - "matplotlib==3.11.2"
+    - "mne==1.13.2"
+    - "narwhals==2.31.0"
+    - "numba==0.68.1"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "platformdirs==4.15.1"
+    - "pooch==1.9.0"
+    - "pyparsing==3.3.4"
+    - "python-dateutil==4.0.0"
+    - "requests==2.34.2"
+    - "scikit-learn==1.10.0"
+    - "scipy==1.18.1"
+    - "seaborn==0.13.2"
+    - "threadpoolctl==3.8.0"
+    - "tqdm==4.70.2"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.1"
+trained_on: ["nsrr", "The shipped model was trained on 3,163 nights from the CCSHS, CFS, CHAT, HomePAP, MESA, MrOS and SHHS studies of the National Sleep Research Resource (Vallat and Walker 2021); none is BOAS."]
+reported: []

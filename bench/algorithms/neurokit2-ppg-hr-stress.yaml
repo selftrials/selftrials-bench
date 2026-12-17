@@ -1,0 +1,46 @@
+id: neurokit2-ppg-hr-stress
+title: NeuroKit2 heart rate from the pulse, read as stress
+about: "NeuroKit2's ppg_process() with its defaults finds each beat in the wrist's light signal (Elgendi's two moving averages) and gives the heart rate between them. A higher heart rate is read as more stress: in a 60-person study, heart rate predicted self-rated stress better than Garmin's own stress score (Stress and Health 2025), so it is the baseline every stress score should have to beat."
+repo: https://github.com/neuropsychology/NeuroKit
+commit: "f49ad489fd291d99b22df5dac3ad13951ab9cdef"
+version: "0.3.0"
+licence: MIT
+measures:
+  stress: {call: "adapter:mean_hr", form: view}
+entry: py/bench/adapters/stress.py
+install: pypi
+fits:
+  signals: [ppg]
+counts: "No counts. The whole recording's light signal (PPG), on its even grid (64 a second from the E4, 25 from the Galaxy Watch4), goes to nk.ppg_process(ppg, sampling_rate=rate) once with every setting at its default, and the answer for a phase is the mean of its PPG_Rate column over the phase, in beats a minute. A phase the light signal does not cover is left unanswered. NeuroKit2 is installed from its PyPI release 0.3.0."
+env:
+  python: "3.12"
+  packages:
+    - "PyWavelets==1.10.0"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "idna==3.21"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.30.0"
+    - "neurokit2==0.3.0"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "requests==2.34.2"
+    - "scikit-learn==1.9.1"
+    - "scipy==1.18.1"
+    - "setuptools==81.0.0"
+    - "threadpoolctl==3.8.0"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.0"
+unanswered: "Hongn's f07 wore the band with its cover on, so the light signal is left out of that recording and the method has nothing to read."
+trained_on: ["nothing: its thresholds are fixed rules from Elgendi and colleagues, 2013"]
+reported: []

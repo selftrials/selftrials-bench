@@ -1,0 +1,56 @@
+{
+  "task": "heart-rate-night",
+  "algorithm": {
+    "id": "beliefppg",
+    "repo": "https://github.com/eth-siplab/BeliefPPG",
+    "commit": "751cf56f30244d715fdda424cd94f91817beac44"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T02:04:55Z",
+  "seconds": 354,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:331929c1dc83989ccdfbe16a0a927199402b1ecf2cc7de275ef4e98b2b650a43"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 4525,
+      "metrics": {
+        "mae-bpm": {
+          "value": 1.6296,
+          "low": 1.2286,
+          "high": 2.1188
+        },
+        "within-5-bpm": {
+          "value": 0.9823,
+          "low": 0.9634,
+          "high": 0.9972
+        },
+        "within-10-bpm": {
+          "value": 0.9867,
+          "low": 0.9711,
+          "high": 0.9993
+        },
+        "bias-bpm": {
+          "value": 1.5853,
+          "low": 1.1846,
+          "high": 2.0738
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

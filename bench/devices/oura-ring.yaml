@@ -1,0 +1,77 @@
+id: oura-ring
+title: Oura Ring
+maker: Oura
+wearable: oura-ring
+about: "A smart ring worn on a finger that calls sleep and wake from movement, pulse and temperature. Oura publishes no open dataset with the ring's own answers, so it appears here only through figures from published validation studies, each with who was measured and who paid."
+outputs: []
+measured:
+  - task: sleep-wake-night
+    placement: finger
+    condition: night
+    model: Oura Ring Generation 2
+    people: 53
+    who: "Healthy, physically active young adults (26 women, 27 men, mean age 25)."
+    reference: "Polysomnography in a sleep laboratory, one 9-hour night in bed, scored in 30-second stretches."
+    obtained: "Exported from the Oura app on iOS as 5-minute stages, each split into ten 30-second stretches."
+    cite: "Miller DJ, Sargent C, Roach GD. Sensors 2022;22(16):6317."
+    url: https://doi.org/10.3390/s22166317
+    funded_by: "The Australian Institute of Sport."
+    maker_ties: "None declared with Oura; three authors belong to a research group that receives funding and equipment from WHOOP, a competing maker."
+    figures:
+      - { metric: cohen-kappa, value: 0.51 }
+      - { metric: accuracy, value: 0.89 }
+      - { metric: sleep-found, value: 0.94 }
+      - { metric: wake-found, value: 0.57 }
+    note: "Calls come in 5-minute blocks. For each person the device's clock was shifted by up to 2.5 minutes either way to the offset that agreed best with the sleep lab."
+  - task: sleep-wake-night
+    placement: finger
+    condition: night
+    model: Oura Ring Gen3
+    people: 35
+    who: "Healthy adults aged 20 to 50 with no sleep disorder."
+    reference: "Polysomnography during one inpatient night, scored in 30-second stretches."
+    obtained: "30-second stages supplied by Oura."
+    cite: "Robbins R, Weaver MD, Sullivan JP, et al. Sensors 2024;24(20):6532."
+    url: https://doi.org/10.3390/s24206532
+    funded_by: "Oura Ring Inc., with the clinical-research centre supported by Harvard Catalyst (NIH award UL1 TR002541) and Brigham and Women's Hospital."
+    maker_ties: "Oura paid for the study and supplied the ring's data, and the first author sits on Oura's medical advisory board and reports consulting fees from Oura."
+    figures:
+      - { metric: cohen-kappa, value: 0.60 }
+      - { metric: accuracy, value: 0.92 }
+      - { metric: sleep-found, value: 0.95 }
+      - { metric: wake-found, value: 0.686 }
+    note: "Sleep found and wake found are each person's own share, averaged over people; wake found is read from the four-stage table. Stretches the ring did not record were counted as wake."
+  - task: sleep-wake-night
+    placement: finger
+    condition: night
+    model: Oura Ring Gen. 3
+    people: 31
+    who: "Sleep-clinic patients aged 23 to 74 (mean 54), most with diagnosed sleep disorders such as sleep apnoea or insomnia; mean body mass index 33."
+    reference: "Diagnostic polysomnography in a hospital sleep laboratory on the first night, scored in 30-second stretches."
+    obtained: "Oura's 5-minute stages, each split into ten 30-second stretches."
+    cite: "Herberger S, Aurnhammer C, Bauerfeind S, et al. Sci Rep 2025;15:9461."
+    url: https://doi.org/10.1038/s41598-025-93774-z
+    funded_by: "No specific funding; carried out by the university sleep-laboratory team."
+    maker_ties: "None declared."
+    figures:
+      - { metric: cohen-kappa, value: 0.43 }
+      - { metric: accuracy, value: 0.8503 }
+      - { metric: sleep-found, value: 0.9278 }
+      - { metric: wake-found, value: 0.4619 }
+    note: "Clinic patients, not healthy sleepers. Accuracy, sleep found and wake found are the average of each person's share. Of 45 patients, 14 Oura recordings were lost."
+  - task: sleep-wake-night
+    placement: finger
+    condition: night
+    model: Oura ring (first version)
+    people: 41
+    who: "Healthy adolescents and young adults aged 14 to 22."
+    reference: "Polysomnography in a sleep laboratory, one night, scored in 30-second stretches."
+    obtained: "30-second stages supplied by Oura, because the app shows only nightly totals."
+    cite: "de Zambotti M, Rosas L, Colrain IM, Baker FC. Behav Sleep Med 2019;17(2):124-136."
+    url: https://doi.org/10.1080/15402002.2017.1300587
+    funded_by: "The US National Consortium on Alcohol and NeuroDevelopment in Adolescence, NIH grant AA021696."
+    maker_ties: "No conflict statement in the paper; Oura supplied the 30-second data and technical details and, the authors say, had no other part in the study."
+    figures:
+      - { metric: sleep-found, value: 0.955 }
+      - { metric: wake-found, value: 0.481 }
+    note: "No kappa or accuracy reported. Both figures are the average of each person's share."

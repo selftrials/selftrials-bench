@@ -1,0 +1,13 @@
+id: lifesnaps-2022
+title: "LifeSnaps: a 4-month multi-modal dataset capturing unobtrusive snapshots of our lives in the wild"
+url: https://zenodo.org/records/7229547
+doi: 10.5281/zenodo.7229547
+licence: { name: Creative Commons Attribution 4.0 International, url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Yfantidou S, Karagianni C, Efstathiou S, Vakali A, Palotti J, Giakatos DP, Marchioro T, Kazlouski A, Ferrari E, Girdzijauskas Š. LifeSnaps (version 4). Zenodo, 2022. https://doi.org/10.5281/zenodo.7229547. Described in Yfantidou S and others. LifeSnaps, a 4-month multi-modal dataset capturing unobtrusive snapshots of our lives in the wild. Scientific Data 9, 663 (2022). https://doi.org/10.1038/s41597-022-01764-x"
+version: "Zenodo record 7229547, version 4"
+download: https://zenodo.org/records/7229547/files/
+digest: "sha256:7f92dfe70fe50bfd7ddc597ff32b365b4e0a78ccd92d7dbe9877d6ce1a24d0b0"
+files:
+  - { path: daily_fitbit_sema_df_unprocessed.csv, member: rais_anonymized/csv_rais_anonymized/daily_fitbit_sema_df_unprocessed.csv, url: "https://zenodo.org/records/7229547/files/rais_anonymized.zip?download=1", sha256: "82c84ee495be4b0ff636a8a44271ffb124e2358d9dd52012b529b897f3d54963", bytes: 2066609 }
+  - { path: hourly_fitbit_sema_df_unprocessed.csv, member: rais_anonymized/csv_rais_anonymized/hourly_fitbit_sema_df_unprocessed.csv, url: "https://zenodo.org/records/7229547/files/rais_anonymized.zip?download=1", sha256: "99ecc8e2e0a5d7cfd766de835e97aef62b08d1ff767a73185f2d14fed0aed8fd", bytes: 21137596 }

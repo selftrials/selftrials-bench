@@ -1,0 +1,15 @@
+id: osasud-2022
+title: "OSASUD: overnight monitoring of stroke-unit patients, scored for sleep apnea"
+url: https://doi.org/10.6084/m9.figshare.c.5630890.v1
+doi: 10.6084/m9.figshare.c.5630890.v1
+licence: { name: CC0 1.0 Universal (public domain dedication), url: https://creativecommons.org/publicdomain/zero/1.0/ }
+access: open
+cite: "Bernardini A, Brunello A, Gigli GL, Montanari A, Saccomanno N. OSASUD: A dataset of stroke unit recordings for the detection of Obstructive Sleep Apnea Syndrome. Scientific Data 2022;9:177. https://doi.org/10.1038/s41597-022-01272-y. Data: figshare, https://doi.org/10.6084/m9.figshare.c.5630890.v1"
+version: "figshare version 1 (2022-04-06)"
+download: https://ndownloader.figshare.com/files/
+# The pickle is fetched by the converter, checked against its pin (figshare's MD5 b9ed560f… matched on the first
+# download), read, and removed once all 30 nights are written: 3.3 GB never stays on disk.
+digest: "sha256:7dfaefb34f0156a44c0e6d896d99ec1e2a19c3991d8144a0c23f9627fd93020b"
+files:
+  - { path: dataset_OSAS.pickle, sha256: "dbfac3e44ab7dcc0b05e68657b7dd90b21b8c47e8a23a8378bc10de9b81a343d", bytes: 3280142234, url: "https://ndownloader.figshare.com/files/34135113", after: convert }
+  - { path: preprocess_dataset.ipynb, sha256: "b24e85e8c1691e2f190643ebc74e14bd43c320a5935f840242b16185664c6dae", bytes: 326685, url: "https://ndownloader.figshare.com/files/34135110" }

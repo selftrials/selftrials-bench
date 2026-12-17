@@ -1,0 +1,20 @@
+id: ppg-beats-msptd
+title: ppg-beats MSPTD beats (multi-scale peak and trough detection)
+about: "Bishop and Ercole's multi-scale peak and trough detection (2018), in Peter Charlton's ppg-beats toolbox for MATLAB, run under GNU Octave. In each 6-second window, overlapping by a fifth, the signal is detrended and a sample is a peak when it is higher than its neighbours at every distance up to the scale where local maxima are most common; troughs likewise. Charlton and colleagues' 2022 benchmark of open PPG beat detectors rated it among the best. NeuroKit2's MSPTDfast, also on the bench, is a faster later form of it. It reads PPG alone."
+repo: https://github.com/peterhcharlton/ppg-beats
+commit: "c397be7afc0d8a1601a85cd673718372e40f1f59"
+version: "v.2.3"
+licence: "MIT (msptd_beat_detector.m) and GPL-3.0 (tidy_beats.m)"
+measures:
+  heart-rate: {call: "adapter:METHODS[ppg-beats-msptd]", form: simple}
+entry: py/bench/adapters/ppg_hr.py
+install: archive
+keep: [source/msptd_beat_detector.m, source/tidy_beats.m]
+counts: "No counts. The whole recording's light goes once to msptd_beat_detector(sig, fs) under GNU Octave 7.3 (Debian 12's), at every default, and its peaks are the beats. ppg-beats' usual entry, detect_ppg_beats(), is not used: after the detector it tidies peaks and onsets with islocalmin, a MATLAB function Octave does not have, so it stops; the detector itself and tidy_beats.m, the one helper it calls, run unchanged. MSPTD compares every sample with its neighbours at every scale up to half a window, so its time grows with the square of the rate: under Octave it takes about a twentieth of the recording's length at 64 a second and three times the recording's length at 500, beyond the bench's hour a run. So light faster than 25 a second, the task's lowest rate (GalaxyPPG's, and HealthRing's ring before its authors' grid), is first brought to 25 a second, each new sample the mean of the samples in its 25th of a second; its own code carries such a step, switched off, which brings a signal to 20 a second. Nothing is filtered first, as in the toolbox's own beat detection tutorial. Each 8-second window takes the mean of the beat-to-beat heart rates whose closing beat falls inside it, with no interval left out. A window with none takes the nearest earlier window's heart rate, and the run's log counts them. The light is read as the view gives it. Scored here on 16 December 2026: mean error 0.85 beats a minute on the AAUWSS nights, near NeuroKit2's MSPTDfast, but 12.9 to 19.0 in activity on PPG-DaLiA, GalaxyPPG and PTT PPG and 47.7 on HealthRing's ring: with no cleaning, movement breaks its beats."
+env:
+  python: "3.12"
+  runtime_apt: [octave]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing: its rules are fixed"]
+reported: []

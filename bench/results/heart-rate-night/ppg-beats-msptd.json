@@ -1,0 +1,56 @@
+{
+  "task": "heart-rate-night",
+  "algorithm": {
+    "id": "ppg-beats-msptd",
+    "repo": "https://github.com/peterhcharlton/ppg-beats",
+    "commit": "c397be7afc0d8a1601a85cd673718372e40f1f59"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T20:59:35Z",
+  "seconds": 2133,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:61ea56faa0a5773552aff7de8d3a907ceef162e9d8537b31efce9befc4a4dd75"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 4525,
+      "metrics": {
+        "mae-bpm": {
+          "value": 0.8531,
+          "low": 0.3994,
+          "high": 1.4786
+        },
+        "within-5-bpm": {
+          "value": 0.9682,
+          "low": 0.9383,
+          "high": 0.9906
+        },
+        "within-10-bpm": {
+          "value": 0.9819,
+          "low": 0.9575,
+          "high": 0.9973
+        },
+        "bias-bpm": {
+          "value": 0.6575,
+          "low": 0.2576,
+          "high": 1.229
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

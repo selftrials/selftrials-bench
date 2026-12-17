@@ -1,0 +1,104 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: fitbit-stress-management
+maker: Fitbit
+name: Stress Management Score
+family: stress
+type: stress.fitbit
+open: false
+code: null
+licence: null
+scale: >-
+  1 to 100, where higher means fewer physical signs of stress, with no named bands. Since 19 May 2026 the app shows
+  Resilience in its place, as Optimal, Balanced or Low.
+about: How many physical signs of stress your body is showing, worked out once a day after you wake.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: not-published
+    says: >-
+      Fitbit says more than 10 factors fall into three groups (responsiveness, exertion balance and sleep patterns),
+      but not how they make the score.
+    checked: 2026-12-16
+    sources: [fitbit-stress-help, google-body-response-2023]
+  inputs:
+    state: partly
+    says: >-
+      Heart rate, HRV and skin sweat (EDA, on devices with the sensor), steps and exercise, and sleep amount and
+      quality. Fitbit counts more than 10 factors but does not list them all.
+    sources: [fitbit-stress-help, fitbit-stress-study-2020]
+  weights:
+    state: not-published
+    says: >-
+      No share is given for any group. Premium members saw a breakdown in the app, but no rule for combining it is
+      published.
+    checked: 2026-12-16
+    sources: [fitbit-stress-help]
+  baseline:
+    state: not-published
+    says: >-
+      No baseline or window is given; the first score needed one full day and night of wear. Resilience, which
+      replaced it, reads the previous day and the last week.
+    checked: 2026-12-16
+    sources: [fitbit-stress-help, google-health-stress]
+  version:
+    state: partly
+    says: >-
+      No version number or changelog. When the Fitbit app became Google Health on 19 May 2026, Resilience replaced
+      the score and shows Optimal, Balanced or Low instead of a number.
+    sources: [google-health-changes, google-health-stress]
+  validation:
+    state: partly
+    says: >-
+      Fitbit's 2020 study of about 4,000 people said the four-week average score correlated with a stress
+      questionnaire, but gave no numbers and no paper. Google's 2025 preprint (accuracy 0.85) tests Body Response, a
+      separate stress alert, not this daily score.
+    by: maker
+    paid_by: "Not stated; Fitbit's own research team ran it"
+    sources: [fitbit-stress-study-2020, abdel-ghaffar-2025, google-body-response-2023]
+inputs:
+  - name: Heart rate
+    type: hr
+    task: heart-rate-activity
+    sources: [fitbit-stress-help, fitbit-stress-study-2020]
+  - name: HRV
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [fitbit-stress-study-2020]
+  - name: Skin sweat response (EDA), on devices with the sensor
+    type: eda
+    task: null
+    sources: [fitbit-stress-help]
+  - name: Steps and exercise
+    type: steps.total
+    task: steps-walk
+    sources: [fitbit-stress-help]
+  - name: Sleep amount and quality
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [fitbit-stress-help]
+sources:
+  fitbit-stress-help:
+    title: "Fitbit Help: stress management score (copy of 13 May 2026, before the Google Health app)"
+    url: https://web.archive.org/web/20260513152157/https://support.google.com/fitbit/answer/14237928
+    year: 2026
+  google-health-stress:
+    title: "Google Health Help: manage stress and mindfulness, now with Resilience"
+    url: https://support.google.com/fitbit/answer/14237928
+    year: 2026
+  google-health-changes:
+    title: "Google Health Help: changes in the Google Health app"
+    url: https://support.google.com/googlehealth/answer/17068213
+    year: 2026
+  fitbit-stress-study-2020:
+    title: "Fitbit: measuring and managing stress with physical indicators (copy of the 2020 post)"
+    url: https://web.archive.org/web/20220219142825/https://blog.fitbit.com/stress-management-score-data/
+    year: 2020
+  google-body-response-2023:
+    title: "Google: how we trained Fitbit's Body Response feature to detect stress"
+    url: https://blog.google/products/fitbit/how-we-trained-fitbits-body-response-feature-to-detect-stress/
+    year: 2023
+  abdel-ghaffar-2025:
+    title: "Abdel-Ghaffar and others (Google): passive measurement of autonomic arousal in real-world settings"
+    url: https://arxiv.org/abs/2504.21242
+    year: 2025

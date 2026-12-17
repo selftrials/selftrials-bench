@@ -1,0 +1,12 @@
+id: samsung-galaxy-ring
+title: Samsung Galaxy Ring
+maker: Samsung
+wearable: samsung-galaxy-ring
+about: The Galaxy Ring is Samsung's smart ring, worn on a finger, that works out heart rate from its light sensor. Its own heart rate, read off its display at set moments while people sat, breathed low-oxygen air and did deep squats, is scored here against a finger oximeter worn on the other hand at the same time.
+outputs:
+  - task: heart-rate-activity
+    dataset: healthring-study1-2026
+    source: "The samsung_hr column of each person's ring-1 table (<id>_ring1_processed.pkl) in the HealthRing Zenodo record's Study 1/2 archives: the ring's heart rate filed beside the oximeter's 30-second windows."
+    made_by: "The paper says the commercial rings measured heart rate at the midpoint of each activity, with the time recorded, and shows the Galaxy Ring's display; the authors publish the readings under CC BY 4.0. Samsung's terms bind those who use its SDK, and selftrials signed none: the numbers are read from the authors' published archive."
+    how: "Each reading is set against the oximeter's mean over the window or two the authors filed it under, since the moment it was taken is given no more finely; a reading filed under two touching windows counts once. The paper reports a mean error of 9.90 beats per minute for the Galaxy Ring on these readings."
+measured: []

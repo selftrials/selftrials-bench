@@ -1,0 +1,98 @@
+id: newcastle-2015
+title: Newcastle polysomnography and accelerometer data
+url: https://zenodo.org/records/1160410
+doi: 10.5281/zenodo.1160410
+licence: { name: Creative Commons Attribution 4.0 International (CC BY 4.0), url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "van Hees VT, Charman S, Anderson K. Newcastle polysomnography and accelerometer data (version 1.0). Zenodo, 2018. doi:10.5281/zenodo.1160410. Study described in van Hees VT, Sabia S, Anderson KN, et al. A novel, open access method to assess sleep duration using a wrist-worn accelerometer. PLoS One 2015;10(11):e0142533. https://doi.org/10.1371/journal.pone.0142533"
+version: "1.0"
+download: https://zenodo.org/records/1160410/files/
+digest: "sha256:e32e4dc500799f3943bc89be73f3f7208e42352968b99b4fcf935b52b8955c5c"
+files:
+  - { path: dataset_psgnewcastle2015_v1.0.zip, sha256: "7f78b8bacd32058b9d2965dbd8480bb2f3a21fdf5146764295ab46c63cc36d59", bytes: 962798652, url: "https://zenodo.org/api/records/1160410/files/dataset_psgnewcastle2015_v1.0.zip/content" }
+members:
+  - { path: dataset_psgnewcastle2015_v1.0/README.txt, sha256: "fef6e882d1738ad04c54cc3502060e817e655c5dc527b55b9ddfbce394e25610", bytes: 2730 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP01_left wrist_012870_2013-06-12 11-40-37.bin", sha256: "760c24fd0d9693568e0999e665777f763b848f0ab64334cf946c6c24d1ab4318", bytes: 47076953 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP01_right wrist_012855_2013-06-11 12-08-25.bin", sha256: "7cfb5f0d810e8c45f7b0cead306839594b508f635755b8ff8b442f45e7a0681f", bytes: 47076953 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP02_left wrist_012859_2013-06-12 12-05-48.bin", sha256: "ec63dab0e655af28e8a49a72bc6e90783e0ba3c097b3aaa33c25c4134a3a6883", bytes: 47076951 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP02_right wrist_012869_2013-06-12 12-02-20.bin", sha256: "187f5e755ccabaedc9b911f0f628b2d32d0fef7e78832c16c1d0b4ff8dd00f31", bytes: 47076951 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP10_left wrist_012859_2013-11-01 14-03-32.bin", sha256: "4421179aa0053f560b3635e9d6d17c7ca94c0e9d558089e62519a125102ad7ae", bytes: 47076951 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP14_left wrist_012870_2013-12-09 10-53-34.bin", sha256: "5141cc027f65bc0a4bbf2902abe1f85bdaf35444160a86e615bd791750cabc5f", bytes: 47076947 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP14_right wrist_012855_2013-12-09 11-07-22.bin", sha256: "54e6f1e778d056a55da9be9dfb8eddb30fc670c1d3454b997a06b47ccb3ab520", bytes: 47076947 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP17_left wrist_012854_2013-12-09 11-37-24.bin", sha256: "4cc180335ed610b80f0fb7094a3ae78ee84e7829c32432def5398773a9b0c23b", bytes: 47076941 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP17_right wrist_012932_2013-12-09 11-30-44.bin", sha256: "73fec5314e45135266dc609b7d18d40eeaae935a485e65064aaa7747bebc2917", bytes: 47076944 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP21_left wrist_012854_2014-01-23 14-13-59.bin", sha256: "9f829e6c9f18ed475a28569c29422bdc7cd941abd34bbe85715c7ac15bb719c0", bytes: 47076952 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP21_right wrist_012932_2014-01-23 14-07-25.bin", sha256: "60a7d14623d005375cbcaf86c47ee484cc64a182ac545ea543b65646fa601cb4", bytes: 47076955 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP23_left wrist_016283_2014-02-03 13-24-04.bin", sha256: "82bb0d1636ad0fcb6d68492164394a5b008826d87b730245a671464dc2e1e981", bytes: 188336481 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP23_right wrist_014883_2014-02-03 13-19-40.bin", sha256: "31fa28ab7fc7b318ed3cf58f25a3d28bdbad0284bba5bd659c7af70d7e028e83", bytes: 188336481 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP27_left wrist_012867_2014-02-06 12-49-07.bin", sha256: "4d68e16d0ca50f3784a2d280bfcd5f16d3375b2fc4b417d99dbdaf0b90f50ab3", bytes: 94163454 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP27_right wrist_012851_2014-02-06 12-42-54.bin", sha256: "68bbac792cd04de467602e22b4922f5e1e8cb5d39a81e6356a8d71160898782d", bytes: 94163454 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP28_left wrist_012856_2014-02-13 11-13-26.bin", sha256: "949ac5289d7da40c5ad6622c6fc0d8b813b7e40d4f223d0ae3802180b6210063", bytes: 94163451 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP28_right wrist_012854_2014-02-13 11-10-56.bin", sha256: "7a187ff09672c2d1cf5cb916f10ede406aa66e50c2cf48080576e95bd0775913", bytes: 94163454 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP29_left wrist_014883_2014-02-13 11-21-35.bin", sha256: "26546f75fb0d39eebb29c3527d970b970e9dea7704651e10684926fdb0d869d5", bytes: 94163458 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP29_right wrist_012865_2014-02-13 11-19-27.bin", sha256: "2de02b3501a97ca3dd57853a4eb15c2e372303ee26cab19e72311631fab4c2b0", bytes: 94163459 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP31_left wrist_012488_2014-02-28 13-32-31.bin", sha256: "dd154c7a110a21c5bafabae7337e8e62051cb8a79d976dea2870437e728eec88", bytes: 70620197 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP31_right wrist_016223_2014-02-28 13-29-38.bin", sha256: "cbd673cce52fa1e439569e60f771a59395de79dc874603b612092051aec0aa84", bytes: 70620196 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP32_left wrist_012941_2014-03-07 15-38-14.bin", sha256: "0098bdb1dc88942e79c6bf43ac2c9f11c4f4320ab5a66b4027a3623959111f6b", bytes: 70620200 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP32_right wrist_012227_2014-03-07 15-35-12.bin", sha256: "bf2a8328406870f21a0e51836c8da0e0fd64da345f95e6729217d8a00ff2cfbe", bytes: 70620200 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP34_left wrist_012430_2014-03-07 15-49-09.bin", sha256: "de2838700aee38e2238d48d7a06a629389be1211bb754aac005a7a54ca66f86e", bytes: 282509496 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP34_right wrist_012980_2014-03-07 15-43-40.bin", sha256: "47df9d1c7db5b8dd70d4e500124a7394a662d3ea72ba63094b475b4f14bdb251", bytes: 282509497 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP35_left wrist_012982_2014-03-13 16-42-33.bin", sha256: "e3cb00ae65c02a98a10c8ea0e7a0b2c52e5be87a684b4516919b2ea666354a58", bytes: 94163455 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP35_right wrist_012952_2014-03-13 16-40-05.bin", sha256: "75505a0b93c6bd27052ad49854bb01de2bc426c2e960adb37116e594ee146ea6", bytes: 94163456 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP38_left wrist_018141_2014-12-19 17-02-14.bin", sha256: "b15adf752d44e2bdde72c12b1ccc074b982588cc428324a6593d64338dcba656", bytes: 94163456 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP38_right wrist_018138_2014-12-19 17-00-03.bin", sha256: "716930b5f1a7fb8da82a571a182b5d58f0fade5de5dc2bb07b56e0ded689eb48", bytes: 94163452 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP39_left wrist_018145_2014-12-19 16-51-20.bin", sha256: "b30f3e249be58625faaa9461607490e3fcb410666d5d85c97b1660bb698b6cff", bytes: 89720471 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP39_right wrist_018144_2014-12-19 16-47-54.bin", sha256: "5d56b864e6808f29485620c39a2524b334b7fc90a0bef081d2e6855d05bfe942", bytes: 89396025 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP42_left wrist_018135_2015-03-10 14-31-39.bin", sha256: "0283842633f57f56c31bbafeca3e912e9dcc716e638e12b118f813c8ca990ccf", bytes: 80578752 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP42_right wrist_018134_2015-03-10 14-31-16.bin", sha256: "d6b8141f688412b327f1190dc735f8d9f506d2d787b3ca8c8655f0a910b61030", bytes: 80525315 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP45_left wrist_018135_2015-03-16 09-41-07.bin", sha256: "262eaaa13a997748b47181e471cbd6146f4dc430fc4aedb330e33ffbc0bc99a5", bytes: 94163456 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP45_right wrist_018134_2015-03-16 09-39-52.bin", sha256: "cd5bd53754004c45d1f9fbb96930fc0f6cc5cd4e3da27db3d3b5cd60d6c35dff", bytes: 94163457 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP48_left wrist_018142_2015-04-09 16-48-06.bin", sha256: "59b828fac8206ee34e20d2893ef0b6fa15b683ee266edd3f007d58ca3b39131e", bytes: 89334951 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP48_right wrist_018140_2015-04-09 16-45-53.bin", sha256: "5eecb172bf69064f429adf9cc90028aa49a5bcb5715a8baeaeb63804ed2c4cdc", bytes: 89270062 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP49_left wrist_018135_2015-04-02 10-36-10.bin", sha256: "a7b1299b429c48377bb13d11cba4b0e9c789f7674d2c012c5d18421fbb64d0ec", bytes: 65169522 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP49_right wrist_018134_2015-04-02 10-35-03.bin", sha256: "2de266cab04e96358ed19cb5afaab3e1cb916ffe9e8919e41f9ed1edd29e891a", bytes: 65097000 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP50_left wrist_018144_2015-04-21 14-20-31.bin", sha256: "302ea8f540db5fb467cefaf4c43f089b34260953a58fba1155f050f0d6a0f374", bytes: 94163457 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP50_right wrist_018141_2015-04-21 14-18-26.bin", sha256: "df9659d38aa9c64f623ca6754b48b0d908e6d1216da15307672250d5190c5499", bytes: 94163461 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP51_left wrist_018135_2015-04-21 11-22-17.bin", sha256: "234f0339136feb2b6da25095150760026c55700156dcf5acb944d80f150cee51", bytes: 68169687 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP51_right wrist_018134_2015-04-21 11-23-04.bin", sha256: "adc70e65b971ed046f451fc9c2bf00db3a95a1cb28ae9970f34b8e67ede69916", bytes: 68238394 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP52_left wrist_018135_2015-04-23 11-14-18.bin", sha256: "e0858ce21a10ff87f1217570fde87e89f1d83796897dab640a5c8887b438d9c7", bytes: 67662024 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP52_right wrist_018134_2015-04-23 11-16-08.bin", sha256: "9df678ab83ccc84d4788aadee7b78869701e606d3d45e79574c2a2df8ca2401c", bytes: 67726916 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP53_left wrist_018144_2015-04-27 17-12-24.bin", sha256: "e42d3eac4e3ee9d3122814751f456c2d45f83a65c2ccc060330588a77206d2bd", bytes: 94163453 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP53_right wrist_018141_2015-04-27 17-12-20.bin", sha256: "74250b9db56296867859225009ad4bbc02c8fb576e0a8f612c5df82884dab339", bytes: 94163457 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP56_left wrist_018144_2015-04-30 17-16-49.bin", sha256: "37e45f16ea641431dd8a4c133e97acfc6ff8bcce29e53743a8e7b6cd1ee641b8", bytes: 91388495 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP56_right wrist_018141_2015-04-30 17-16-12.bin", sha256: "e643862f7e27352c03b896e8e86d8215f779cecf999830be2f9fb7d5f5414829", bytes: 91300708 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP57_left wrist_018135_2015-05-15 09-59-39.bin", sha256: "a5966d67e50570488a7772fdaef6bc1780ce8390142d2e7810cb707a09f2e4cb", bytes: 94163456 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP57_right wrist_018134_2015-05-15 10-00-15.bin", sha256: "c759c74f6aacb6759939d36b35816ccdb3d93a4bc615bf4b3399f267d0cbc6b1", bytes: 94163458 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP59_left wrist_018135_2015-05-21 15-06-33.bin", sha256: "f3319bc11a44c1d85b02d5cb9671307003c62ee5e126651f62c308f8eddf7770", bytes: 72387470 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP59_right wrist_018134_2015-05-21 15-05-36.bin", sha256: "62c6508aac20e5ebaeb1bc348cafaa4f847002df22ea81dc444199ebfe034ff7", bytes: 72364570 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP60_left wrist_018142_2015-05-21 15-31-30.bin", sha256: "b51737212eac503667433766a8690583d17e6e2ae49e51e289b35b356b4f7675", bytes: 84498812 }
+  - { path: "dataset_psgnewcastle2015_v1.0/acc/MECSLEEP60_right wrist_018141_2015-05-21 15-32-02.bin", sha256: "d5144a6fe1473d1290fbbba89d9a506c8588312610204ba4fd45bc5938d9cf3a", bytes: 84517898 }
+  - { path: dataset_psgnewcastle2015_v1.0/participants_info.csv, sha256: "a934be4a948b241fe58a5879c9ffd61cb40388ec60ed13739d1cae3b5d3d462e", bytes: 930 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep01_psg.txt, sha256: "438e88d301365ca0ac730acb205d96506c8bea4dfb68f4033d8e747992fd631c", bytes: 33781 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep02_psg.txt, sha256: "030405ce8f88f077f5db620351d0dd4e532e2152d8736cfb54f1565774fc2485", bytes: 25790 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep10_psg.txt, sha256: "71aff4bd3e10b8a2b3ce2d293a51ab286806782b51bc83cd563a80a8cb3df152", bytes: 25596 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep14_psg.txt, sha256: "538a79b17a34b28703da6da9e6acc593ec368777ca07ecfa80c8990b1ca604db", bytes: 21607 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep17_psg.txt, sha256: "d0e8e1f6e08e9ff77c1a44fdbc971436d3475e324e623918267e09a9c7613d00", bytes: 28008 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep21_psg.txt, sha256: "063f742d770475773c21105b45813a290298f28bcfe5a77ca2c20d692d30ca7b", bytes: 35297 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep23_psg.txt, sha256: "b261c6a63e95b9fb401b30c81a816c96cdc077d61940ed24d67861f304d90e0c", bytes: 25964 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep27_psg.txt, sha256: "d6fec13cdfc924c71e8a4d72053b2b451014f737550975127406b3c9b073d283", bytes: 38389 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep28_psg.txt, sha256: "ea45256bc6af92a7acf44bc05f776197bf0d64f31ee87486c9cc8e661c76c715", bytes: 25506 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep29_psg.txt, sha256: "903022d51d35614d70f434223c67af34a46228e2952531f7cfb2951b5f56b39f", bytes: 35357 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep31_psg.txt, sha256: "a994e6d3878b785b949a3958d295fb7b2394266fc87e2c78a701e2d4423597f3", bytes: 30148 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep32_psg.txt, sha256: "1f674e7f66f99149a4a1b9489fc4ac0810048de1209449dcf54da8eeb15acd73", bytes: 26102 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep34_psg.txt, sha256: "01a1d5a3896491e06450b7be26635f829ae4ac692e542cea4888e6ff44284492", bytes: 21407 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep35_psg.txt, sha256: "fc53f519ad539b155cb022b8b77ecc5a15b8d0dad008a20fa751caeaa21f6736", bytes: 24119 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep38_psg.txt, sha256: "f8ed168afb34b07ee4b2fa1d9ea67dc63537a2a8ebf522faed87480295546852", bytes: 30140 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep39_psg.txt, sha256: "f1ac7667bd60a5d21ee793c166e92ca16e03ff3a0a1c4af635c0437a7bfbd462", bytes: 33398 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep42_psg.txt, sha256: "9410c41e796224820554a4dfee704706203d21a67fcb4a3c6576d907deea2fd2", bytes: 31718 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep45_psg.txt, sha256: "cddb6f16ef4c75c9f5562560fa845d0ca0e45c728e76df54c8627320dc296f94", bytes: 23215 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep48_psg.txt, sha256: "174bddaf737bf12f6d338e13f29c2c07748e1745ee689b10c60e1675931b3406", bytes: 25295 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep49_psg.txt, sha256: "14916c09844d707683489ffca991e6e0aaa7ea31459b19a418daf9d6626e66f6", bytes: 37024 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep50_psg.txt, sha256: "7efd560c465bd6ed3f4bbc4555233c369e67e1616e41bff2121a20f6ad92571f", bytes: 28264 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep51_psg.txt, sha256: "a2d54e14ce54d6a274c6a54b23453d509230b314d17d6a6d5511788c798d266d", bytes: 31899 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep52_psg.txt, sha256: "0711fd41d7580784e95133471d243331f14da9457867642cf893dc9e4fe4a8f3", bytes: 24654 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep53_psg.txt, sha256: "28517c1dd90ebdc96d629564a24f2c142362ba76f608c01fa84d5036374dc558", bytes: 27426 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep56_psg.txt, sha256: "8ba00bdbdd8569bab951558ebd12d04e225b752af5f5da7047ef3951165c3cf4", bytes: 27279 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep57_psg.txt, sha256: "bd3ffdb83fbe806c8ba92fb72954724031f52641f4b62314ff48c8c757476f0e", bytes: 28967 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep59_psg.txt, sha256: "7350f8644a93b6482f415058523c3fd4d82cd3298026d3f308cc8fdd5d5bca9c", bytes: 24358 }
+  - { path: dataset_psgnewcastle2015_v1.0/psg/mecsleep60_psg.txt, sha256: "9dd38f65707173c48549b257e71e71d64a9f08b5a927a8a52453651d02b42177", bytes: 21531 }

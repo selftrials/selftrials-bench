@@ -1,0 +1,56 @@
+{
+  "task": "heart-rate-night",
+  "algorithm": {
+    "id": "infinitime-ppg",
+    "repo": "https://github.com/InfiniTimeOrg/InfiniTime",
+    "commit": "840348c7541c78adbc996c905528debaf5d46669"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T20:04:23Z",
+  "seconds": 14,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:eec445c2b506388acbefe83127dc53da6f26a2e2ff2a3e8ab3c3f92e7af29946"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 4525,
+      "metrics": {
+        "mae-bpm": {
+          "value": 7.224,
+          "low": 4.3122,
+          "high": 10.1173
+        },
+        "within-5-bpm": {
+          "value": 0.6482,
+          "low": 0.4971,
+          "high": 0.8027
+        },
+        "within-10-bpm": {
+          "value": 0.8009,
+          "low": 0.6871,
+          "high": 0.9032
+        },
+        "bias-bpm": {
+          "value": 6.8809,
+          "low": 3.8895,
+          "high": 9.8864
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

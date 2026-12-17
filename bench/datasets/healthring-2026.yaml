@@ -1,0 +1,46 @@
+id: healthring-2026
+title: "HealthRing, Study 3: treadmill running with a research ring and an ECG patch"
+url: https://zenodo.org/records/24684562
+doi: 10.5281/zenodo.24684562
+licence: { name: Creative Commons Attribution 4.0 International, url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Tang J, Wang K, Ding Y, Ji J, Wang Y, Wang Z, Zhang X, Chen P, Gao N, Shi Y, Wang Y. HealthRing RingDatasetV2.1 (release v2.1.1). Zenodo, 2026. https://doi.org/10.5281/zenodo.24684562. Described in: Tang J et al. HealthRing: Physiology Dataset for Health Sensing on Rings. Scientific Data 13, 1547 (2026). https://doi.org/10.1038/s41597-026-07289-x"
+version: "Zenodo release v2.1.1 of 2026-11-30 (v2.1.0's archive was truncated)"
+download: https://zenodo.org/records/24684562/files/
+sums: SHA256SUMS.txt
+# The nine Study 3 zips are fetched by the converter one at a time, read and removed: 4.2 GB never sit on disk at once.
+digest: "sha256:4a6698052d7f22e2195b5d3648184a4ad74f0ac568fc5895f950cd225a10d261"
+files:
+  - { path: README.md, url: "https://zenodo.org/records/24684562/files/README.md?download=1", sha256: "f0aa4b81f268e391df6ad88c4f482c549fbc04bf18bea82797ef6d88a0bf3776", bytes: 7107 }
+  - { path: LICENSE.txt, url: "https://zenodo.org/records/24684562/files/LICENSE.txt?download=1", sha256: "a6d096dd5584546e1d5dc3a4b0730f3f18466c94522272e21ad3f845371c0f6c", bytes: 535 }
+  - { path: file_manifest.csv, url: "https://zenodo.org/records/24684562/files/file_manifest.csv?download=1", sha256: "e8adb3b42284dc195f9ee9fff2488c3b35b7095043ddeb1c986e6284a35877b3", bytes: 10090 }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00050_00051.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00050_00051.zip?download=1", sha256: "86e549a32d218873216688430b790e4a03a062154fd77bc46ed5e122b1488c27", bytes: 509314887, after: convert }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00052_00053.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00052_00053.zip?download=1", sha256: "021fce7b9b0fe0a0c35239e757478acb661eabd9670a679be93935db593d6542", bytes: 488441113, after: convert }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00054_00055.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00054_00055.zip?download=1", sha256: "785594560e7bf730f823bb64202dee6fe3c1c469fd00cae84137cbc35a7077fe", bytes: 423850097, after: convert }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00056_00057.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00056_00057.zip?download=1", sha256: "30c2972aec97c77e38737100ea27892679286d8333beca846b02a17fa6ad588b", bytes: 504160470, after: convert }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00058_00059.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00058_00059.zip?download=1", sha256: "e35100c260ccdb02f3711839e765fa63bfcacfd6a759ef405e9a225e1a9c0c29", bytes: 504462943, after: convert }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00060_00061.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00060_00061.zip?download=1", sha256: "e9154a8e0e5e75b3ddd265508c4718a8913bf1c5384300d90ec3c9f5777cfb27", bytes: 425270912, after: convert }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00062_00063.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00062_00063.zip?download=1", sha256: "5ca0d0fde021d4e3de5f2017972a3d48098aa2c2f6f2db0ff11e198973c46927", bytes: 459788963, after: convert }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00064_00065.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00064_00065.zip?download=1", sha256: "f52e22360caf9abdd4993b3685151b8c82149cb29e19150105b762b9533c92ad", bytes: 390387790, after: convert }
+  - { path: RingDatasetV2.1_Study3_Treadmill_00066_00069.zip, url: "https://zenodo.org/records/24684562/files/RingDatasetV2.1_Study3_Treadmill_00066_00069.zip?download=1", sha256: "183980cba35e800b7be787db3af32882ee13249299254b061b3f869191dd9ff0", bytes: 458373196, after: convert }
+members:
+  - { path: RingDatasetV2.1/00050_ring1_processed.pkl, sha256: "276c4240d03e5f04d0979f040a3fabd2ccf7d3b9e1c8696d6f02b9971e55d8b7", bytes: 298444269 }
+  - { path: RingDatasetV2.1/00051_ring1_processed.pkl, sha256: "65f925dfd6af16f30b03a1103766f8e0c13b260badb7c6514d853321c38cc865", bytes: 296576061 }
+  - { path: RingDatasetV2.1/00052_ring1_processed.pkl, sha256: "448ffff0eaf0e12a0f27f1c236a34b616e023fd1cf1a4e38083bc9d45815aa12", bytes: 272213088 }
+  - { path: RingDatasetV2.1/00053_ring1_processed.pkl, sha256: "3cbde601209cdf77e0314d9c0447729ebca129b0d09995042a58e9159b4d7e01", bytes: 306290181 }
+  - { path: RingDatasetV2.1/00054_ring1_processed.pkl, sha256: "ee248c132f665b66331497e04653ecd09663e89d088b6505f5059dc1c8f023d8", bytes: 257196590 }
+  - { path: RingDatasetV2.1/00055_ring1_processed.pkl, sha256: "628328a9df0fc998db36ac92a1e8532f87164744f5ff5f1521bd11f3b06e819a", bytes: 242294154 }
+  - { path: RingDatasetV2.1/00056_ring1_processed.pkl, sha256: "cd470a19c0fc4735cb9b2e07c1bd1a775898ee7c3f9bef6f023a6dce5b72ff3c", bytes: 298818953 }
+  - { path: RingDatasetV2.1/00057_ring1_processed.pkl, sha256: "9e8a055c98765787de6b831c71a221bf78d59c02ad9a9703b485bf4187182dee", bytes: 306271955 }
+  - { path: RingDatasetV2.1/00058_ring1_processed.pkl, sha256: "7d337c1c92f7b9d9079a676985143a6131c372113bc4f31c980aa1304bcf1c17", bytes: 306315606 }
+  - { path: RingDatasetV2.1/00059_ring1_processed.pkl, sha256: "f31b1eec264ec06f84370ec800891e8339783337ea88e769ff59a4565367baee", bytes: 306031111 }
+  - { path: RingDatasetV2.1/00060_ring1_processed.pkl, sha256: "b9a53c440c217f52b94cdfc4142e54fdc839807eb69f715b45f2de64539e9efa", bytes: 246642234 }
+  - { path: RingDatasetV2.1/00061_ring1_processed.pkl, sha256: "c874cd601a71d16e4c33fc81cad5eb7e54f26d7930221c2b3c3fe634f35456f4", bytes: 255268608 }
+  - { path: RingDatasetV2.1/00062_ring1_processed.pkl, sha256: "9550c3eff274719f5e9e5019556a6aba5946d56b34917819ac2b20e1a1b1bf4e", bytes: 288933443 }
+  - { path: RingDatasetV2.1/00063_ring1_processed.pkl, sha256: "fc6a3feceb93682f75c6ab2ea191d134bfe637486d79acc2fb64ad571fe0b793", bytes: 270577551 }
+  - { path: RingDatasetV2.1/00064_ring1_processed.pkl, sha256: "5f0dee612e53110c7037f0708862ad008d53f07c7b7fc49b31b3478fd4e33495", bytes: 242141147 }
+  - { path: RingDatasetV2.1/00065_ring1_processed.pkl, sha256: "3b8841c5ccf0b56416a5cfa12c9f550c9db275c5da3320093be9350b5c278a18", bytes: 213822053 }
+  - { path: RingDatasetV2.1/00066_ring1_processed.pkl, sha256: "638f07738c28c4f1296d019f3e1c18965c3336ed7bd3dd7666e3a7e8b45de4f4", bytes: 150149477 }
+  - { path: RingDatasetV2.1/00067_ring1_processed.pkl, sha256: "d50b703b0ef2550815c901114a65b971e4bb778edd2dd7b4a6488eb2146ca3a6", bytes: 189611879 }
+  - { path: RingDatasetV2.1/00068_ring1_processed.pkl, sha256: "14ee4ff415de2992097ece87142138561d98fd0458daba98e3832e8c7bc3dc83", bytes: 101350409 }
+  - { path: RingDatasetV2.1/00069_ring1_processed.pkl, sha256: "ff6a26367d9dfeae3ca64ce85d12a95400f23f407c42f203a8376e4278952d5d", bytes: 103309609 }

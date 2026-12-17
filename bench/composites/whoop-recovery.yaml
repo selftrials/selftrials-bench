@@ -1,0 +1,115 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: whoop-recovery
+maker: WHOOP
+name: Recovery
+family: recovery
+type: recovery.whoop
+open: false
+code: null
+licence: null
+scale: 0 to 100 percent, where green is 67 and up, yellow 34 to 66 and red 33 and below
+about: How prepared your body is to take on strain today, worked out each morning.
+checked: 2026-12-16
+terms: "Built from WHOOP's public pages only. Nothing here comes from WHOOP's API or from a WHOOP strap, and WHOOP's own scores are never fitted or imitated."
+transparency:
+  formula:
+    state: partly
+    says: >-
+      A WHOOP patent calls it a weighted combination of HRV, resting heart rate, a sleep score and recent strain. The
+      weights and the rule are not published.
+    sources: [whoop-patent, doherty-2025]
+  inputs:
+    state: published
+    says: >-
+      HRV, resting heart rate, Sleep Performance and respiratory rate. WHOOP's Recovery page puts blood oxygen and skin
+      temperature in Health Monitor instead, while its developer docs list them among the measurements behind the score.
+    sources: [whoop-recovery, whoop-recovery-update, whoop-dev-recovery]
+  weights:
+    state: partly
+    says: >-
+      WHOOP says HRV drives it most, resting heart rate adds context and sleep counts less, with no numbers. A 2025
+      review put HRV at about 85%, a figure WHOOP's own pages don't give.
+    sources: [whoop-hrv-podcast, whoop-recovery-update, doherty-2025]
+  baseline:
+    state: partly
+    says: >-
+      Each night is read against your own recent baseline, and Recovery stays grey for the first 4 days. How many days
+      the baseline covers is not stated.
+    sources: [whoop-hrv-podcast, whoop-patent]
+  version:
+    state: partly
+    says: >-
+      No version number or changelog. WHOOP announced in July 2020 that respiratory rate became a fourth input beside
+      HRV, resting heart rate and sleep.
+    sources: [whoop-recovery-update]
+  validation:
+    state: published
+    says: >-
+      WHOOP's own 8-week study of runners in 2020, reported on its site, found training by Recovery gave the same 5K
+      gains with fewer self-reported injuries. An independent study of 23 college swimmers found Recovery did not track
+      their rated stress.
+    by: both
+    paid_by: "WHOOP paid for its runner study; the swimmer study's funder is not stated in its public record"
+    sources: [whoop-project-pr, lundstrom-2023, doherty-2025]
+inputs:
+  - name: Nightly HRV (RMSSD), taken in deep sleep
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [whoop-recovery, whoop-dev-recovery, whoop-hrv-podcast]
+  - name: Resting heart rate
+    type: hr.resting
+    task: resting-hr-night
+    sources: [whoop-recovery, whoop-dev-recovery]
+  - name: Sleep Performance (sleep against sleep needed)
+    type: sleep_performance.whoop
+    task: sleep-totals-night
+    sources: [whoop-recovery]
+  - name: Respiratory rate
+    type: resp_rate.nightly
+    task: breathing-rate-night
+    sources: [whoop-recovery, whoop-recovery-update]
+  - name: Blood oxygen (WHOOP 4.0 and later, per the developer docs)
+    type: spo2.nightly
+    task: null
+    sources: [whoop-dev-recovery]
+  - name: Skin temperature (WHOOP 4.0 and later, per the developer docs)
+    type: skin_temp.nightly
+    task: null
+    sources: [whoop-dev-recovery]
+  - name: Recent strain (named in the patent only)
+    type: strain.whoop
+    task: null
+    sources: [whoop-patent]
+sources:
+  whoop-recovery:
+    title: "WHOOP: Recovery explained"
+    url: https://www.whoop.com/us/en/thelocker/how-does-whoop-recovery-work-101/
+    year: 2026
+  whoop-dev-recovery:
+    title: "WHOOP developer docs: Recovery"
+    url: https://developer.whoop.com/docs/developing/user-data/recovery
+  whoop-hrv-podcast:
+    title: "WHOOP podcast 194: HRV for recovery and performance"
+    url: https://www.whoop.com/us/en/thelocker/podcast-194-understanding-heart-rate-variability-and-its-performance-potential/
+    year: 2022
+  whoop-recovery-update:
+    title: "WHOOP podcast 84: respiratory rate added to Recovery"
+    url: https://www.whoop.com/us/en/thelocker/podcast-84-recovery-update/
+    year: 2020
+  whoop-project-pr:
+    title: "WHOOP: Project PR, training runners by Recovery"
+    url: https://www.whoop.com/us/en/thelocker/project-pr-runner-study/
+    year: 2021
+  whoop-patent:
+    title: "WHOOP patent US20240021287A1: determining a recovery indicator"
+    url: https://patents.google.com/patent/US20240021287A1/en
+    year: 2024
+  lundstrom-2023:
+    title: "Lundstrom and others: WHOOP measures against energy deficiency and stress in college swimmers"
+    url: https://doi.org/10.1177/17479541231206424
+    year: 2023
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

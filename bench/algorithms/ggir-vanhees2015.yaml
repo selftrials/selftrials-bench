@@ -1,0 +1,20 @@
+id: ggir-vanhees2015
+title: GGIR sustained inactivity (van Hees 2015)
+about: "GGIR's sleep detection on raw wrist acceleration (van Hees and colleagues, PLoS One 2015): the arm's z-angle is worked out every 5 seconds, and any stretch of at least 5 minutes in which it never changes by more than 5 degrees is a sustained inactivity bout, which GGIR counts as sleep. It needs no counts and was not fitted to any sleep lab's answers; its two thresholds were chosen by the authors on their own polysomnography nights."
+repo: https://github.com/wadpac/GGIR
+commit: "8e091b717fc9a72046406002797d524ca2a460d1"
+version: "3.4-0"
+licence: Apache-2.0
+measures:
+  sleep-wake: {call: "adapter:SLEEP[ggir]", form: simple}
+entry: py/bench/adapters/zangle_sleep.py
+install: archive
+keep: [R/g.applymetrics.R, R/HASIB.R]
+counts: "No counts. Raw acceleration in g is put on an even grid at the watch's own usual rate (10 to 50 a second) by straight-line interpolation, starting on a whole 30 seconds. GGIR's own two R files at this commit, g.applymetrics.R and HASIB.R, are sourced and run in R 4.2 from Debian 12 rather than the whole GGIR package, whose other parts need arrow and a long build: g.applymetrics() gives the z-angle per 5-second epoch from its 5-second rolling median, and HASIB('vanHees2015') marks sustained inactivity with GGIR's default thresholds (5 minutes, 5 degrees). The whole recording is read, not only a sleep window. A 30-second stretch is called asleep when at least three of its six 5-second epochs are, or at least half of those it has when the recording stops a moment before the night's last stretch ends."
+env:
+  python: "3.12"
+  runtime_apt: [r-base-core, r-cran-zoo]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing: two fixed thresholds, chosen by the authors on their own sleep-lab nights; not this dataset"]
+reported: []

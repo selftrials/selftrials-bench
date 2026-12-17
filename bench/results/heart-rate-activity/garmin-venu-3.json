@@ -1,0 +1,43 @@
+{
+  "task": "heart-rate-activity",
+  "device": {
+    "id": "garmin-venu-3"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T04:28:27Z",
+  "seconds": 2,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "larcher-2026",
+      "digest": "sha256:e3c6fda3df7e3d9f5aa62649303bc557b3d9238b050b76382ced46216dc9ec98",
+      "people": 21,
+      "total": 21,
+      "missed": [],
+      "units": 34231,
+      "metrics": {
+        "mae-bpm": {
+          "value": 8.559,
+          "low": 7.4426,
+          "high": 10.0107
+        },
+        "within-10-bpm": {
+          "value": 0.7487,
+          "low": 0.7051,
+          "high": 0.7841
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

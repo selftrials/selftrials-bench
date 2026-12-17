@@ -1,0 +1,41 @@
+id: af-ppg
+title: Atrial fibrillation from a light sensor
+about: "Each 30-second window is called atrial fibrillation (AF) or not from a fingertip light sensor (PPG) alone, then checked against the rhythm read off the same patient's ECG. Apple, Samsung, Fitbit and Ultrahuman sell this as an irregular rhythm notification, worked out from the light under a watch or a ring; here the light comes from a hospital monitor's finger clip, so the task scores the method on a clean finger signal at rest, before any watch's movement and fit."
+takes: [ppg]
+gives: af
+measure: af
+condition: rest
+at: { kind: windows, width_s: 30, step_s: 30 }
+unit: 30-second window
+status: "Provisional: 35 intensive-care patients, each either in AF for the whole 20 minutes or not at all, with the light from a bedside monitor's finger clip, not a watch or a ring. No open wrist or ring AF dataset allows commercial use."
+metric: { id: af-balanced-accuracy, name: "AF found and cleared, averaged", better: higher, about: "The mean of the share of AF windows the method calls AF and the share of other windows it calls not AF. It is the main score because it does not move with how much AF a dataset holds." }
+also:
+  - { id: af-sensitivity, name: AF found, better: higher, about: "Of the windows in an AF patient's recording, the share the method called AF. A window it gives no answer for is missed." }
+  - { id: af-specificity, name: Other rhythms cleared, better: higher, about: "Of the windows in a non-AF patient's recording, the share the method called not AF. A window it gives no answer for is not cleared." }
+  - { id: af-f1, name: "F1 for AF", better: higher, about: "The harmonic mean of AF found and AF calls right, as AF detection papers report it. It rises with how much AF a dataset holds." }
+  - { id: af-precision, name: AF calls right, better: higher, about: "Of the windows the method called AF, the share in an AF patient's recording." }
+  - { id: af-episodes-found, name: AF episodes found, better: higher, about: "Each AF patient's recording is one episode here. The share in which the method called at least one window AF." }
+  - { id: af-episode-precision, name: AF alerts right, better: higher, about: "A run of windows the method called AF back to back is one alert. Of those, the share in an AF patient's recording." }
+  - { id: answered, name: Windows answered, better: higher, about: "The share of scored windows the method gave an answer for." }
+note: "Each patient's 20 minutes are one rhythm: MIMIC PERform's authors took recordings Bashar and colleagues had read as AF throughout or as free of AF, so every window takes its recording's label, and episodes and alerts say little beyond the per-window scores. A window is left out where the light signal has a gap (a missing sample), a rule that reads the light's timing alone, before any method was run. Methods get the finger light signal at 125 a second, scaled by the dataset's authors to between 0 and 1, and the start of each window; the ECG is not given. Non-AF patients may have other rhythms, which count as not AF. Each patient is one person in the intervals."
+listed:
+  - id: vilnius-af-2025
+    title: "Vilnius long-term AF: wrist PPG beside Holter ECG"
+    url: https://zenodo.org/records/23597128
+    licence: { name: "Other (non-commercial)", url: https://zenodo.org/records/23597128 }
+    people: 39
+    held: false
+    why: "The best wrist AF set found: green light at the wrist for five to eight days beside a Holter ECG with beat-level AF read by specialists. Its licence forbids commercial use, so it is not held."
+  - id: deepbeat-2020
+    title: "DeepBeat's Stanford wrist PPG"
+    url: https://www.synapse.org/#!Synapse:syn21985690
+    licence: { name: "Synapse data use terms", url: https://www.synapse.org/#!Synapse:syn21985690 }
+    people: 175
+    held: false
+    why: "Wrist light from a Samsung Simband with ECG-read rhythm, shared behind a Synapse sign-in under terms a secondary source calls non-commercial; DeepBeat was trained on it."
+datasets:
+  - id: mimic-perform-af-2022
+    people: 35
+    device: bedside-finger
+    reference: "The whole recording's rhythm read off the bedside monitor's ECG by Bashar and colleagues (IEEE Access 2019), from which MIMIC PERform's authors took 19 recordings that are AF throughout and 16 with no AF."
+    split: { kind: all, note: "Every patient is scored. The light is the bedside monitor's fingertip clip from the MIMIC-III Waveform Database's matched subset at 125 a second; the hand and finger are not given. Neither SiamAF nor DeepBeat was trained on MIMIC." }

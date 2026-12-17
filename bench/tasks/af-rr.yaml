@@ -1,0 +1,45 @@
+id: af-rr
+title: Atrial fibrillation from heartbeats
+about: "Each 30-second window of a day is called atrial fibrillation (AF) or not from the times between heartbeats alone, then checked against the rhythm a cardiac expert read off the same ECG. Apple, Samsung, Fitbit and WHOOP sell this as an irregular rhythm notification, worked out from the beats a watch or ring finds; here the beats come from a Holter ECG on the chest, so the task scores the method on clean beats, and any device that gives beats can feed it."
+takes: [beats]
+gives: af
+measure: af
+condition: free-living
+at: { kind: windows, width_s: 30, step_s: 30 }
+unit: 30-second window
+status: "Provisional: the beats come from a chest ECG, not a watch's or ring's pulse, and every person here has AF that comes and goes, so AF fills a third to half of the time, far more than in the people a watch is sold to."
+metric: { id: af-balanced-accuracy, name: "AF found and cleared, averaged", better: higher, about: "The mean of the share of AF windows the method calls AF and the share of other windows it calls not AF. It is the main score because it does not move with how much AF a dataset holds: these recordings were chosen for their AF, so a score that rewards calling AF often (F1, precision) would rank methods by the dataset rather than by the method." }
+also:
+  - { id: af-sensitivity, name: AF found, better: higher, about: "Of the windows the expert read as AF, the share the method called AF. A window it gives no answer for is missed." }
+  - { id: af-specificity, name: Other rhythms cleared, better: higher, about: "Of the windows the expert read as any other rhythm (sinus, flutter, ectopic beats and the rest), the share the method called not AF. A window it gives no answer for is not cleared." }
+  - { id: af-f1, name: "F1 for AF", better: higher, about: "The harmonic mean of AF found and AF calls right, as AF detection papers report it. It rises with how much AF a dataset holds." }
+  - { id: af-precision, name: AF calls right, better: higher, about: "Of the windows the method called AF, the share the expert read as AF. In people with less AF than these, the same method's calls would be right less often." }
+  - { id: af-episodes-found, name: AF episodes found, better: higher, about: "An episode is a run of AF windows back to back in the expert's reading. Of those, the share in which the method called at least one window AF." }
+  - { id: af-episode-precision, name: AF alerts right, better: higher, about: "A run of windows the method called AF back to back is one alert. Of those, the share holding at least one window the expert read as AF." }
+  - { id: answered, name: Windows answered, better: higher, about: "The share of scored windows the method gave an answer for." }
+note: "A window is AF when the expert's AF covers more than half of it. A window is left out when half or less of it has a rhythm label (before the first label, or where the expert marked noise), or when it holds under half the record's usual number of beats, where the ECG was off or unreadable; both rules read the annotations alone, before any method was run. Methods get every beat interval in milliseconds, stamped at the beat that closes it, and the start of each window; the ECG itself is not given. Atrial flutter, junctional rhythm and ectopic rhythms count as not AF. Episodes and alerts are runs of scored windows, so a window left out between two AF windows does not split an episode."
+listed:
+  - id: shdb-af
+    title: "SHDB-AF: a Japanese Holter ECG database of atrial fibrillation"
+    url: https://physionet.org/content/shdb-af/1.0.1/
+    licence: { name: Open Data Commons Attribution License v1.0, url: https://physionet.org/content/shdb-af/view-license/1.0.1/ }
+    people: 122
+    held: false
+    why: "Openly licensed, with 24-hour Holter ECGs and beat-by-beat rhythm labels for 98 people; not held in the first round, as its annotations come with 8.9 GB of signals."
+  - id: cpsc-2021
+    title: "CPSC 2021: paroxysmal atrial fibrillation events in dynamic ECGs"
+    url: https://physionet.org/content/cpsc2021/1.0.0/
+    licence: { name: Creative Commons Attribution 4.0 International, url: https://physionet.org/content/cpsc2021/view-license/1.0.0/ }
+    held: false
+    why: "Openly licensed, with AF episode onsets and ends on two-lead ECG; its beats are not annotated, so a beat detector would have to run first."
+datasets:
+  - id: mitbih-af-1983
+    people: 25
+    device: holter-beats
+    reference: "Rhythm changes marked on the two-lead Holter ECG by the database's annotators at Boston's Beth Israel Hospital: atrial fibrillation, atrial flutter, junctional rhythm, and all other rhythms as normal."
+    split: { kind: all, note: "Every record is scored. The beats are the database's own: an automated QRS detector's, never audited, for 23 records, and corrected by hand for 05091 and 07859. All 25 records have beats; for 00735 and 03665 the ECG itself was never released, which the task does not need. Records 07162 and 07859 are AF from start to end. Petrėnas's paper reports its detector's figures on this database; the abstract does not say whether its five settings were tuned here." }
+  - id: ltaf-2007
+    people: 84
+    device: holter-beats
+    reference: "Beat-by-beat rhythm labels on the two-lead ECG, reviewed by the database's annotators: sinus rhythm and sinus bradycardia, atrial fibrillation, atrial bigeminy, supraventricular tachyarrhythmia, ventricular bigeminy, trigeminy and tachycardia, and idioventricular rhythm."
+    split: { kind: all, note: "Every record is scored, about a day each. The beats are the database's reference beats, an automated detector's checked and corrected by its annotators, ectopic beats included. Record 64's first rhythm label comes 19 hours in, so only its last hours are scored." }

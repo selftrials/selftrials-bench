@@ -1,0 +1,26 @@
+id: o2ring-analyzer-odi4
+title: o2ring-analyzer, oxygen desaturations of 4% an hour
+about: "o2ring-analyzer is an open command-line tool for the overnight exports of Wellue's O2Ring, a ring-shaped finger oximeter sold to consumers. Its oxygen desaturation index uses a moving baseline: the mean SpO2 of the previous 120 seconds, frozen when a dip starts. A dip of 4% (the manual's acceptable rule) or more that lasts 10 to 120 seconds counts, and the index is dips per hour of valid readings. The tool says its numbers may not match the O2Ring's own software, which uses other rules."
+repo: https://github.com/nighttimecf/o2ring-analyzer
+commit: "ebca1fabfd6d1382a417ec6ff451f90f7d62d32b"
+version: "1.0.3"
+licence: MIT
+measures:
+  apnea: {call: "adapter:O2RING[4]", form: view}
+entry: py/bench/adapters/oximetry.py
+install: pypi
+fits:
+  signals: [spo2]
+counts: "No counts. Each night's SpO2 readings, as the view gives them (once a second on OSASUD, 8 times a second on UCDDB, where the oximeter's own reading repeats), go in a frame with no pulse to o2ring_analyzer.cleaning.clean() and then metrics.compute_metrics(odi_drops=(4,)), every other setting at its default: a 120-second baseline, events of 10 to 120 seconds. The answer is its odi4. A night with under an hour of readings is left unanswered. It is installed from its PyPI release 1.0.3, the release of tag ver1.0.3-bugfixes at this commit."
+env:
+  python: "3.12"
+  packages:
+    - "et_xmlfile==2.0.0"
+    - "numpy==2.5.5"
+    - "o2ring-analyzer==1.0.3"
+    - "openpyxl==3.1.5"
+    - "pandas==3.1.2"
+    - "python-dateutil==4.0.0"
+    - "tzdata==2026.6"
+trained_on: ["nothing: its thresholds are fixed rules"]
+reported: []

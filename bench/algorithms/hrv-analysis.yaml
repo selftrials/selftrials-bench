@@ -1,0 +1,36 @@
+id: hrv-analysis
+title: hrv-analysis cleaning and RMSSD on the band's own beats
+about: "Aura Healthcare's hrv-analysis library, as its README shows it used: beat intervals outside 300 to 2000 ms are taken out, Malik's rule takes out ectopic beats (an interval more than 20% from the one before it), the gaps left are filled by straight lines, and get_time_domain_features() gives RMSSD. It reads the device's own beat intervals, not its light signal, so on the Empatica E4 it shows what a careful open cleaning step makes of the band's own beats."
+repo: https://github.com/Aura-healthcare/hrv-analysis
+commit: "4fd889a33c4b78313af924c54ab326622c5a4561"
+version: "1.0.6"
+licence: GPL-3.0
+measures:
+  hrv: {call: "adapter:HRV[hrv-analysis]", form: simple}
+entry: py/bench/adapters/ppg_hr.py
+counts: "No counts. For each five-minute window, the device's own beat intervals that close inside it go, in milliseconds and in the order the device gave them, to remove_outliers(low_rri=300, high_rri=2000), interpolate_nan_values(interpolation_method='linear'), remove_ectopic_beats(method='malik'), interpolate_nan_values again, then get_time_domain_features()'s rmssd, every other setting at its default. A window with 30 or fewer intervals, or 30 or fewer left after the cleaning, gets no answer and is not filled in. The library joins intervals end to end, so where the band left a beat out two intervals that do not share a beat are treated as neighbours; that is how the library is used on a device's beat list."
+env:
+  python: "3.12"
+  packages:
+    - "astropy==8.0.3"
+    - "astropy-iers-data==0.2026.12.14.0.39.43"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "future==1.0.0"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "nolds==0.6.3"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyerfa==2.0.1.5"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "pyyaml==6.0.5"
+    - "scipy==1.18.1"
+    - "setuptools==84.2.1"
+    - "tzdata==2026.6"
+trained_on: ["nothing: its cleaning rules are fixed thresholds"]
+reported: []

@@ -1,0 +1,96 @@
+id: suunto-body-resources
+maker: Suunto
+name: Body Resources
+family: energy
+type: null
+open: false
+code: null
+licence: null
+scale: >-
+  A percentage estimate of your current resources, with no named bands. Newer watches call it Resources and show a
+  status beside it: active, inactive, recovering or stressed.
+about: Your body's energy and ability to handle stress right now. Stress and activity use it up; rest and sleep restore it.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Only the idea is described: resources rise or fall with the balance of recovery against stress and activity,
+      read from your heartbeat. Firstbeat, which supplied it on several Suunto watches, gives no rule either.
+    sources: [suunto-race2-resources, firstbeat-body-resources, firstbeat-stress-recovery]
+  inputs:
+    state: partly
+    says: >-
+      Suunto names heart rate from the optical sensor, daily activity, stress and sleep. Only Firstbeat's page says
+      it reads heart rate variability.
+    sources: [suunto-race2-resources, suunto-7-body-resources, firstbeat-body-resources]
+  weights:
+    state: not-published
+    says: Neither Suunto nor Firstbeat says how much activity, stress and sleep each count.
+    checked: 2026-12-16
+    sources: [suunto-race2-resources, firstbeat-body-resources, doherty-2025]
+  baseline:
+    state: not-published
+    says: >-
+      No comparison window is given. Suunto asks you to set your resting and maximum heart rate for accurate
+      readings; resting heart rate starts at 60.
+    checked: 2026-12-16
+    sources: [suunto-race2-resources]
+  version:
+    state: not-published
+    says: >-
+      No version number or changelog. Firstbeat supplied it on Suunto 3, 5 and 9 models; Suunto does not say whether
+      newer watches use the same method.
+    checked: 2026-12-16
+    sources: [suunto-firstbeat-faq, suunto-race2-resources]
+  validation:
+    state: not-published
+    says: >-
+      No study testing the resource level against how people feel or perform was found. Firstbeat's white paper tests
+      the stress and recovery readings it builds on, not the resource level.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [firstbeat-stress-recovery, doherty-2025]
+inputs:
+  - name: Heart rate from the optical sensor, day and night
+    type: hr
+    task: heart-rate-activity
+    sources: [suunto-race2-resources]
+  - name: Heart rate variability
+    task: hrv-night
+    sources: [firstbeat-body-resources]
+  - name: Daily activity
+    task: steps-walk
+    sources: [suunto-7-body-resources, suunto-race2-resources]
+  - name: Stress
+    task: null
+    sources: [suunto-7-body-resources, suunto-race2-resources]
+  - name: Sleep
+    type: sleep.session
+    task: sleep-wake-night
+    sources: [suunto-7-body-resources, suunto-race2-resources]
+  - name: Your resting and maximum heart rate settings
+    task: null
+    sources: [suunto-race2-resources]
+sources:
+  suunto-race2-resources:
+    title: "Suunto Race 2 user guide: Resources"
+    url: https://www.suunto.com/Support/Product-support/suunto_race_2/suunto_race_2/widgets/resources/
+  suunto-7-body-resources:
+    title: "Suunto 7 user guide: Body resources"
+    url: https://www.suunto.com/en-ca/Support/Product-support/suunto_7/suunto_7/activity-tracking/body-resources
+  suunto-firstbeat-faq:
+    title: "Suunto: which Firstbeat features Suunto watches have"
+    url: https://www.suunto.com/Support/faq-articles/features/What-are-the-firstbeat-features-in-suunto-watches/
+  firstbeat-body-resources:
+    title: "Firstbeat: Body Resources"
+    url: https://www.firstbeat.com/en/consumer-feature/body-resources/
+  firstbeat-stress-recovery:
+    title: "Firstbeat: stress and recovery analysis from 24-hour heart rate variability (white paper)"
+    url: https://www.firstbeat.com/wp-content/uploads/2015/10/Stress-and-recovery_white-paper_20145.pdf
+    year: 2014
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

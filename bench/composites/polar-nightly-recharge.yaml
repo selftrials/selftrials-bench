@@ -1,0 +1,90 @@
+id: polar-nightly-recharge
+maker: Polar
+name: Nightly Recharge
+family: recovery
+type: nightly_recharge.polar
+open: false
+code: null
+licence: null
+scale: >-
+  Six statuses, 1 to 6 in Polar's API: very poor, poor, compromised, OK, good, very good. OK and above mean you
+  recovered well; poor and very poor mean you did not.
+about: >-
+  How well you recovered overnight from training and other stress, from your nervous system early in sleep and from
+  your sleep.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Combines ANS charge with sleep charge (your sleep score against your usual). Polar describes the combination
+      with examples but gives no full rule.
+    sources: [polar-nr-whitepaper, polar-nr-support]
+  inputs:
+    state: published
+    says: >-
+      Heart rate, HRV (RMSSD) and breathing rate over 4 hours from 30 minutes after you fall asleep, and the night's
+      sleep score.
+    sources: [polar-nr-whitepaper, polar-accesslink]
+  weights:
+    state: partly
+    says: >-
+      ANS charge weighs more than sleep charge: if ANS charge is far below usual, the status is red whatever your
+      sleep. No numbers.
+    sources: [polar-nr-whitepaper, doherty-2025]
+  baseline:
+    state: published
+    says: >-
+      Last night against your usual levels from the past 28 days, outliers left out. The first status comes after 3
+      nights and grows more reliable as the 28 days fill.
+    sources: [polar-nr-whitepaper, polar-nr-support]
+  version:
+    state: not-published
+    says: The white paper is dated 30 September 2019. No version number or changelog was found.
+    checked: 2026-12-16
+    sources: [polar-nr-whitepaper, polar-nr-support]
+  validation:
+    state: published
+    says: >-
+      In 24 runners through 2 weeks of heavier training, more nights with a negative status went with smaller gains in
+      3000 m time (r 0.48), in a University of Jyväskylä study with two Polar staff among the authors. Polar's white
+      paper says recovery has no gold standard to check against.
+    by: both
+    paid_by: Polar, in part, with two Finnish sports research foundations
+    sources: [nuuttila-2025, polar-nr-whitepaper]
+inputs:
+  - name: Heart rate, 4-hour average early in sleep
+    type: hr
+    task: heart-rate-night
+    sources: [polar-nr-whitepaper, polar-accesslink]
+  - name: HRV (RMSSD), 4-hour average early in sleep
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [polar-nr-whitepaper, polar-accesslink]
+  - name: Breathing rate, 4-hour average early in sleep
+    type: resp_rate.nightly
+    task: breathing-rate-night
+    sources: [polar-nr-whitepaper, polar-accesslink]
+  - name: Sleep score, against your usual
+    type: sleep_score.polar
+    task: null
+    sources: [polar-nr-whitepaper, polar-accesslink]
+sources:
+  polar-nr-whitepaper:
+    title: "Polar: Nightly Recharge white paper"
+    url: https://www.polar.com/img/static/whitepapers/pdf/polar-nightly-recharge-white-paper.pdf
+    year: 2019
+  polar-nr-support:
+    title: "Polar support: Nightly Recharge recovery measurement"
+    url: https://support.polar.com/en/nightly-recharge-recovery-measurement
+  polar-accesslink:
+    title: "Polar AccessLink API: Nightly Recharge and sleep fields"
+    url: https://www.polar.com/accesslink-api/
+  nuuttila-2025:
+    title: "Nuuttila and others: nightly recovery from a Polar watch against training load and running performance"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11768492/
+    year: 2025
+  doherty-2025:
+    title: "Doherty and others: Readiness, recovery, and strain, an evaluation of composite health scores in consumer wearables"
+    url: https://doi.org/10.1515/teb-2025-0001
+    year: 2025

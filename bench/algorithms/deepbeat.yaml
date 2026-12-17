@@ -1,0 +1,52 @@
+id: deepbeat
+title: "DeepBeat: AF and signal quality from wrist light"
+about: "DeepBeat (Torres-Soto and Ashley, npj Digital Medicine 2020) is a convolutional network that reads 25 seconds of wrist light and gives two answers at once: whether the rhythm is AF, and how good the signal is (poor, acceptable or excellent). Its first layers were pretrained as a denoising autoencoder on more than a million unlabelled windows, then the whole network was trained on Stanford patients before and after cardioversion and during exercise stress tests, wearing a Samsung Simband. On a prospective group of 15 people wearing a wrist device, four with AF, its authors report 0.98 sensitivity and 0.99 specificity on the windows it called excellent; those people are not here, so the figure is not set beside this bench's."
+repo: https://github.com/AshleyLab/deepbeat
+commit: "f54004a80eaca99460d1e171c8ec203e182dacb9"
+version: "master of 2020-05-26 (no releases)"
+licence: GPL-3.0
+measures:
+  af: {call: "adapter:deepbeat", form: view}
+entry: py/bench/adapters/af_signal.py
+install: archive
+keep: [deepbeat.h5]
+fits:
+  signals: [ppg]
+counts: "No counts. The repository's pretrained multi-task model (deepbeat.h5) loads with tf.keras.models.load_model(compile=False). Each 30-second window's first 25 seconds of light (PPG) are resampled to 32 a second (scipy resample_poly, 32/125 on af-ppg) and scaled to between 0 and 1, which gives the 800 samples the network takes; the paper says the windows were also band-pass filtered without giving the band, so no filter is added. The rhythm output's larger class is the answer, AF being class 1. The quality output is not used to withhold an answer: the paper's figures are on windows it called excellent, and here every window is answered. A window with a gap or a flat signal gets no answer."
+env:
+  python: "3.12"
+  packages:
+    - "Pygments==2.21.0"
+    - "absl-py==2.5.1"
+    - "astunparse==1.6.3"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "flatbuffers==26.12.11"
+    - "gast==0.7.0"
+    - "google-pasta==0.2.0"
+    - "grpcio==1.86.1"
+    - "h5py==3.14.0"
+    - "idna==3.22"
+    - "keras==3.16.0"
+    - "libclang==18.1.1"
+    - "markdown-it-py==4.4.0"
+    - "mdurl==0.1.2"
+    - "ml_dtypes==0.7.0"
+    - "namex==0.1.0"
+    - "numpy==2.5.5"
+    - "opt_einsum==3.4.0"
+    - "optree==0.20.0"
+    - "packaging==26.4"
+    - "protobuf==7.37.0"
+    - "requests==2.34.2"
+    - "rich==15.0.0"
+    - "scipy==1.18.1"
+    - "six==1.17.0"
+    - "tensorflow==2.22.0"
+    - "termcolor==3.4.0"
+    - "typing_extensions==4.16.0"
+    - "urllib3==2.8.1"
+    - "wheel==0.48.0"
+    - "wrapt==2.5.2"
+trained_on: ["Stanford's cardioversion and exercise stress test cohorts and the IEEE signal processing cup set, wrist light from a Samsung Simband (Torres-Soto and Ashley 2020); not MIMIC"]
+reported: []

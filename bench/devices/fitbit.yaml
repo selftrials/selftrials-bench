@@ -1,0 +1,119 @@
+id: fitbit
+title: Fitbit
+maker: Fitbit (Google)
+wearable: fitbit
+about: "Fitbit's bands and watches, which call sleep and wake from movement and pulse, work out heart rate from the wrist's light sensor and count steps from its motion sensor. No open dataset the bench holds has their answers yet, so Fitbit appears here only through figures from published validation studies, each with who was measured and who paid."
+outputs: []
+measured:
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Fitbit Sense 2
+    people: 33
+    who: "Healthy adults aged 20 to 50 with no sleep disorder."
+    reference: "Polysomnography during one inpatient night, scored in 30-second stretches."
+    obtained: "Fitbit's own sleep stages; the paper does not say how they were exported."
+    cite: "Robbins R, Weaver MD, Sullivan JP, et al. Sensors 2024;24(20):6532."
+    url: https://doi.org/10.3390/s24206532
+    funded_by: "Oura Ring Inc., with the clinical-research centre supported by Harvard Catalyst (NIH award UL1 TR002541) and Brigham and Women's Hospital."
+    maker_ties: "None with Fitbit; the study was paid for by Oura, a competing maker, and the first author sits on Oura's medical advisory board."
+    figures:
+      - { metric: cohen-kappa, value: 0.52 }
+      - { metric: accuracy, value: 0.91 }
+      - { metric: sleep-found, value: 0.95 }
+      - { metric: wake-found, value: 0.677 }
+    note: "Sleep found and wake found are each person's own share, averaged over people; wake found is read from the four-stage table. Stretches the watch did not record were counted as wake. Two of 35 people had no Fitbit data."
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Fitbit Sense
+    people: 37
+    who: "Adults at a hospital sleep clinic, both patients with suspected sleep apnoea and healthy volunteers (whole study: 62 people, 52 of them men, mean age 46)."
+    reference: "Polysomnography in a hospital sleep clinic over an 8-hour lights-out period, scored in 30-second stretches."
+    obtained: "Exported or viewed in the Fitbit app with its default settings; longer stretches split into 30-second ones."
+    cite: "Schyvens AM, Peters B, Van Oost NC, et al. Sleep Adv 2025;6(2):zpaf021."
+    url: https://doi.org/10.1093/sleepadvances/zpaf021
+    funded_by: "Flanders Innovation & Entrepreneurship (VLAIO), grant HBC.2021.0387."
+    maker_ties: "None declared."
+    figures:
+      - { metric: sleep-found, value: 0.9333 }
+      - { metric: wake-found, value: 0.4880 }
+    note: "Both figures are the average of each person's share. The paper's kappa is left out because it does not say whether it is two-class."
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Fitbit Charge 5
+    people: 39
+    who: "Adults at a hospital sleep clinic, both patients with suspected sleep apnoea and healthy volunteers (whole study: 62 people, 52 of them men, mean age 46)."
+    reference: "Polysomnography in a hospital sleep clinic over an 8-hour lights-out period, scored in 30-second stretches."
+    obtained: "Exported or viewed in the Fitbit app with its default settings; longer stretches split into 30-second ones."
+    cite: "Schyvens AM, Peters B, Van Oost NC, et al. Sleep Adv 2025;6(2):zpaf021."
+    url: https://doi.org/10.1093/sleepadvances/zpaf021
+    funded_by: "Flanders Innovation & Entrepreneurship (VLAIO), grant HBC.2021.0387."
+    maker_ties: "None declared."
+    figures:
+      - { metric: sleep-found, value: 0.9168 }
+      - { metric: wake-found, value: 0.4751 }
+    note: "Both figures are the average of each person's share. The paper's kappa is left out because it does not say whether it is two-class."
+  - task: sleep-wake-night
+    placement: wrist
+    condition: night
+    model: Fitbit Alta HR
+    people: 20
+    who: "Healthy young adults aged 18 to 35 with no sleep disorder (whole study: 34 people, 22 of them women, mean age 28)."
+    reference: "Polysomnography in a sleep laboratory over three nights in a row with 8 hours in bed, scored in 30-second stretches."
+    obtained: "Fitbit's own 30-second stages, exported through Fitabase, a licensed data platform, because Fitbit offers no stretch-by-stretch export of its own."
+    cite: "Chinoy ED, Cuellar JA, Huwa KE, et al. Sleep 2021;44(5):zsaa291."
+    url: https://doi.org/10.1093/sleep/zsaa291
+    funded_by: "The US Office of Naval Research (Code 34)."
+    maker_ties: "None declared; no device company paid for or took part in the study."
+    figures:
+      - { metric: accuracy, value: 0.90 }
+      - { metric: sleep-found, value: 0.95 }
+      - { metric: wake-found, value: 0.54 }
+    note: "Stretches from all nights pooled, including one night on which people were woken every hour on purpose. The paper's only kappa is prevalence-adjusted (PABAK), so it is left out."
+  - task: heart-rate-activity
+    placement: wrist
+    condition: activity
+    model: Fitbit Charge 2
+    people: 53
+    who: "Adults aged 18 to 54 (32 women, 21 men), chosen so that all six Fitzpatrick skin tones were about equally represented."
+    reference: "A chest ECG patch (Bittium Faros 180)."
+    obtained: "Fitbit's own heart rate. The main text says it came from Fitbit's app, while the supplement says it needed another app to export."
+    cite: "Bent B, Goldstein BA, Kibbe WA, Dunn JP. npj Digit Med 2020;3:18."
+    url: https://doi.org/10.1038/s41746-020-0226-6
+    funded_by: "The first author's Duke FORGE Fellowship."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mae-bpm, value: 12.8 }
+    note: "Five minutes of treadmill walking, brisk enough to reach about half of maximum heart rate. Each person's mean error was averaged over people; at seated rest it was 7.3. The figures are in the paper's supplementary Table 3."
+  - task: heart-rate-activity
+    placement: wrist
+    condition: activity
+    model: Fitbit Charge 4
+    people: 20
+    who: "Healthy adults, mean age 24; 23 took part and 3 were dropped for an unusable reference ECG."
+    reference: "A medically certified Holter ECG (Mind Media NeXus-10 MKI)."
+    obtained: "Fitbit's own heart rate in exercise mode, downloaded through the Fitbit Web API every 1 to 5 seconds."
+    cite: "Nissen M, Slim S, Jäger K, et al. JMIR Form Res 2022;6(3):e33635."
+    url: https://doi.org/10.2196/33635
+    funded_by: "The German Federal Ministry of Health (grant ZMVI1-2519DAT400)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mae-bpm, value: 8.589 }
+    note: "About 20 minutes per person across ten tasks, from lying down and typing to stairs and squats, compared second by second after the clocks were lined up by correlation. Brisk walking alone gave 6.09."
+  - task: steps-walk
+    placement: wrist
+    condition: walk
+    model: Fitbit Ionic
+    people: 66
+    who: "Older adults aged 61 to 85 without a walking impairment, recruited from the community."
+    reference: "Steps counted by hand by an observer during 5-minute walks on a level treadmill."
+    obtained: "Read off the watch's own step count at the end of each walk."
+    cite: "Mora-Gonzalez J, Gould ZR, Moore CC, et al. Int J Behav Nutr Phys Act 2022;19:117."
+    url: https://doi.org/10.1186/s12966-022-01350-9
+    funded_by: "The US National Institute on Aging (NIH grant 5R01AG049024)."
+    maker_ties: "None declared."
+    figures:
+      - { metric: mape, value: 4.16 }
+    note: "The walks were on a treadmill at a set 4.8 km/h (3.0 mph), which is far easier to count than the steps of an ordinary day that the bench's own task scores; slower walks gave much larger errors. Worn on the dominant wrist."

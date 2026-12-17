@@ -1,0 +1,58 @@
+{
+  "task": "vo2max-lab-test",
+  "device": {
+    "id": "apple-watch-mixed-models"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T08:06:38Z",
+  "seconds": 1,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "lambe-2025",
+      "digest": "sha256:d7450656270e79f1bb392db3c5b1f85cf0a65c0b221fa8f9562937912d5909a9",
+      "people": 28,
+      "total": 28,
+      "missed": [],
+      "units": 28,
+      "metrics": {
+        "mae-ml-kg-min": {
+          "value": 6.9157,
+          "low": 5.0942,
+          "high": 9.0061
+        },
+        "within-1-met": {
+          "value": 0.2857,
+          "low": 0.142,
+          "high": 0.4643
+        },
+        "bias-ml-kg-min": {
+          "value": -6.0736,
+          "low": -8.4217,
+          "high": -3.8442
+        },
+        "loa-low-ml-kg-min": {
+          "value": -18.2587,
+          "low": -22.5078,
+          "high": -13.2551
+        },
+        "loa-high-ml-kg-min": {
+          "value": 6.1116,
+          "low": 2.4832,
+          "high": 9.0181
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

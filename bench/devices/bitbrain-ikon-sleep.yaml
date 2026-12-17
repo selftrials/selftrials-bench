@@ -1,0 +1,12 @@
+id: bitbrain-ikon-sleep
+title: Bitbrain IKON Sleep
+maker: Bitbrain
+about: The IKON Sleep is a soft headband from Bitbrain that records brain activity from two dry sensors on the forehead, with movement and a light sensor beside them. Its own sleep stages, worked out by Bitbrain's model from the headband's brain signal, are scored here against three sleep scorers' agreed stages from a full sleep-lab recording on the same nights.
+outputs:
+  - task: sleep-stages-night
+    dataset: boas-2024
+    source: "The stage_ai column of each headband night's events file (sub-N/eeg/sub-N_task-Sleep_acq-headband_events.tsv), one stage per 30 seconds."
+    made_by: "The dataset's README: Bitbrain trained a deep learning model on the scorers' agreed stages, by cross-validation on these same headband nights, and stage_ai is its answer."
+    how: "Each 30-second stretch of each person's first night takes the stage the headband gave it, with N1 and N2 counted as light sleep. A stretch it marked as artefact takes the stage it gave last, as a device’s latest answer stands until its next: 3.5% of stretches, though 74% of sub-1’s night."
+    trained_here: true
+measured: []

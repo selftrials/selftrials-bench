@@ -1,0 +1,163 @@
+{
+  "task": "cadence-walk",
+  "algorithm": {
+    "id": "oak-forest",
+    "repo": "https://github.com/onnela-lab/forest",
+    "commit": "7ba88ee9597d6bd19344c2487a3d1427b35aebf7"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T09:05:55Z",
+  "seconds": 26,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:00bf49a7f9c7989c94fb08800abf5bf47da2979a8226620c2dff1752390f4b07"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "oxwalk-2022",
+      "device": "axivity-ax3",
+      "digest": "sha256:67533955d2666670de378067f4a79761464b480a3d1cb8cd3c6f59f8f8cba188",
+      "people": 33,
+      "total": 33,
+      "missed": [],
+      "units": 490,
+      "metrics": {
+        "mae-steps-min": {
+          "value": 6.2872,
+          "low": 4.0198,
+          "high": 9.2759
+        },
+        "within-10-pct": {
+          "value": 0.7755,
+          "low": 0.6629,
+          "high": 0.86
+        },
+        "bias-steps-min": {
+          "value": -3.7483,
+          "low": -6.3207,
+          "high": -1.6163
+        },
+        "loa-low-steps-min": {
+          "value": -28.1162,
+          "low": -40.2443,
+          "high": -17.0042
+        },
+        "loa-high-steps-min": {
+          "value": 20.6197,
+          "low": 12.7236,
+          "high": 29.0302
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "placement": {
+          "wrist": {
+            "device": "axivity-ax3",
+            "people": 33,
+            "total": 33,
+            "missed": [],
+            "metrics": {
+              "mae-steps-min": {
+                "value": 6.2872,
+                "low": 4.0198,
+                "high": 9.2759
+              },
+              "within-10-pct": {
+                "value": 0.7755,
+                "low": 0.6629,
+                "high": 0.86
+              },
+              "bias-steps-min": {
+                "value": -3.7483,
+                "low": -6.3207,
+                "high": -1.6163
+              },
+              "loa-low-steps-min": {
+                "value": -28.1162,
+                "low": -40.2443,
+                "high": -17.0042
+              },
+              "loa-high-steps-min": {
+                "value": 20.6197,
+                "low": 12.7236,
+                "high": 29.0302
+              }
+            }
+          },
+          "hip": {
+            "device": "axivity-ax3-hip",
+            "people": 33,
+            "total": 33,
+            "missed": [],
+            "metrics": {
+              "mae-steps-min": {
+                "value": 3.6197,
+                "low": 2.4414,
+                "high": 5.0825
+              },
+              "within-10-pct": {
+                "value": 0.8592,
+                "low": 0.785,
+                "high": 0.9212
+              },
+              "bias-steps-min": {
+                "value": -2.7262,
+                "low": -4.275,
+                "high": -1.5022
+              },
+              "loa-low-steps-min": {
+                "value": -15.4605,
+                "low": -20.2181,
+                "high": -10.4785
+              },
+              "loa-high-steps-min": {
+                "value": 10.008,
+                "low": 7.3671,
+                "high": 11.825
+              }
+            }
+          },
+          "paired": {
+            "of": "hip - wrist",
+            "people": 33,
+            "metrics": {
+              "mae-steps-min": {
+                "value": -2.6676,
+                "low": -5.0751,
+                "high": -0.7288
+              },
+              "within-10-pct": {
+                "value": 0.0837,
+                "low": 0.029,
+                "high": 0.1457
+              },
+              "bias-steps-min": {
+                "value": 1.022,
+                "low": -1.0071,
+                "high": 3.2427
+              },
+              "loa-low-steps-min": {
+                "value": 12.6558,
+                "low": 1.6628,
+                "high": 24.208
+              },
+              "loa-high-steps-min": {
+                "value": -10.6117,
+                "low": -19.4411,
+                "high": -2.6842
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

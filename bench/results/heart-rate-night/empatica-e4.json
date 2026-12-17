@@ -1,0 +1,53 @@
+{
+  "task": "heart-rate-night",
+  "device": {
+    "id": "empatica-e4"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T02:05:00Z",
+  "seconds": 1,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 4525,
+      "metrics": {
+        "mae-bpm": {
+          "value": 1.1848,
+          "low": 0.7228,
+          "high": 1.7804
+        },
+        "within-5-bpm": {
+          "value": 0.9675,
+          "low": 0.9486,
+          "high": 0.9842
+        },
+        "within-10-bpm": {
+          "value": 0.9856,
+          "low": 0.9745,
+          "high": 0.9948
+        },
+        "bias-bpm": {
+          "value": 0.2829,
+          "low": -0.1836,
+          "high": 0.9038
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

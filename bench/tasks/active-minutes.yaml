@@ -1,0 +1,33 @@
+id: active-minutes
+title: Active minutes during activity
+about: "Watches and rings count your active minutes: minutes of moderate or harder activity, the ones health guidelines ask for 150 of a week. Here each method counts the active minutes in each stretch of a lab activity from movement alone, and is checked against the minutes the breath shows were at 3 METs or more."
+takes: [accel]
+gives: active-minutes
+measure: active-minutes
+condition: activity
+at: { kind: spans }
+unit: stretch of an activity's third to fifth minutes, up to 3 minutes
+status: "Provisional: two lab studies of 25 and 17 people, in five-minute bouts. HAbitsLab's 25 all live with obesity, and a MET here is the standard 1 kcal per kg an hour, not their own resting rate."
+metric: { id: mae-min, name: "Mean error, minutes", better: lower, about: "The average gap between the method's active minutes and the breath's in one stretch, over every stretch of every person together." }
+also:
+  - { id: within-1-min, name: Within one minute, better: higher, about: "The share of stretches where the method's count is within one minute of the breath's." }
+  - { id: bias-min, name: "Mean difference, minutes", better: zero, about: "The method's active minutes less the breath's, averaged over stretches: below zero means it counts too few." }
+  - { id: loa-low-min, name: "Lower limit of agreement", better: zero, about: "The mean difference less 1.96 standard deviations of the differences: 95 in 100 stretches sit above it." }
+  - { id: loa-high-min, name: "Upper limit of agreement", better: zero, about: "The mean difference plus 1.96 standard deviations of the differences: 95 in 100 stretches sit below it." }
+  - { id: answered, name: Share of stretches answered, better: higher, about: "The share of scored stretches the method gave a count for." }
+note: "A minute is active when the energy the breath shows over it is at least 3 METs, taking one MET as 1 kcal per kg of the person's own weight an hour, as the Compendium of Physical Activities does (Ainsworth and colleagues, Med Sci Sports Exerc 2011;43:1575-81); the energy is the one the energy-activity task scores, by Weir's equation. Only the third to fifth minutes of each 5-minute activity are counted, once breathing has settled; minutes the breath does not cover split a stretch in two. A method is told each stretch and answers how many of its minutes were moderate or harder; a count of 5-second epochs may give part of a minute. Each dataset stays under its own heading."
+datasets:
+  - id: habitslab-2025
+    people: 25
+    at: given
+    unit: stretch of a logged activity's third to fifth minutes, as the cart covers them
+    devices: [fossil-sport-gen-4, actigraph-gt3x-plus]
+    reference: "Energy each minute from a Vyaire Vmax Encore metabolic cart, breath by breath, by Weir's equation, in 25 adults with obesity (BMI 30 and over) in a lab in Chicago, through twelve 5-minute activities from typing and lying down to running at 4 mph and a step test."
+    split: { kind: all, note: "Every person with a cart file is scored and nothing here is trained by the bench. Only the activities the authors' log marks to include are scored. The method sees the Fossil Sport smartwatch on the dominant wrist (20 a second, ranked) and, as a second run, the ActiGraph GT3X+ on the opposite hip (60 a second). Per kilogram, a resting person with obesity burns less than 1 kcal an hour, so fewer of their minutes reach 3 standard METs than the same effort would in a lighter person." }
+  - id: weee-2022
+    people: 17
+    at: given
+    unit: stretch of a phase's third to fifth minutes, as the mask covers them
+    device: empatica-e4
+    reference: "Energy each minute from oxygen uptake measured by a VO2 Master Analyzer mask, by Weir's equation at an exchange ratio of 0.85, in 17 healthy adults in Cambridge, UK, through about 5 minutes each of sitting, standing, cycling at two speeds and running at two speeds."
+    split: { kind: all, note: "Every person is scored and nothing here is trained. The method sees an Empatica E4 on the non-dominant wrist (acceleration 32 a second). P14's sheet gives the same start for the last four phases, before the first, so only P14's sitting and standing are scored." }

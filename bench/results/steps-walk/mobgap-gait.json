@@ -1,0 +1,105 @@
+{
+  "task": "steps-walk",
+  "algorithm": {
+    "id": "mobgap-gait",
+    "repo": "https://github.com/mobilise-d/mobgap",
+    "commit": "5865121bb1432b987aedbcbade74c4f694e90d91"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T09:30:42Z",
+  "seconds": 22,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:4ed0f4c9fece4a4d5c298c70b517d3b82f9897035a6f0c2a547ee6420cc94edb"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "oxwalk-2022",
+      "device": "axivity-ax3",
+      "digest": "sha256:67533955d2666670de378067f4a79761464b480a3d1cb8cd3c6f59f8f8cba188",
+      "people": 39,
+      "total": 39,
+      "missed": [],
+      "units": 39,
+      "metrics": {
+        "mape": {
+          "value": 92.211,
+          "low": 82.5416,
+          "high": 102.4399
+        },
+        "mae-steps": {
+          "value": 1493.359,
+          "low": 1004.9006,
+          "high": 2056.4705
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "placement": {
+          "wrist": {
+            "device": "axivity-ax3",
+            "outside_fits": true,
+            "people": 39,
+            "total": 39,
+            "missed": [],
+            "metrics": {
+              "mape": {
+                "value": 92.211,
+                "low": 82.5416,
+                "high": 102.4399
+              },
+              "mae-steps": {
+                "value": 1493.359,
+                "low": 1004.9006,
+                "high": 2056.4705
+              }
+            }
+          },
+          "hip": {
+            "device": "axivity-ax3-hip",
+            "outside_fits": true,
+            "people": 39,
+            "total": 39,
+            "missed": [],
+            "metrics": {
+              "mape": {
+                "value": 28.3801,
+                "low": 19.2797,
+                "high": 39.1311
+              },
+              "mae-steps": {
+                "value": 187.9744,
+                "low": 132.6385,
+                "high": 253.1878
+              }
+            }
+          },
+          "paired": {
+            "of": "hip - wrist",
+            "people": 39,
+            "metrics": {
+              "mape": {
+                "value": -63.8309,
+                "low": -78.4583,
+                "high": -49.2225
+              },
+              "mae-steps": {
+                "value": -1305.3846,
+                "low": -1889.0019,
+                "high": -804.2397
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+name: Propose a task
+description: A new thing to work out from a wearable's signal, or a new dataset for a task that exists.
+title: "Task: "
+labels: [task]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A task is one question with known right answers (`bench/tasks/<task>.yaml`): what is worked out, how it is scored, and openly licensed datasets whose every file is pinned by its sha256. selftrials holds only data its licence lets anyone download, and lists the rest without holding it.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would be worked out
+      description: From which signal, worn where, giving what (for example, breaths a minute from a chest strap's motion).
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Datasets with known answers
+      description: For each, a link, its licence, how many people, and how the right answers were measured.
+    validations:
+      required: true
+  - type: textarea
+    id: score
+    attributes:
+      label: How it would be scored
+      description: The metric, and anything that makes it fair, such as stretches left out or how people are averaged.
+  - type: textarea
+    id: algorithms
+    attributes:
+      label: Open algorithms to run on it
+      description: Public repositories with an open licence that already do this.

@@ -1,0 +1,15 @@
+id: lambe-2026
+title: Lambe 2026, Apple Watch Series 10 VO2max against a lab test
+url: https://github.com/rorylambe/applewatch-validation/tree/6408f5d6586b723afc0504b00ccf92445699d554/series10
+doi: 10.1016/j.mcpdig.2026.100357
+licence: { name: Creative Commons Attribution 4.0 International (data; the analysis code is MIT), url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Lambe R, Schumann M, Donnelly L, et al. Accuracy of VO2max Estimates From Apple Watch Series 10. Mayo Clinic Proceedings: Digital Health 2026;4(2):100357. https://doi.org/10.1016/j.mcpdig.2026.100357"
+version: "GitHub commit 6408f5d6586b723afc0504b00ccf92445699d554 (2026-11-10)"
+download: https://raw.githubusercontent.com/rorylambe/applewatch-validation/6408f5d6586b723afc0504b00ccf92445699d554/
+digest: "sha256:e19ec2102b4576070867d030e93d3b78bf7d814a8cfdf9f25807778bb58e27d8"
+files:
+  - { path: README.md, sha256: "8a3010d9c29d1a473fada86cf79ff1012e0aa095e76b192445e5c3bf77b27273", bytes: 1308 }
+  - { path: LICENSE-DATA, sha256: "fd079747de93ff2d49a368708294ade85dfca31a1c8ad0d7f5ec51370e629f0c", bytes: 18949 }
+  - { path: series10/README.md, sha256: "6e5280a6c3ccef3bb62cc8d7b155759d76c6b0e04e5fcc13b46c1f46fe6b8a6f", bytes: 5710 }
+  - { path: series10/vo2max_data.csv, sha256: "aa1fc60bbe98a110a9fcf5c30153501d7f67a198e984da8143d99f8bf4c572fe", bytes: 1864 }

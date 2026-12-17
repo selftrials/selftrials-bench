@@ -1,0 +1,52 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Every task, algorithm and result file reads as the site reads it
+        run: uv run --locked --project py/bench selftrials-bench check
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: The runner's tests that need no Docker, from the pull request's own tree; no image is built
+        working-directory: py/bench
+        env:
+          SELFTRIALS_BENCH_NO_DOCKER: "1"
+        run: uv run --locked pytest -q
+
+  sign-off:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Every commit carries a Developer Certificate of Origin sign-off by its author
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            author="$(git log -1 --format='%an <%ae>' "$c")"
+            if ! git log -1 --format=%B "$c" | grep -qiF "Signed-off-by: $author"; then
+              echo "::error::$(git log -1 --format='%h %s' "$c") has no 'Signed-off-by: $author' line. Add one with 'git commit --amend -s --no-edit' (or 'git rebase --signoff $BASE' for several commits), then 'git push --force'; CONTRIBUTING.md says what it means."
+              missing=1
+            fi
+          done
+          exit $missing

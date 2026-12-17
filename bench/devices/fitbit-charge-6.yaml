@@ -1,0 +1,17 @@
+id: fitbit-charge-6
+title: Fitbit Charge 6
+maker: Fitbit (Google)
+wearable: fitbit
+about: The Charge 6 is a Fitbit band, worn on the wrist, that works out heart rate from its light sensor. Its own heart rate, a reading every two or three seconds through people's own exercise sessions over about two months, is scored here against a Polar H10 chest strap worn at the same time.
+outputs:
+  - task: heart-rate-activity
+    dataset: larcher-2026
+    source: "The associated_device_records of each session file in the Zenodo record's raw_sessions_final.zip where associated_device_name is FitbitFile: the band's own heart rate with its time, beside the Polar strap's."
+    made_by: "The record's README calls it the Fitbit's heart rate, sampled less often than once a second; the authors exported it from Fitbit's own service. selftrials signed no Fitbit or Google terms to get it."
+    how: "Each band reading inside a session is paired with the strap's reading stamped at the same second, on every person the band has a reading for; a reading with no strap reading at that second, or a strap reading of 0, is left out and counted."
+  - task: training-load-activity
+    dataset: larcher-2026
+    source: "The associated_device_records of each session file in the Zenodo record's raw_sessions_final.zip where associated_device_name is FitbitFile."
+    made_by: "The record's README calls it the Fitbit's heart rate, sampled less often than once a second; the authors exported it from Fitbit's own service. selftrials signed no Fitbit or Google terms to get it."
+    how: "Banister's TRIMP by the task's fixed rule on the band's own heart rate: each whole minute of the session the mean of the readings stamped in it, a minute without one taking the minute before's; a session is answered only where its readings fall in half its minutes or more."
+measured: []

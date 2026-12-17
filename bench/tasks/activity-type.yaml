@@ -1,0 +1,45 @@
+id: activity-type
+title: What you were doing, minute by minute
+about: "Watches tell you when you walked, ran or cycled, and log it without being asked. Here each method names the activity in every minute of a lab session from movement alone, and is checked against what the person was actually doing: lying down, sitting or standing, walking, running, cycling, sweeping, or stepping up and down a step."
+takes: [accel]
+gives: activity
+measure: activity
+condition: activity
+at: { kind: windows, width_s: 60, step_s: 60 }
+unit: one minute wholly inside one activity
+status: "Provisional: two lab studies of 25 and 17 people, in five-minute bouts of set activities, not a day of free living. HAbitsLab's 25 all live with obesity."
+metric: { id: cohen-kappa, name: "Cohen's kappa", better: higher, about: "How much more often the method names the same activity as the study's log than chance would, over every scored minute of every person together; 1 is perfect and 0 is no better than chance." }
+also:
+  - { id: accuracy, name: Accuracy, better: higher, about: "The share of scored minutes the method names the same activity as the study's log." }
+  - { id: sedentary-found, name: Sitting or standing found, better: higher, about: "Of the minutes spent sitting or standing, the share the method called sedentary." }
+  - { id: walk-found, name: Walking found, better: higher, about: "Of the minutes spent walking, the share the method called walking." }
+  - { id: run-found, name: Running found, better: higher, about: "Of the minutes spent running, the share the method called running." }
+  - { id: cycle-found, name: Cycling found, better: higher, about: "Of the minutes spent cycling, the share the method called cycling." }
+  - { id: walk-precision, name: Walking calls right, better: higher, about: "Of the minutes the method called walking, the share the person was walking." }
+note: "A minute is scored only where it lies wholly inside one activity the study logged, so the minutes either side of a change are not. An activity outside the bench's eight (sleep, rest, sedentary, walk, run, cycle, stairs, household), such as squats, wall push-ups or an aerobics video, is not scored, and a method is never told when one starts. Lying down still is rest; sitting and standing still are sedentary, WEEE's quiet sitting included. Each dataset stays under its own heading: the people, the devices and the activities differ. No method is scored yet: the open activity classifiers found for wrist movement (the University of Oxford's, trained on CAPTURE-24) are licensed for academic use only, and the bench scores only code anyone may use."
+datasets:
+  - id: habitslab-2025
+    people: 25
+    unit: one minute wholly inside one logged activity
+    devices: [fossil-sport-gen-4, actigraph-gt3x-plus]
+    reference: "The activity log the staff kept in a lab in Chicago, with each activity's start and stop: 25 adults with obesity (BMI 30 and over) through twelve 5-minute activities, each followed by 5 minutes of rest. Scored here: typing, reading and standing while fidgeting (sedentary), lying down (rest), walking at 2 and 3.5 mph (walk), running at 4 mph (run), sweeping (household) and a step test (stairs)."
+    split: { kind: all, note: "Every person with an activity log and a cart file is scored and nothing here is trained by the bench. Only the activities the authors' log marks to include are scored (the log has no such column for nine people, whose every activity is kept); the rests between activities were not logged, so they are not scored. The method sees the Fossil Sport smartwatch on the dominant wrist (20 a second, ranked) and, as a second run, the ActiGraph GT3X+ on the opposite hip (60 a second)." }
+  - id: weee-2022
+    people: 17
+    unit: one minute wholly inside one phase
+    device: empatica-e4
+    reference: "The study sheet's start of each phase, in a lab in Cambridge, UK: 17 healthy adults through about 5 minutes each of sitting, standing, cycling at two speeds and running at two speeds on a treadmill."
+    split: { kind: all, note: "Every person is scored and nothing here is trained. The method sees an Empatica E4 on the non-dominant wrist (acceleration 32 a second). Each phase runs until the next one starts. P14's sheet gives the same start for the last four phases, before the first, so only P14's sitting and standing are scored. On the treadmill the E4's wrist acceleration barely rises, which the energy task also found." }
+listed:
+  - id: capture-24
+    title: CAPTURE-24, a day of free living with a wrist accelerometer and a body camera
+    url: https://doi.org/10.5287/bodleian:NGx0JOMP5
+    people: 151
+    reference: "About a day each of free living, wrist Axivity AX3 at 100 a second, annotated from a wearable camera's photographs and a sleep diary into over 200 activity codes."
+    why: "Not held yet. CC BY 4.0, but it comes as one archive of several gigabytes, more than the bench's disk budget for this round, and no open method could yet be scored on it."
+  - id: oxwalk-2022
+    title: OxWalk, free-living walking with steps marked from video
+    url: https://doi.org/10.5287/bodleian:NGx0JOMP5
+    people: 39
+    reference: Steps marked from a chest camera's video over about an hour of free living.
+    why: "Held, but it marks steps only: a minute with no steps could be sitting, standing or cycling, so it gives no activity for most minutes. Its walking is scored on steps-walk and cadence-walk."

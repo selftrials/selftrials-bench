@@ -1,0 +1,76 @@
+{
+  "task": "af-ppg",
+  "algorithm": {
+    "id": "siamaf",
+    "repo": "https://github.com/chengstark/SiamAF",
+    "commit": "c05be9e37d2013d0817aafc5b2e72b2f7649e95e"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T16:08:31Z",
+  "seconds": 47,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:ed3cc732a899b386ab775154df473d53442e9ad7400c3c511ec6d74fda25e3d9"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "mimic-perform-af-2022",
+      "digest": "sha256:bbe80845862830c3e6b9d325d27e0e6398358b7481200c9587b5fa0df69f2fb2",
+      "people": 35,
+      "total": 35,
+      "missed": [],
+      "units": 1391,
+      "metrics": {
+        "af-balanced-accuracy": {
+          "value": 0.9598,
+          "low": 0.9168,
+          "high": 0.9938
+        },
+        "af-sensitivity": {
+          "value": 0.9433,
+          "low": 0.8708,
+          "high": 0.9944
+        },
+        "af-specificity": {
+          "value": 0.9763,
+          "low": 0.9185,
+          "high": 1.0
+        },
+        "af-f1": {
+          "value": 0.961,
+          "low": 0.9173,
+          "high": 0.9937
+        },
+        "af-precision": {
+          "value": 0.9795,
+          "low": 0.9255,
+          "high": 1.0
+        },
+        "af-episodes-found": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "af-episode-precision": {
+          "value": 0.8478,
+          "low": 0.5333,
+          "high": 1.0
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "finger"
+    }
+  ]
+}

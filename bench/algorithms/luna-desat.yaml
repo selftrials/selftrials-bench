@@ -1,0 +1,25 @@
+id: luna-desat
+title: Luna DESAT, oxygen desaturations an hour
+about: "Luna's DESAT command (luna-base, Shaun Purcell's toolkit for sleep recordings) finds dips in a night's SpO2. Readings under 50% or over 100% and sudden jumps of more than 10 points are set aside as artefact. A rolling baseline is the median of the last 120 seconds of readings that are neither artefact nor already in a dip, from at least 30 of them. A dip starts when SpO2 falls more than 3 points under it and ends when SpO2 climbs back to within 1.5 points of the baseline it started from; one of 10 seconds or more counts."
+repo: https://github.com/remnrem/luna-base
+commit: "57a33a62457ec42928550cb27aa67de0995df3b5"
+version: "1.9.0, then master to 2026-12-12"
+licence: GPL-3.0
+measures:
+  apnea: {call: "adapter:luna_desat", form: view}
+entry: py/bench/adapters/oximetry.py
+install: archive
+build:
+  - "make -j4 LGBM=0 luna"
+keep: [luna]
+fits:
+  signals: [spo2]
+counts: "No counts. Each night's SpO2, once a second from the view (on UCDDB, which stores the oximeter's reading 8 times a second, the last stored in each second), is written to an EDF a second a record, with each second the oximeter gave no reading written as 0, which DESAT sets aside as out of range. luna night.edf -s 'DESAT sig=SpO2' runs with every setting at its default, and the answer is DESAT's N, the dips it counted, over T_VALID, the hours of readings it kept. Luna is built from source with LightGBM left out (make LGBM=0 luna), since DESAT needs nothing from it; the commit is master's of 2026-12-12, since v1.9.0 does not build without LightGBM and DESAT's source is the same in both. A night with under an hour of kept readings is left unanswered."
+env:
+  python: "3.12"
+  apt: [g++, make, zlib1g-dev, libfftw3-dev]
+  runtime_apt: [libgomp1, libfftw3-double3]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing: its thresholds are fixed rules"]
+reported: []

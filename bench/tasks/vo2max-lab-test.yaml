@@ -1,0 +1,44 @@
+id: vo2max-lab-test
+title: VO2max against a lab exercise test
+about: VO2max, the most oxygen the body can take up in a minute per kilogram, is what watches sell as cardio fitness. A watch estimates it from heart rate on walks and runs; here each estimate is checked against VO2max measured from the breath in a lab, on a treadmill test run to exhaustion.
+takes: [ppg, accel]
+gives: vo2max
+measure: vo2max
+condition: lab-test
+at: { kind: spans }
+unit: one person's lab test
+status: "Provisional: three small studies of 19 to 35 people; the Garmin fēnix 6's 19 are under the bench's floor of 20."
+metric: { id: mae-ml-kg-min, name: "Mean error, ml/kg/min", better: lower, about: "The average gap between the watch's VO2max and the lab's, in millilitres of oxygen per kilogram per minute, over people." }
+also:
+  - { id: within-1-met, name: "Within 3.5 ml/kg/min", better: higher, about: "The share of people whose watch VO2max is within 3.5 ml/kg/min (one MET) of the lab's, the larger of the two differences the INTERLIVE network calls clinically relevant (Molina-Garcia and colleagues, Sports Medicine 2022)." }
+  - { id: bias-ml-kg-min, name: "Mean difference, ml/kg/min", better: zero, about: "The watch's VO2max less the lab's, averaged over people: below zero means it reads low." }
+  - { id: loa-low-ml-kg-min, name: "Lower limit of agreement", better: zero, about: "The mean difference less 1.96 standard deviations of the differences: 95 in 100 people's watch readings sit above it." }
+  - { id: loa-high-ml-kg-min, name: "Upper limit of agreement", better: zero, about: "The mean difference plus 1.96 standard deviations of the differences: 95 in 100 people's watch readings sit below it." }
+note: "Each dataset gives one pair of numbers a person, the watch's VO2max and the lab's, with no signal an open method could read, so only the watches are scored for now; open methods need ACTES, listed below. The lab's VO2max is the highest 30-second average of oxygen uptake in every dataset: Lambe's carts report it that way, and Carrier's paper found it the window the fēnix 6 agreed with best, 30 seconds being the window most labs use. The watches form their estimates in daily life (Apple from outdoor walks and runs over the days around the test; the fēnix 6 from a 10 to 15 minute outdoor run), so none is formed from the lab test itself. Each dataset stays under its own heading: the people, the carts and the protocols differ. Figures are each dataset's people resampled 2000 times. Mean absolute percentage error, which all three papers report, is not a bench metric; the device pages give it beside each paper's."
+datasets:
+  - id: lambe-2025
+    people: 28
+    reference: "VO2max from a COSMED Quark CPET cart, the highest 30-second average of oxygen uptake in a maximal treadmill test on a modified Åstrand protocol, in healthy adults in Dublin (15 women and 15 men enrolled)."
+    split: { kind: all, note: "Every person the authors include is scored: 28 of 30. Two did not reach VO2max by the authors' rule (at least two of: heart rate within 10 beats of 220 less age, an exchange ratio of 1.15, a rated exertion of 17, a plateau in oxygen uptake), and the sheet's inclusion flag leaves them out. People wore their own Apple Watch or were lent a Series 9 or Ultra 2 for 5 to 10 days: 15 Series 9, 6 Ultra 2, 2 Series 8, 2 SE 2 and one each of Series 5, 6 and 7 are scored together, as the paper scores them." }
+  - id: lambe-2026
+    people: 35
+    reference: "VO2max from a COSMED Quark CPET cart, the highest 30-second average of oxygen uptake in a maximal treadmill test on a modified Åstrand protocol, in healthy adults in Dublin (20 women and 20 men enrolled)."
+    split: { kind: all, note: "Every person the authors include is scored: 35 of 40. One did not reach VO2max, and four had no Apple Watch estimate within a week of the test; the sheet's inclusion flag leaves all five out. Everyone wore an Apple Watch Series 10 on watchOS 11." }
+  - id: carrier-2025
+    people: 19
+    reference: "VO2max from a ParvoMedics TrueOne 2400 cart, the highest 30-second average of oxygen uptake in a graded treadmill test, in active and sedentary adults (11 men and 8 women, mean age 25.5)."
+    split: { kind: all, note: "19 people, under the bench's floor of 20, so the figure is provisional. The sheet holds 20; one has the watch's estimate and no lab result. The fēnix 6's estimate scored is the one it gave after a 10 to 15 minute outdoor run, the one the paper scores; the sheet also holds the watch's estimate after the lab test, which had seen the test itself, so it is pinned and left unread. The lab's VO2max over 4 breaths, 15 seconds and 1 minute is kept in each recording and not scored. The sheet's blood oxygen readings belong to a task the bench does not have yet." }
+listed:
+  - id: actes-cycloergometer
+    title: ACTES, cycle ergometer tests of teenage athletes
+    url: https://physionet.org/content/actes-cycloergometer-exercise/
+    licence: { name: Open Data Commons Attribution License v1.0, url: https://opendatacommons.org/licenses/by/1-0/ }
+    people: 18
+    reference: Breath-by-breath oxygen uptake in a maximal cycle test, with ECG beat intervals beside it.
+    why: Not held yet. It has no consumer device, but its beat intervals and power are what an open VO2max method reads, so it is the dataset that will score them.
+  - id: malaga-treadmill-2021
+    title: Treadmill maximal exercise tests from the Exercise Physiology and Human Performance Lab, Malaga
+    url: https://physionet.org/content/treadmill-exercise-cardioresp/1.0.1/
+    people: 857
+    reference: Breath-by-breath gas analysis and ECG heart rate in 992 graded treadmill tests.
+    why: "Its licence allows research use only and forbids passing access on, which the bench's open terms can't keep."

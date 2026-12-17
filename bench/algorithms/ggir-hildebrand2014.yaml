@@ -1,0 +1,23 @@
+id: ggir-hildebrand2014
+title: GGIR moderate-to-vigorous minutes (Hildebrand 2014 cut-points)
+about: "GGIR's own count of moderate-to-vigorous activity on raw acceleration: each 5-second epoch's ENMO, how far the acceleration's length rises above 1 g, is set against GGIR's default moderate threshold of 100 mg, the wrist cut-point Hildebrand and colleagues found against measured oxygen uptake (Medicine & Science in Sports & Exercise 2014). Every epoch at or over it is moderate or harder, with no bouts, as GGIR's part 5 counts it."
+repo: https://github.com/wadpac/GGIR
+commit: "8e091b717fc9a72046406002797d524ca2a460d1"
+version: "3.4-0"
+licence: Apache-2.0
+measures:
+  active-minutes: {call: "adapter:MVPA[ggir]", form: view}
+entry: py/bench/adapters/ggir_activity.py
+install: archive
+keep: [R/load_params.R, R/g.applymetrics.R]
+fits:
+  signals: [accel]
+  placement: [wrist]
+counts: "No counts. Raw acceleration in g on the device's own even grid from the recording's start. GGIR's own two R files at this commit, load_params.R and g.applymetrics.R, are sourced in R 4.2 from Debian 12 rather than the whole GGIR package, whose other parts need arrow and a long build: load_params() gives the default moderate threshold (threshold.mod, 100 mg) and g.applymetrics() the ENMO of each 5-second epoch, which is put in mg as GGIR's part 1 does. A stretch's answer is its epochs at or over the threshold times 5 seconds, in minutes, unbouted, as GGIR's part 5 reports MVPA time; a stretch with a gap in the acceleration has no answer. GGIR's defaults are wrist cut-points, so a hip run is outside what they were made for."
+env:
+  python: "3.12"
+  runtime_apt: [r-base-core, r-cran-zoo]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing here: one threshold, 100 mg, from Hildebrand and colleagues' adults and children in their own lab with a GENEActiv and an ActiGraph on the wrist; not these datasets"]
+reported: []

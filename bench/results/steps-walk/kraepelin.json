@@ -1,0 +1,103 @@
+{
+  "task": "steps-walk",
+  "algorithm": {
+    "id": "kraepelin",
+    "repo": "https://github.com/coredevices/PebbleOS",
+    "commit": "6d0f7ad8933db0aaa73ebbeedd6f7a600fe9484d"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T09:03:31Z",
+  "seconds": 5,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:3e4850898e39b6acde829a4fbff3fbf5dd6f1fdc43983262b7bd7b932db1990b"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "oxwalk-2022",
+      "device": "axivity-ax3",
+      "digest": "sha256:67533955d2666670de378067f4a79761464b480a3d1cb8cd3c6f59f8f8cba188",
+      "people": 39,
+      "total": 39,
+      "missed": [],
+      "units": 39,
+      "metrics": {
+        "mape": {
+          "value": 32.4144,
+          "low": 14.8826,
+          "high": 55.7609
+        },
+        "mae-steps": {
+          "value": 186.4359,
+          "low": 128.1391,
+          "high": 256.2359
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "placement": {
+          "wrist": {
+            "device": "axivity-ax3",
+            "people": 39,
+            "total": 39,
+            "missed": [],
+            "metrics": {
+              "mape": {
+                "value": 32.4144,
+                "low": 14.8826,
+                "high": 55.7609
+              },
+              "mae-steps": {
+                "value": 186.4359,
+                "low": 128.1391,
+                "high": 256.2359
+              }
+            }
+          },
+          "hip": {
+            "device": "axivity-ax3-hip",
+            "people": 39,
+            "total": 39,
+            "missed": [],
+            "metrics": {
+              "mape": {
+                "value": 14.6464,
+                "low": 10.1428,
+                "high": 19.8074
+              },
+              "mae-steps": {
+                "value": 147.5128,
+                "low": 93.584,
+                "high": 214.975
+              }
+            }
+          },
+          "paired": {
+            "of": "hip - wrist",
+            "people": 39,
+            "metrics": {
+              "mape": {
+                "value": -17.768,
+                "low": -39.372,
+                "high": -1.3606
+              },
+              "mae-steps": {
+                "value": -38.9231,
+                "low": -121.284,
+                "high": 39.3423
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

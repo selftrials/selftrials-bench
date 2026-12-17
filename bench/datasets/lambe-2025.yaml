@@ -1,0 +1,15 @@
+id: lambe-2025
+title: Lambe 2025, Apple Watch VO2max against a lab test
+url: https://github.com/rorylambe/applewatch-validation/tree/6408f5d6586b723afc0504b00ccf92445699d554/series9
+doi: 10.1371/journal.pone.0323741
+licence: { name: Creative Commons Attribution 4.0 International (data; the analysis code is MIT), url: https://creativecommons.org/licenses/by/4.0/ }
+access: open
+cite: "Lambe R, O'Grady B, Baldwin M, Doherty C. Investigating the accuracy of Apple Watch VO2 max measurements: A validation study. PLOS ONE 2025;20(5):e0323741. https://doi.org/10.1371/journal.pone.0323741"
+version: "GitHub commit 6408f5d6586b723afc0504b00ccf92445699d554 (2026-11-10)"
+download: https://raw.githubusercontent.com/rorylambe/applewatch-validation/6408f5d6586b723afc0504b00ccf92445699d554/
+digest: "sha256:d7450656270e79f1bb392db3c5b1f85cf0a65c0b221fa8f9562937912d5909a9"
+files:
+  - { path: README.md, sha256: "8a3010d9c29d1a473fada86cf79ff1012e0aa095e76b192445e5c3bf77b27273", bytes: 1308 }
+  - { path: LICENSE-DATA, sha256: "fd079747de93ff2d49a368708294ade85dfca31a1c8ad0d7f5ec51370e629f0c", bytes: 18949 }
+  - { path: series9/README.md, sha256: "04193c5183cdd1f09c3a06b6c57c28ffae545c27f4951685da91feed66647ddd", bytes: 5239 }
+  - { path: series9/vo2max_data.csv, sha256: "3517b1a5506723f53c8c0e498cff8d0e94dc7f519a7e46fa591c023262f8fb4b", bytes: 1293 }

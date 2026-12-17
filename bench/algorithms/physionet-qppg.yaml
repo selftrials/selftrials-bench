@@ -1,0 +1,21 @@
+id: physionet-qppg
+title: PhysioNet Cardiovascular Signal Toolbox qppg beats
+about: "qppg, the PPG beat detector of the PhysioNet Cardiovascular Signal Toolbox (Vest, Da Poian, Li and others, Clifford Lab, 2018), run under GNU Octave. It is Wei Zong's wabp detector for arterial pressure, retuned by Qiao Li for the PPG: the signal's rising slope is summed over 170 ms, a beat is found where that sum passes an adaptive threshold learnt over the first 8 seconds, a 340 ms lockout follows, and each beat is placed at the pulse's onset. It reads PPG alone."
+repo: https://github.com/cliffordlab/PhysioNet-Cardiovascular-Signal-Toolbox
+commit: "eec46e75e0b95c379ecb68cb0ebee0c4c9f54605"
+version: "master to 2022-10-27, after v0.2.2"
+licence: "GPL-2.0-or-later (qppg.m's own header; the toolbox is BSD-3-Clause)"
+measures:
+  hrv: {call: "adapter:HRV[qppg]", form: view}
+entry: py/bench/adapters/ppg_hr.py
+install: archive
+fetch: [Tools/PPG_Tools/qppg.m]
+keep: [Tools/PPG_Tools/qppg.m]
+counts: "No counts. Through the night the whole recording's light, the E4's 64 a second, goes once to qppg(data, fs) under GNU Octave 7.3 (Debian 12's) with every other setting at its default, as the toolbox's own Analyze_ABP_PPG_Waveforms calls it, and the onsets it returns are the beats. The beats feed the task's fixed rule for everyone: RMSSD of neighbouring intervals that are both normal (300 to 2000 ms, within 20% of the window's median) in each five minutes, with no answer where under 30 such pairs are. That RMSSD is the toolbox's own runrmssd formula, the root mean square of the differences between neighbouring intervals, on the pairs the task's rule keeps. Only qppg.m is fetched from the toolbox at the commit, since its whole archive is 423 MB of example data. The light is read as the view gives it. Scored here on 16 December 2026: mean error 14.3 ms (8.96 to 20.2) with 98% of windows answered, ahead of NeuroKit2's beats through the same rule (24.0)."
+env:
+  python: "3.12"
+  runtime_apt: [octave]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing: its thresholds are fixed rules, tuned by its authors on arterial pressure and PPG from intensive care (MIMIC)"]
+reported: []

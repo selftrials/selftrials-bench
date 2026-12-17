@@ -1,0 +1,225 @@
+{
+  "task": "active-minutes",
+  "algorithm": {
+    "id": "ggir-hildebrand2014",
+    "repo": "https://github.com/wadpac/GGIR",
+    "commit": "8e091b717fc9a72046406002797d524ca2a460d1"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T19:19:02Z",
+  "seconds": 16,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:0a58ce8e2ef1ee4214058929f34a8a2da403161e3ae5c7334004cfe402063a2a"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "habitslab-2025",
+      "device": "fossil-sport-gen-4",
+      "digest": "sha256:785c2984c3b7fd15f9fc4da11f7db007437d7389dc52f86c92e56d50549628a3",
+      "people": 25,
+      "total": 25,
+      "missed": [],
+      "units": 207,
+      "metrics": {
+        "mae-min": {
+          "value": 0.7868,
+          "low": 0.662,
+          "high": 0.9145
+        },
+        "within-1-min": {
+          "value": 0.7101,
+          "low": 0.6507,
+          "high": 0.766
+        },
+        "bias-min": {
+          "value": -0.5268,
+          "low": -0.7096,
+          "high": -0.3439
+        },
+        "loa-low-min": {
+          "value": -2.9984,
+          "low": -3.3014,
+          "high": -2.6375
+        },
+        "loa-high-min": {
+          "value": 1.9448,
+          "low": 1.7559,
+          "high": 2.1279
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist",
+      "splits": {
+        "placement": {
+          "wrist": {
+            "device": "fossil-sport-gen-4",
+            "people": 25,
+            "total": 25,
+            "missed": [],
+            "metrics": {
+              "mae-min": {
+                "value": 0.7868,
+                "low": 0.662,
+                "high": 0.9145
+              },
+              "within-1-min": {
+                "value": 0.7101,
+                "low": 0.6507,
+                "high": 0.766
+              },
+              "bias-min": {
+                "value": -0.5268,
+                "low": -0.7096,
+                "high": -0.3439
+              },
+              "loa-low-min": {
+                "value": -2.9984,
+                "low": -3.3014,
+                "high": -2.6375
+              },
+              "loa-high-min": {
+                "value": 1.9448,
+                "low": 1.7559,
+                "high": 2.1279
+              },
+              "answered": {
+                "value": 1.0,
+                "low": 1.0,
+                "high": 1.0
+              }
+            }
+          },
+          "hip": {
+            "device": "actigraph-gt3x-plus",
+            "outside_fits": true,
+            "people": 25,
+            "total": 25,
+            "missed": [],
+            "metrics": {
+              "mae-min": {
+                "value": 0.7458,
+                "low": 0.5997,
+                "high": 0.9031
+              },
+              "within-1-min": {
+                "value": 0.7198,
+                "low": 0.6621,
+                "high": 0.7752
+              },
+              "bias-min": {
+                "value": -0.741,
+                "low": -0.8986,
+                "high": -0.592
+              },
+              "loa-low-min": {
+                "value": -3.0299,
+                "low": -3.3588,
+                "high": -2.6509
+              },
+              "loa-high-min": {
+                "value": 1.5478,
+                "low": 1.4499,
+                "high": 1.6119
+              },
+              "answered": {
+                "value": 1.0,
+                "low": 1.0,
+                "high": 1.0
+              }
+            }
+          },
+          "paired": {
+            "of": "hip - wrist",
+            "people": 25,
+            "metrics": {
+              "mae-min": {
+                "value": -0.041,
+                "low": -0.1554,
+                "high": 0.0697
+              },
+              "within-1-min": {
+                "value": 0.0097,
+                "low": -0.0287,
+                "high": 0.0514
+              },
+              "bias-min": {
+                "value": -0.2142,
+                "low": -0.3585,
+                "high": -0.0818
+              },
+              "loa-low-min": {
+                "value": -0.0315,
+                "low": -0.3223,
+                "high": 0.256
+              },
+              "loa-high-min": {
+                "value": -0.3969,
+                "low": -0.5828,
+                "high": -0.2207
+              },
+              "answered": {
+                "value": 0.0,
+                "low": 0.0,
+                "high": 0.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "weee-2022",
+      "digest": "sha256:8b3f2cc30b4db3094d42c5e1a9138d2846b848d979f300b8f9279548e4d20c70",
+      "people": 17,
+      "total": 17,
+      "missed": [],
+      "units": 83,
+      "metrics": {
+        "mae-min": {
+          "value": 0.6805,
+          "low": 0.5163,
+          "high": 0.859
+        },
+        "within-1-min": {
+          "value": 0.7831,
+          "low": 0.6914,
+          "high": 0.8659
+        },
+        "bias-min": {
+          "value": -0.5802,
+          "low": -0.8306,
+          "high": -0.3281
+        },
+        "loa-low-min": {
+          "value": -2.7996,
+          "low": -3.1828,
+          "high": -2.3195
+        },
+        "loa-high-min": {
+          "value": 1.6391,
+          "low": 1.3307,
+          "high": 1.9718
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

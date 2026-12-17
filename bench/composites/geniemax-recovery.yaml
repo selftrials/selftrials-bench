@@ -1,0 +1,118 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: geniemax-recovery
+maker: GenieMax
+name: Recovery
+family: recovery
+type: null
+open: true
+code: https://github.com/satayutata/geniemax-core/blob/476550124c9e3fa08de40dbc99b11db4bd3186eb/Sources/GenieMax/Scores.swift#L8-L12
+licence: MIT
+scale: 0 to 100. Green is 67 and up, yellow 34 to 66, red under 34.
+about: >-
+  One score for how ready your body is today, from last night's HRV, resting heart rate, breathing and sleep
+  against your own baselines, worked out on an iPhone from a WHOOP 5.0 or MG strap's own signals.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: published
+    says: >-
+      100 x Phi(0.55 zHRV - 0.20 zRHR - 0.10 zBreathing + 0.15 zSleep), where Phi gives the share of a normal
+      curve below a z, and each z is taken against the baseline before tonight. A missing breathing or sleep term
+      counts as 0, with no renormalising.
+    sources: [code-scores, code-engine, how-it-works]
+  inputs:
+    state: published
+    says: >-
+      Sleep HRV (mean RMSSD in deep sleep, else in all sleep), resting heart rate (lowest 5-minute average while
+      asleep), breathing rate while asleep, and the engine's own Sleep Score. HRV and resting heart rate are
+      required.
+    sources: [code-engine, code-sleep, method-notes]
+  weights:
+    state: published
+    says: >-
+      HRV 0.55, resting heart rate 0.20, breathing rate 0.10, Sleep Score 0.15. The code's own notes call them
+      hand-set, to be calibrated against WHOOP later.
+    sources: [code-scores, method-notes]
+  baseline:
+    state: published
+    says: >-
+      Each input keeps a running average and spread: log HRV over about the last 7 nights (weight 0.25 on each new
+      night), the others over about 30 (weight 0.0645). There is no score until HRV and resting heart rate each
+      have 7 nights.
+    sources: [code-baseline, code-engine]
+  version:
+    state: partly
+    says: >-
+      Tagged 1.0.0 on 21 June 2026, with no release notes or changelog. Only documentation has changed since.
+    sources: [repo-tags, repo-commits]
+  validation:
+    state: not-published
+    says: >-
+      Not tested against any outcome. Its golden-vector tests pin the numbers against code changes; they do not
+      check the score against how anyone felt or performed.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [readme, method-notes]
+inputs:
+  - name: Sleep HRV (mean RMSSD in deep sleep, as a log)
+    type: hrv.rmssd.nightly
+    task: hrv-night
+    sources: [code-engine, code-sleep]
+  - name: Resting heart rate (lowest 5-minute average while asleep)
+    type: hr.resting
+    task: resting-hr-night
+    sources: [code-sleep]
+  - name: Breathing rate while asleep
+    type: resp_rate.nightly
+    task: breathing-rate-night
+    sources: [code-sleep]
+  - name: Total sleep against an 8-hour need (through the Sleep Score)
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [code-sleep]
+  - name: Sleep efficiency (through the Sleep Score)
+    type: sleep.efficiency
+    task: sleep-wake-night
+    sources: [code-sleep]
+  - name: Deep and REM share of sleep (through the Sleep Score)
+    task: sleep-stages-night
+    sources: [code-sleep]
+sources:
+  code-scores:
+    title: "geniemax-core: the Recovery formula, in code"
+    url: https://github.com/satayutata/geniemax-core/blob/476550124c9e3fa08de40dbc99b11db4bd3186eb/Sources/GenieMax/Scores.swift
+    year: 2026
+  code-engine:
+    title: "geniemax-core: nightly Recovery against your baselines"
+    url: https://github.com/satayutata/geniemax-core/blob/476550124c9e3fa08de40dbc99b11db4bd3186eb/Sources/GenieMax/RecoveryEngine.swift
+    year: 2026
+  code-baseline:
+    title: "geniemax-core: running baselines and their weights"
+    url: https://github.com/satayutata/geniemax-core/blob/476550124c9e3fa08de40dbc99b11db4bd3186eb/Sources/GenieMax/Baseline.swift
+    year: 2026
+  code-sleep:
+    title: "geniemax-core: sleep-window HRV, resting heart rate, breathing and Sleep Score"
+    url: https://github.com/satayutata/geniemax-core/blob/476550124c9e3fa08de40dbc99b11db4bd3186eb/Sources/GenieMax/SleepStaging.swift#L274-L317
+    year: 2026
+  method-notes:
+    title: "geniemax-core: in-app method notes for each metric"
+    url: https://github.com/satayutata/geniemax-core/blob/476550124c9e3fa08de40dbc99b11db4bd3186eb/Sources/GenieMax/MetricMethod.swift#L109-L120
+    year: 2026
+  how-it-works:
+    title: "geniemax-core: how it works, every formula"
+    url: https://github.com/satayutata/geniemax-core/blob/476550124c9e3fa08de40dbc99b11db4bd3186eb/docs/HOW-IT-WORKS.md
+    year: 2026
+  readme:
+    title: "geniemax-core: README"
+    url: https://github.com/satayutata/geniemax-core/blob/476550124c9e3fa08de40dbc99b11db4bd3186eb/README.md
+    year: 2026
+  repo-tags:
+    title: "geniemax-core: tags (one, 1.0.0)"
+    url: https://github.com/satayutata/geniemax-core/tags
+    year: 2026
+  repo-commits:
+    title: "geniemax-core: commit history"
+    url: https://github.com/satayutata/geniemax-core/commits/476550124c9e3fa08de40dbc99b11db4bd3186eb
+    year: 2026

@@ -1,0 +1,148 @@
+{
+  "task": "training-load-activity",
+  "algorithm": {
+    "id": "biosppy-ppg",
+    "repo": "https://github.com/scientisst/BioSPPy",
+    "commit": "c9bb683acec74c49a75c1d7e285df238eba693b7"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T20:05:19Z",
+  "seconds": 49,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:90ed04e464cbd00dc76609316f3ac5ddc52322aa593d7d4f8c9415f2b48366da"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "ppg-dalia-2019",
+      "digest": "sha256:475de50419816dd6e620f0c56187c16bfdd064ac70c3046eecdb8470f1270778",
+      "people": 15,
+      "total": 15,
+      "missed": [],
+      "units": 15,
+      "metrics": {
+        "mae-trimp": {
+          "value": 15.0883,
+          "low": 7.3002,
+          "high": 25.726
+        },
+        "within-10-pct": {
+          "value": 0.2667,
+          "low": 0.0667,
+          "high": 0.4667
+        },
+        "bias-trimp": {
+          "value": -1.2713,
+          "low": -14.322,
+          "high": 8.9176
+        },
+        "loa-low-trimp": {
+          "value": -48.7501,
+          "low": -82.2715,
+          "high": -4.8203
+        },
+        "loa-high-trimp": {
+          "value": 46.2074,
+          "low": 21.2217,
+          "high": 60.4817
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "galaxyppg-2025",
+      "digest": "sha256:165be0a268150f211206f3537f3ae63d9fd1636c56ddeaae55e5764f862ebd58",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 22,
+      "metrics": {
+        "mae-trimp": {
+          "value": 8.9037,
+          "low": 7.1855,
+          "high": 10.74
+        },
+        "within-10-pct": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "bias-trimp": {
+          "value": -8.9037,
+          "low": -10.74,
+          "high": -7.1855
+        },
+        "loa-low-trimp": {
+          "value": -17.2754,
+          "low": -20.2761,
+          "high": -13.4213
+        },
+        "loa-high-trimp": {
+          "value": -0.5321,
+          "low": -3.1473,
+          "high": 1.3717
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "wrist"
+    },
+    {
+      "id": "ptt-ppg-2022",
+      "digest": "sha256:9388db4cd097f52a14b569c5e60b255ed27a609eb52e177003f0e282eb3a1efd",
+      "people": 22,
+      "total": 22,
+      "missed": [],
+      "units": 66,
+      "metrics": {
+        "mae-trimp": {
+          "value": 0.6661,
+          "low": 0.4525,
+          "high": 0.9272
+        },
+        "within-10-pct": {
+          "value": 0.3182,
+          "low": 0.2121,
+          "high": 0.4394
+        },
+        "bias-trimp": {
+          "value": 0.5048,
+          "low": 0.1986,
+          "high": 0.8003
+        },
+        "loa-low-trimp": {
+          "value": -1.3625,
+          "low": -2.1994,
+          "high": -0.6375
+        },
+        "loa-high-trimp": {
+          "value": 2.3722,
+          "low": 1.5599,
+          "high": 3.0648
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        }
+      },
+      "placement": "finger"
+    }
+  ]
+}

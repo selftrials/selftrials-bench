@@ -1,0 +1,108 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: openstrap-strain
+maker: OpenStrap
+name: Strain
+family: load
+type: null
+open: true
+code: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/lib/src/onehz/clinical/load_trimp.dart
+licence: AGPL-3.0
+scale: 0 to 21, with no named bands. A day with no activity scores 0.
+about: >-
+  How hard your heart worked while you were awake, on a 0 to 21 scale, worked out on your phone from a WHOOP
+  strap's own heart rate.
+checked: 2026-12-16
+transparency:
+  formula:
+    state: published
+    says: >-
+      Each waking minute's share of heart-rate reserve x earns Banister's training load x times c e^(bx), less
+      what your quiet waking level earns; minutes at 40 percent of reserve or more count in full, quieter ones
+      net out and never go below 0. The total over 400 (capped at 1), u, becomes 21 ln(1 + 14u) / ln 15.
+    sources: [code-strain, algorithms]
+  inputs:
+    state: published
+    says: >-
+      Heart rate for each waking minute, resting heart rate, a maximum heart rate from your age, and your sex
+      (which picks Banister's constants). Steps and calories never enter it.
+    sources: [code-strain, app-strain-inputs, app-max-hr]
+  weights:
+    state: published
+    says: >-
+      Each minute is weighted by Banister's published curve: 0.64 e^(1.92x) for men, 0.86 e^(1.67x) for women.
+      The top of the scale (400) and its curvature (15) are the project's own, set against a table of example days.
+    sources: [code-strain]
+  baseline:
+    state: published
+    says: >-
+      Resting heart rate is the median of your last 28 nights. The quiet waking level is the median of your last 28
+      days' typical waking heart rate (3 days needed, settled at 7). Maximum heart rate is 208 minus 0.7 times age.
+    sources: [code-strain, app-strain-inputs, app-max-hr]
+  version:
+    state: partly
+    says: >-
+      The analytics package has no tagged release; its changelog lists TRIMP fixes under "Unreleased". The strain
+      code last changed on 3 December 2026, and the app stamps an algorithm version on each scored day.
+    sources: [analytics-changelog, strain-history, app-algo-version, app-releases]
+  validation:
+    state: not-published
+    says: >-
+      Not tested against any outcome. The tests only check that example days (rest, a walk, a run, a hard
+      session) land in set ranges on the 0 to 21 scale.
+    by: none
+    paid_by: none
+    checked: 2026-12-16
+    sources: [strain-tests]
+inputs:
+  - name: Heart rate for each waking minute
+    type: hr
+    task: heart-rate-activity
+    sources: [code-strain, app-strain-inputs]
+  - name: Resting heart rate (median of the last 28 nights)
+    type: hr.resting
+    task: resting-hr-night
+    sources: [code-strain, app-strain-inputs]
+  - name: Age, for a maximum heart rate of 208 minus 0.7 times age
+    task: null
+    sources: [app-max-hr]
+  - name: Sex, which picks Banister's constants
+    task: null
+    sources: [code-strain]
+sources:
+  code-strain:
+    title: "OpenStrap analytics: training load and the 0 to 21 strain, in code"
+    url: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/lib/src/onehz/clinical/load_trimp.dart
+    year: 2026
+  algorithms:
+    title: "OpenStrap analytics: algorithm index"
+    url: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/ALGORITHMS.md
+    year: 2026
+  analytics-changelog:
+    title: "OpenStrap analytics: changelog"
+    url: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/CHANGELOG.md
+    year: 2026
+  strain-history:
+    title: "OpenStrap analytics: change history of the strain code"
+    url: https://github.com/OpenStrap/analytics/commits/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/lib/src/onehz/clinical/load_trimp.dart
+    year: 2026
+  strain-tests:
+    title: "OpenStrap analytics: strain scale tests on example days"
+    url: https://github.com/OpenStrap/analytics/blob/856a1f2e18a5f6df6ef6260b0cb824a947bec9e9/test/onehz/strain_calibration_test.dart
+    year: 2026
+  app-strain-inputs:
+    title: "OpenStrap app: what feeds the day's strain"
+    url: https://github.com/OpenStrap/edge/blob/415e32bfb8882e88c822c9e6b8d5caa2d9c87472/lib/compute/onehz_pipeline.dart#L1306-L1506
+    year: 2026
+  app-max-hr:
+    title: "OpenStrap app: maximum heart rate from age"
+    url: https://github.com/OpenStrap/edge/blob/415e32bfb8882e88c822c9e6b8d5caa2d9c87472/lib/compute/hr_max.dart#L67-L72
+    year: 2026
+  app-algo-version:
+    title: "OpenStrap app: algorithm version and its notes"
+    url: https://github.com/OpenStrap/edge/blob/415e32bfb8882e88c822c9e6b8d5caa2d9c87472/lib/compute/derivation_engine.dart#L2020-L2048
+    year: 2026
+  app-releases:
+    title: "OpenStrap app: releases"
+    url: https://github.com/OpenStrap/edge/releases
+    year: 2026

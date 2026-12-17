@@ -1,0 +1,95 @@
+# A composite score's card: what can be said honestly about a score that has no true answer to check against.
+# Every fact names its sources by key; a fact not found is "not-published" with the date it was looked for.
+id: oura-sleep-score
+maker: Oura
+name: Sleep Score
+family: sleep
+type: sleep_score.oura
+open: false
+code: null
+licence: null
+scale: 0 to 100, where 85 and up is Optimal, 70 to 84 Good, 60 to 69 Fair and 59 or below Pay attention
+about: How well you slept, from how long, how soundly and how deeply you slept, and when.
+checked: 2026-12-16
+terms: "Built from Oura's public pages only. Nothing here comes from Oura's API or from an Oura ring, and Oura's own scores are never fitted or imitated."
+transparency:
+  formula:
+    state: partly
+    says: >-
+      Oura gives a target for each of seven contributors, such as 7 to 9 hours asleep, 85% efficiency and about 90
+      minutes of REM. How they add up to one number is not published.
+    sources: [oura-sleep-contributors, oura-sleep-blog, oura-sleep-score]
+  inputs:
+    state: published
+    says: >-
+      Seven contributors: total sleep, efficiency, restfulness, REM sleep, deep sleep, latency and timing. Naps count
+      toward all but latency.
+    sources: [oura-sleep-contributors, oura-sleep-score]
+  weights:
+    state: partly
+    says: Oura says total sleep time counts most. No share is given for the other six.
+    sources: [oura-sleep-score, oura-sleep-contributors]
+  baseline:
+    state: partly
+    says: >-
+      Most contributors are compared with general targets for adults from the American Academy of Sleep Medicine, some
+      adjusted for age. Timing follows your chronotype, over a window Oura doesn't give.
+    sources: [oura-sleep-contributors]
+  version:
+    state: not-published
+    says: No version number or changelog for the score.
+    checked: 2026-12-16
+    sources: [oura-sleep-score, oura-sleep-contributors, oura-sleep-blog]
+  validation:
+    state: partly
+    says: >-
+      A study of 29 people over 4 to 8 weeks found night-to-night changes in the score went only weakly with how well
+      people said they slept (Spearman 0.38). The accuracy study Oura cites tests sleep stages, not the score.
+    by: independent
+    paid_by: "Japanese public research grants (JST ASPIRE and JSPS)"
+    sources: [neigel-2025, oura-sleep-blog]
+inputs:
+  - name: Total sleep
+    type: sleep.duration
+    task: sleep-totals-night
+    sources: [oura-sleep-contributors]
+  - name: Efficiency (time asleep out of time in bed)
+    type: sleep.efficiency
+    task: sleep-wake-night
+    sources: [oura-sleep-contributors]
+  - name: Restfulness (wake-ups, movement and getting up)
+    task: sleep-wake-night
+    sources: [oura-sleep-contributors]
+  - name: REM sleep
+    type: sleep.stage.rem.duration
+    task: sleep-stages-night
+    sources: [oura-sleep-contributors]
+  - name: Deep sleep
+    type: sleep.stage.deep.duration
+    task: sleep-stages-night
+    sources: [oura-sleep-contributors]
+  - name: Latency (time to fall asleep)
+    type: sleep.latency
+    task: sleep-wake-night
+    sources: [oura-sleep-contributors]
+  - name: Timing (midpoint of your sleep)
+    type: sleep.midpoint
+    task: sleep-wake-night
+    sources: [oura-sleep-contributors]
+sources:
+  oura-sleep-contributors:
+    title: "Oura: Sleep contributors"
+    url: https://support.ouraring.com/hc/en-us/articles/360057792293
+    year: 2026
+  oura-sleep-score:
+    title: "Oura: Sleep Score"
+    url: https://support.ouraring.com/hc/en-us/articles/360025445574
+    year: 2026
+  oura-sleep-blog:
+    title: "Oura: Your Oura Sleep Score"
+    url: https://ouraring.com/blog/sleep-score/
+    year: 2026
+  neigel-2025:
+    title: "Neigel and others: Oura sleep data against how people said they slept"
+    url: https://arxiv.org/abs/2507.19491
+    year: 2025

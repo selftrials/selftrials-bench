@@ -1,0 +1,56 @@
+{
+  "task": "heart-rate-night",
+  "algorithm": {
+    "id": "biosppy-ppg",
+    "repo": "https://github.com/scientisst/BioSPPy",
+    "commit": "c9bb683acec74c49a75c1d7e285df238eba693b7"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-16T02:03:44Z",
+  "seconds": 23,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:da2a620e8dbac10ad57185d0c123ddac11a0628bf350cf9d321da51634a068e4"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "aauwss-2025",
+      "digest": "sha256:cf2faa9bb641abdcfdb5d02029c30a6bc83c5456ae5442ed2a88608ecc130cdc",
+      "people": 13,
+      "total": 13,
+      "missed": [],
+      "units": 4525,
+      "metrics": {
+        "mae-bpm": {
+          "value": 34.1756,
+          "low": 23.9836,
+          "high": 43.137
+        },
+        "within-5-bpm": {
+          "value": 0.1841,
+          "low": 0.0564,
+          "high": 0.3471
+        },
+        "within-10-bpm": {
+          "value": 0.2292,
+          "low": 0.0803,
+          "high": 0.4082
+        },
+        "bias-bpm": {
+          "value": 34.1687,
+          "low": 23.966,
+          "high": 43.1342
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+name: Propose a dataset
+description: Recordings with known right answers that a task here could be scored on.
+title: "Dataset: "
+labels: [dataset]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A dataset is held here only when its licence lets anyone download it, and every file is pinned by its sha256 (`bench/datasets/<id>.yaml`). Each one is converted once into Body Data Standard recordings, so every algorithm for a measure runs on it with no new code beyond its converter. Data behind an agreement is listed, not held.
+  - type: input
+    id: link
+    attributes:
+      label: Where it is
+      description: Its page or DOI, and where the files download from.
+      placeholder: https://doi.org/...
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      description: The licence the files are under, such as CC BY 4.0, or the agreement it asks you to sign.
+    validations:
+      required: true
+  - type: dropdown
+    id: measures
+    attributes:
+      label: Measures it has right answers for
+      multiple: true
+      options:
+        - Heart rate
+        - HRV
+        - Resting heart rate
+        - Asleep or awake
+        - Sleep stages
+        - Steps
+        - Something else (say below)
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: What was worn
+      description: Each device, where on the body (wrist, finger, arm, chest), its raw signals and their rates, and any answers of its own the files store, such as a watch's heart rate.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: How the right answers were measured
+      description: The reference (chest ECG, sleep lab scoring, steps marked from video), who scored it, and how it lines up in time with the worn devices.
+    validations:
+      required: true
+  - type: textarea
+    id: people
+    attributes:
+      label: People and conditions
+      description: How many people, for how long, doing what (asleep, walking, daily life), and anything that sets them apart.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Known problems in the files, papers that already report results on it, or algorithms trained on it.

@@ -1,0 +1,20 @@
+id: verisense-steps
+title: Verisense step count, the repository's settings
+about: "Shimmer's open Verisense step counter (Patterson and colleagues), an R function after Gu and colleagues (2017): peaks in the acceleration's magnitude count as steps only when they pass thresholds on size, rhythm, likeness to the step before and continuity. It is made to run as an external function inside GGIR."
+repo: https://github.com/ShimmerResearch/Verisense-Toolbox
+commit: "dc18f762410abb6f347a8612c1351b28aed3d180"
+licence: MIT
+measures:
+  steps: {call: "adapter:COUNTERS[verisense-original]", form: view}
+  cadence: {call: "adapter:CADENCE[verisense-original]", form: view}
+entry: py/bench/adapters/steps.py
+install: archive
+keep: [Verisense_step_algorithm/verisense_count_steps.R]
+counts: "No counts. Raw acceleration in g is put on an even grid at 15 a second by straight-line interpolation, the rate the function expects, and the whole recording goes to verisense_count_steps() in R 4.2 from Debian 12 with the settings the repository's own myscript.R gives: c(3, 5, 15, -0.5, 3, 4, 0.001, 1.2). Maylor and colleagues' table gives a continuity window of 4 for this version where myscript.R has 3; the repository's value is run. The steps are the sum of its steps per second. For cadence each minute's steps a minute are the sum of its steps per second over the seconds whose middle falls inside that minute."
+env:
+  python: "3.12"
+  runtime_apt: [r-base-core]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["the pedometer evaluation dataset from Clemson University and a pilot dataset of Shimmer's; not this dataset"]
+reported: []

@@ -1,0 +1,43 @@
+{
+  "task": "steps-walk",
+  "device": {
+    "id": "garmin-vivosport"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-15T22:53:37Z",
+  "seconds": 1,
+  "runner": {
+    "version": "0.1.0"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "kastelic-2021",
+      "digest": "sha256:ff6e31e51ac4bf862ecb0ca6b6267f8f58936abe25a5e775ba0e3e1aaeb596e4",
+      "people": 28,
+      "total": 28,
+      "missed": [],
+      "units": 28,
+      "metrics": {
+        "mape": {
+          "value": 5.9271,
+          "low": 4.2262,
+          "high": 7.8367
+        },
+        "mae-steps": {
+          "value": 66.6429,
+          "low": 47.2491,
+          "high": 87.8937
+        }
+      },
+      "placement": "wrist"
+    }
+  ]
+}
