@@ -1,0 +1,24 @@
+{
+  "task": "af-ecg",
+  "algorithm": {
+    "id": "encase",
+    "repo": "https://github.com/hsd1503/ENCASE",
+    "commit": "4f1b933198878ff5d2edcbce225cf01a154b2ad5"
+  },
+  "by": "selftrials",
+  "status": "failed",
+  "error": "stopped at the time limit of 3600 seconds",
+  "ran_at": "2026-12-17T17:31:35Z",
+  "seconds": 3610,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:2fc81c49817d5f160c3e4a78665c69d500008a09808c3f53e5da5ef565d9b0e9"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": []
+}

@@ -1,0 +1,24 @@
+{
+  "task": "af-ecg",
+  "algorithm": {
+    "id": "construe",
+    "repo": "https://github.com/citiususc/construe",
+    "commit": "8370cd52e8da1873790cb2c522d89d1d2dbfb00a"
+  },
+  "by": "selftrials",
+  "status": "failed",
+  "error": "stopped at the time limit of 3600 seconds",
+  "ran_at": "2026-12-17T17:33:09Z",
+  "seconds": 3606,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:d5c80f63f1e29bff54f05b9fdaaf1a0efd097a2be22a859d8008e8b19a77e6cf"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": []
+}

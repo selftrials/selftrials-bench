@@ -57,7 +57,7 @@ def test_marks_inside_outside_unscored_trained_failed_and_not_run(bench: Path):
     assert by[("verisense-steps", None)]["mark"] == "not run"
     assert by[("systole-ppg", None)]["mark"] == "run failed: exit code 1: boom"
     lines = table(rows(bench))
-    assert any(re.search(r"^\d+ results scored, 15 not ranked, 1 failed; ", ln) for ln in lines)
+    assert any(re.search(r"^\d+ results scored, 15 not ranked, 3 failed; ", ln) for ln in lines)
     assert by[("espruino-bangle-steps", "mape")]["mark"] == "no published figure"
 
 

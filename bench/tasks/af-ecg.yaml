@@ -7,7 +7,7 @@ measure: af
 condition: rest
 at: { kind: spans }
 unit: one recording
-status: "Provisional: the short recordings come from AliveCor's handheld recorder, not a watch, and every method that can be run was trained elsewhere; the challenge's two winners, ENCASE and construe, were trained on these very recordings. Both now build in 2017's Python and answer correctly, but neither fits the bench's hour for 8,249 recordings: ENCASE takes 1.5 to 10 seconds a recording and construe about five minutes, against under half a second, so they are not scored yet."
+status: "Provisional: the short recordings come from AliveCor's handheld recorder, not a watch, and every method that can be run was trained elsewhere; the challenge's two winners, ENCASE and construe, were trained on these very recordings. Both build in 2017's Python and answer correctly, but neither fits the bench's hour for 8,249 recordings: ENCASE takes 1.5 to 10 seconds a recording and construe about five minutes, against under half a second. Each was run on an x86-64 machine on 2026-12-17 and stopped at the time limit, so both are published as failed."
 metric: { id: af-balanced-accuracy, name: "AF found and cleared, averaged", better: higher, about: "The mean of the share of AF recordings the method calls AF and the share of other recordings it calls not AF. It is the main score because it does not move with how much AF a dataset holds." }
 also:
   - { id: af-sensitivity, name: AF found, better: higher, about: "Of the recordings the experts read as AF, the share the method called AF. One it gives no answer for is missed, as a watch's inconclusive result misses it." }
