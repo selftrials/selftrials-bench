@@ -144,6 +144,16 @@ def test_a_starter_runs_behind_the_walls_with_the_loader_as_its_entry(pulse):
     ("sleep-wake", "sleep-wake", "simple", "sleep_wake", None),
     ("sleep-stages", "sleep-stages", "simple", "sleep_stages", 3),
     ("steps", "steps", "simple", "count_steps", None),
+    ("af-signal", "af", "view", "af", None),
+    ("af-rr", "af", "view", "af", None),
+    ("active-minutes", "active-minutes", "view", "active_minutes", None),
+    ("activity", "activity", "view", "activity", None),
+    ("apnea", "apnea", "view", "apnea", None),
+    ("breathing", "breathing", "view", "breathing", None),
+    ("cadence", "cadence", "view", "cadence", None),
+    ("energy", "energy", "view", "energy", None),
+    ("stress", "stress", "view", "stress", None),
+    ("training-load", "training-load", "view", "training_load", None),
 ])
 def test_every_starter_is_read_as_its_measure(name, measure, form, function, classes):
     path = EXAMPLES / f"{name}.py"

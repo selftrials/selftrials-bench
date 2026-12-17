@@ -30,6 +30,7 @@ BASES = {"3.12": "python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff814
 # Toolchains an archive install may build its source with in a stage of its own; Debian 12 like BASES, so what it
 # builds runs on them.
 SWIFT = {"6.2": "swift:6.2.4-bookworm@sha256:fa0727d39eaf549fc68baa39e3ad7fc661e1b4d9ee413f430899f32344957914"}
+PLATFORMS = ("linux/amd64", "linux/arm64")  # what an algorithm file's `platform` may ask for, run under emulation if need be
 LIMITS = {"seconds": 3600, "memory": "2g", "cpus": 2, "pids": 256, "tmp": "256m"}
 OUT_MAX = 200 << 20  # what a run may leave in /out; nothing caps it while the run is going
 SIZE = re.compile(r"^([1-9][0-9]{0,5})([kmg])$")
@@ -122,8 +123,12 @@ def _adapter(place: Place, alg: dict) -> Path:
 
 
 def build(place: Place, alg: dict, resolve: bool = False, log: Path | None = None) -> str:
-    """Build (or reuse) the image; returns its id. Algorithms with the same environment and adapter share one."""
-    return build_image(place.data / "build", dockerfile(alg, resolve), context(place, alg), alg, log)
+    """Build (or reuse) the image; returns its id. Algorithms with the same environment and adapter share one. An
+    algorithm file's `platform` builds it for that architecture, for wheels published for no other."""
+    platform = alg.get("platform")
+    if platform is not None and platform not in PLATFORMS:
+        raise Refused(f"{alg['id']}: platform {platform!r} is not one of {', '.join(PLATFORMS)}")
+    return build_image(place.data / "build", dockerfile(alg, resolve), context(place, alg), alg, log, platform)
 
 
 def context(place: Place, alg: dict) -> dict[str, Path]:

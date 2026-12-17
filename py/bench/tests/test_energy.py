@@ -97,6 +97,30 @@ def test_keytel_answers_nothing_without_the_persons_body_or_enough_heart_rate_an
     assert energy.keytel(view({"sex": "male", "age_band": "20-24", "mass_kg": 50.0}, np.full(60, 40.0)), at)[0] == 0.0
 
 
+def ppg_view(person: dict, seconds: int, rate: float = 64.0, gap: tuple[int, int] | None = None) -> mio.View:
+    """A light signal pulsing twice a second, 120 beats a minute, on its even grid; `gap` marks grid points missing."""
+    t = np.arange(int(seconds * rate)) / rate
+    missing = np.zeros(len(t), bool)
+    if gap:
+        missing[int(gap[0] * rate):int(gap[1] * rate)] = True
+    about = {"person": person, "device": {"placement": {"site": "wrist"}}, "duration_s": seconds,
+             "signals": {"ppg": {"channels": [{"name": "green", "light": "green"}], "rate_hz": rate}}}
+    light = np.sin(2 * np.pi * 2.0 * t) ** 3
+    return mio.View(about, {"ppg.t": t, "ppg.green": light, "ppg.even.green": light, "ppg.even.gap": missing})
+
+
+def test_keytel_finds_the_beats_in_the_light_signal_when_the_view_holds_no_heart_rate():
+    at = mio.given("windows", [60.0], 60)
+    man = {"sex": "male", "age_band": "30-34", "mass_kg": 80.0}
+    assert energy.keytel(ppg_view(man, 180), at)[0] == pytest.approx((-55.0969 + 0.6309 * 120 + 0.1988 * 80 + 0.2017 * 32) / 4.184, rel=0.01)
+
+
+def test_keytel_leaves_out_beat_intervals_across_a_gap_in_the_light():
+    t, hr = energy.heart_rate(ppg_view({}, 180, gap=(70, 120)))
+    assert not ((t > 70) & (t < 120)).any()
+    assert hr == pytest.approx(np.full(len(hr), 120.0), rel=0.02)
+
+
 def test_accelee_gets_a_multiple_of_ten_a_second():
     class Even:
         def __init__(self, rate):

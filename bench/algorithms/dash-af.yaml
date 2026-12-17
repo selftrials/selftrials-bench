@@ -1,0 +1,22 @@
+id: dash-af
+title: "Dash's AF rule: RMSSD, turning points and entropy"
+about: "Dash and colleagues' rule (Annals of Biomedical Engineering 2009;37:1701-1709) calls a stretch of 128 heartbeats atrial fibrillation when it is irregular three ways at once: the beat-to-beat changes are large for the heart rate (RMSSD), the intervals turn up and down about as often as random numbers would (the turning-point ratio), and they spread evenly across their range (Shannon entropy). It needs nothing but beat times, so watch and ring makers' published methods often start from it. Written by selftrials from the thresholds in the paper's Table 1."
+repo: https://github.com/selftrials/selftrials-bench
+commit: "2aec8d8c547ab81c316cfaa50d993afc1f81b539"
+version: "the public bench's first commit, 2026-12-16"
+licence: Apache-2.0
+measures:
+  af: {call: "adapter:dash", form: view}
+entry: py/bench/adapters/af_rr.py
+install: archive
+fetch: [py/bench/adapters/af_rr.py]
+keep: [py/bench/adapters/af_rr.py]
+fits:
+  signals: [beats]
+counts: "No counts. For each 30-second window, the 128 beat intervals ending at the last beat inside it are AF when all three hold: their RMSSD is over a tenth of their mean, their turning-point ratio (the share of intervals that are a local peak or trough) is between 0.54 and 0.77, and their Shannon entropy, with the 8 longest and 8 shortest left out and the rest in 16 equal bins, normalised by log 16, is over 0.7. A window with no beat inside it, or before the record's 128th interval, has no answer. The paper's filter for single early beats is left out. The method is the bench's own code: its adapter file is fetched from the public bench repository at the pinned commit and kept in the image."
+env:
+  python: "3.12"
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing fitted here: the thresholds are the paper's, chosen by its authors on the MIT-BIH AF database, which af-rr scores"]
+reported: []

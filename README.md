@@ -15,8 +15,8 @@ here to read, question and repeat.
   algorithm's result beside the figure its own authors report.
 - **Add your own algorithm.** One Python function in a public repository of yours, and one file here:
   [bench/CONTRIBUTING.md](bench/CONTRIBUTING.md) walks through it with a template and a section for each measure
-  (heart rate, HRV, resting heart rate, asleep or awake, sleep stages, steps), each with a starter in
-  [`bench/examples/`](bench/examples) that runs as it is. `selftrials-bench try` scores yours on the public data on
+  (heart rate, HRV, resting heart rate, sleep, steps and cadence, activity and calories, breathing, AF, sleep apnea,
+  training load, stress and VO2max), most with a starter in [`bench/examples/`](bench/examples) that runs as it is. `selftrials-bench try` scores yours on the public data on
   your own machine before you send it.
 
 Something looks wrong, or you want a new task? [Open an issue](../../issues/new/choose): there are forms to submit an

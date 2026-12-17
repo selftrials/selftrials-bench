@@ -1,9 +1,10 @@
 """Adapter: energy spent each minute, in kcal, from heart rate or from raw acceleration and the person's own body.
 
 KEYTEL is Keytel and colleagues' heart rate equation (J Sports Sci 2005;23(3):289-297, the form without VO2max),
-written here from the paper. HILDEBRAND[linear] and HILDEBRAND[nonlinear] source accelEE's own R files at the pinned
-commit (Hibbing, MIT): Hildebrand and colleagues' 2014 linear equations and Ellingson and colleagues' 2017 power curve,
-both on each second's ENMO. accelEE answers kcal per kilogram per minute; the answer here is that times the person's
+written here from the paper, on beats NeuroKit2 finds in the light signal where the view holds no heart rate or beat
+intervals. HILDEBRAND[linear] and HILDEBRAND[nonlinear] source accelEE's own R files at the pinned commit (Hibbing,
+MIT): Hildebrand and colleagues' 2014 linear equations and Ellingson and colleagues' 2017 power curve, both on each
+second's ENMO. accelEE answers kcal per kilogram per minute; the answer here is that times the person's
 mass. Each is energy's view form, fn(view, at); a minute with no answer is NaN, as the measure allows. ACTIVE[linear]
 and ACTIVE[nonlinear] are active-minutes' view form on the same per-second answers: the span's whole minutes whose
 energy is at least 3 METs, one MET being 1 kcal per kg an hour, the reference's own definition.
@@ -33,20 +34,37 @@ def body(view) -> tuple[str | None, float | None, float | None]:
     return p.get("sex"), float(mass) if mass else None, age
 
 
+def heart_rate(view) -> tuple[np.ndarray, np.ndarray] | None:
+    """Heart rate stamped at each reading or beat: the view's own, its beat intervals, or the beats NeuroKit2's
+    ppg_process finds at its defaults in the light signal, an interval across a gap in the light left out."""
+    if view.has("hr"):
+        t, cols = view.stamped("hr")
+        return t, cols["value"].astype(float)
+    if view.has("beats"):
+        t, cols = view.stamped("beats")
+        return t, 60_000.0 / next(iter(cols.values())).astype(float)
+    if not view.has("ppg"):
+        return None
+    import neurokit2 as nk
+
+    rate, chans, gap = view.even("ppg")
+    info = view.signals["ppg"]["channels"]
+    light = np.asarray(chans[next((c["name"] for c in info if c.get("light") == "green"), info[0]["name"])], float)
+    peaks = np.asarray(nk.ppg_process(light, sampling_rate=rate)[1]["PPG_Peaks"], int)
+    gaps = np.cumsum(gap)
+    whole = (gaps[peaks[1:]] == gaps[peaks[:-1]]) & ~np.asarray(gap, bool)[peaks[:-1]]
+    return peaks[1:][whole] / rate, 60.0 * rate / np.diff(peaks)[whole]
+
+
 def keytel(view, at) -> list[float]:
     """Each minute's mean heart rate in Keytel's equation for the person's sex, mass and age; below zero is zero."""
     sex, mass, age = body(view)
     n = len(at.t)
-    beats = "beats" if view.has("beats") else None
-    if sex not in ("female", "male") or mass is None or age is None or not (view.has("hr") or beats):
-        print(f"no answer: needs sex, mass, age and heart rate, and has sex={sex}, mass={mass}, age={age}, beats={bool(beats)}")
+    if sex not in ("female", "male") or mass is None or age is None or (rated := heart_rate(view)) is None:
+        print(f"no answer: needs sex, mass, age and heart rate, and has sex={sex}, mass={mass}, age={age}, "
+              f"heart rate={any(view.has(s) for s in ('hr', 'beats', 'ppg'))}")
         return [float("nan")] * n
-    if view.has("hr"):
-        t, cols = view.stamped("hr")
-        hr = cols["value"].astype(float)
-    else:  # views carry no device's worked-out heart rate, so it comes from the beat intervals
-        t, cols = view.stamped(beats)
-        hr = 60_000.0 / next(iter(cols.values())).astype(float)
+    t, hr = rated
     c, k_hr, k_mass, k_age = MEN if sex == "male" else WOMEN
     out = []
     for a, b in zip(np.asarray(at.t), np.asarray(at.end)):

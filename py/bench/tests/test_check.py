@@ -98,6 +98,9 @@ def test_what_an_algorithm_fits_is_a_list_of_placements_and_a_lowest_rate(bench:
     assert says(bench, "algorithms", "heartpy-ppg", lambda a: a.update(fits={"placement": ["wrist", "pocket"], "rate_hz_min": 0})) == [
         f"fits.placement[1] should be one of {SITES_SAY}", "fits.rate_hz_min should be at least 0.001"]
     assert says(bench, "algorithms", "heartpy-ppg", lambda a: a.update(fits={"rate_hz_min": "fast"})) == ["fits.rate_hz_min should be a number"]
+    assert says(bench, "algorithms", "heartpy-ppg", lambda a: a.update(platform="linux/amd64")) == []
+    assert says(bench, "algorithms", "heartpy-ppg", lambda a: a.update(platform="windows/386")) == [
+        "platform should be one of linux/amd64, linux/arm64"]
 
 
 def test_check_algorithm_gives_its_measures_and_placements():

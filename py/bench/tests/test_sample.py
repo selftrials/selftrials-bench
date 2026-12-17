@@ -374,3 +374,34 @@ def test_handed_reads_only_what_the_simple_form_takes():
     assert sorted(kept) == ["accel.t", "accel.x", "accel.y", "accel.z"]
     assert len(calls) == 1 and sample.same(calls, [(tuple(calls[0][0]), {})])
     assert not sample.same(np.ones(3), np.ones(3, np.float32))
+
+
+def test_handed_hands_a_measure_with_no_simple_form_the_whole_view():
+    t = np.arange(0, 120, 0.5)
+    about = {"signals": {"beats": {"channels": [{"name": "ms"}]}, "accel": {"channels": [{"name": c} for c in "xyz"]}}}
+    arrays = {"beats.t": t, "beats.ms": np.full(len(t), 800.0), **{f"accel.{c}": np.zeros(len(t), np.float32) for c in "xyz"}, "accel.t": t}
+    grid = measures.windows(120, 30, 30)
+    calls, kept = sample.handed("af", measures.View(about, arrays), grid)
+    assert kept is arrays and len(calls) == 1
+    view, starts, ends = calls[0][0]
+    assert isinstance(view, measures.View) and np.array_equal(starts, grid.t) and np.array_equal(ends, grid.end)
+
+
+def test_the_playground_scores_af_and_the_apnea_screen_by_their_own_rules(tmp_path):
+    place = Place(Path(__file__).resolve().parents[3], tmp_path)
+    assert sample.rule_kind(sample.load_task(place, "af-rr")) == {"kind": "af"}
+    assert sample.rule_kind(sample.load_task(place, "apnea-screen")) == {"kind": "screen", "suffix": "events-h", "tolerances": [], "cuts": [15]}
+    assert sample.rule_kind(sample.load_task(place, "cadence-walk"))["tolerances"] == [[10, "pct"]]
+
+
+@pytest.mark.parametrize("name, measure, function", [
+    ("cadence", "cadence", "cadence"), ("active-minutes", "active-minutes", "active_minutes"), ("af-rr", "af", "af"), ("apnea", "apnea", "apnea"),
+])
+def test_each_playground_starter_is_read_as_its_measure_by_try(name, measure, function):
+    from selftrials_bench.trying import how_called
+
+    path = Path(__file__).resolve().parents[3] / "bench" / "examples" / f"{name}.py"
+    assert how_called(path, None, None, None) == (measure, "view", function, None)
+    text = path.read_text()
+    assert len(text.splitlines()) <= 60 and f"try bench/examples/{name}.py" in text
+    assert {ln.split()[1] for ln in text.splitlines() if ln.startswith(("import ", "from "))} == {"numpy"}

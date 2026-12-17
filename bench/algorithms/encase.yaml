@@ -1,0 +1,38 @@
+id: encase
+title: "ENCASE: expert features and a deep network, the 2017 challenge's joint winner"
+about: "ENCASE (Hong, Wu, Zhou, Wang, Shang, Li and Xie, Peking University) shared first place in the 2017 PhysioNet/Computing in Cardiology Challenge, which asked for normal rhythm, AF, another rhythm or too noisy from a 9 to 60 second single-lead ECG. It finds each heartbeat, works out several hundred expert features (heartbeat timing, the average beat's shape, the whole signal's spread and frequencies) for a set of gradient-boosted trees, runs a convolutional and recurrent network over 20-second stretches of the raw signal, and averages the two's answers. This is the entry exactly as it was sent to the challenge, with its own trained models."
+repo: https://github.com/hsd1503/ENCASE
+commit: "4f1b933198878ff5d2edcbce225cf01a154b2ad5"
+version: "the challenge entry shenda-hong-221 of 2017 (no releases)"
+licence: GPL-3.0
+measures:
+  af: {call: "adapter:encase", form: view}
+entry: py/bench/adapters/af_cinc.py
+platform: linux/amd64
+install: archive
+build:
+  - "curl -fsSL -o py.tar.bz2 https://conda.anaconda.org/conda-forge/linux-64/python-3.5.5-1.tar.bz2 && echo '38da1d76a3253d5c98055b7a0bebcf08e7614bdf5098dd40990d3a0d93b0c93c  py.tar.bz2' | sha256sum -c - && mkdir py35 && tar -xjf py.tar.bz2 -C py35 --exclude=info && rm py.tar.bz2"
+  - "curl -fsSL -o xgb.tar.bz2 https://conda.anaconda.org/conda-forge/linux-64/xgboost-0.6a2-py35_2.tar.bz2 && echo '5d50dea5ecf7b2ea2c2ac57fb3dabb933e96609c910c965ef836181609a2385d  xgb.tar.bz2' | sha256sum -c - && tar -xjf xgb.tar.bz2 -C py35 --exclude=info && rm xgb.tar.bz2"
+  - "mkdir w && curl -fsSL -o w/tensorflow-1.0.0-cp35-cp35m-manylinux1_x86_64.whl https://files.pythonhosted.org/packages/b0/a6/a8b857c8b383c4a2a3dece8a3c0f86e9273b8fd7ce31528f8ac809fc5910/tensorflow-1.0.0-cp35-cp35m-manylinux1_x86_64.whl && echo '5d5d1eea8e104a6f0a8b200579aeb9506b83437895412d58e764d47f80d003e8  w/tensorflow-1.0.0-cp35-cp35m-manylinux1_x86_64.whl' | sha256sum -c -"
+  - "curl -fsSL -o w/numpy-1.12.0-cp35-cp35m-manylinux1_x86_64.whl https://files.pythonhosted.org/packages/10/1a/ca086475ab930049c174d98519b570bffe97a39b5b6944202b910ba300fa/numpy-1.12.0-cp35-cp35m-manylinux1_x86_64.whl && echo 'de35d0b8ff0c0499ff143c7b408fdb592c5e2e56801e30f992be1d8540ac8b12  w/numpy-1.12.0-cp35-cp35m-manylinux1_x86_64.whl' | sha256sum -c -"
+  - "curl -fsSL -o w/scipy-0.18.1-cp35-cp35m-manylinux1_x86_64.whl https://files.pythonhosted.org/packages/f5/a8/87c83acd5899c8017a220092a09fc54f89150130683ba1d2e14aafe898f4/scipy-0.18.1-cp35-cp35m-manylinux1_x86_64.whl && echo 'f4a44eca35beb2bf479a61cb7d8609ee944d4b516ae462978bc96a240f3019cd  w/scipy-0.18.1-cp35-cp35m-manylinux1_x86_64.whl' | sha256sum -c -"
+  - "curl -fsSL -o w/scikit_learn-0.18-cp35-cp35m-manylinux1_x86_64.whl https://files.pythonhosted.org/packages/e9/fc/d923732ac9ddee7eb883d94dd3d127425280c9986ef47bae8656db34fe9f/scikit_learn-0.18-cp35-cp35m-manylinux1_x86_64.whl && echo '07f71e54b764d64ca420d9e11f9ee0c2f8cb6344c758ff8c80e292f82f779b56  w/scikit_learn-0.18-cp35-cp35m-manylinux1_x86_64.whl' | sha256sum -c -"
+  - "curl -fsSL -o w/protobuf-3.2.0-cp35-cp35m-manylinux1_x86_64.whl https://files.pythonhosted.org/packages/7b/a0/f440cb69a0a4c77a732af0e6c9efb17c456551c8d4c7ad0c2159a6537042/protobuf-3.2.0-cp35-cp35m-manylinux1_x86_64.whl && echo '8d742c2517e54eed287b3fe397140b386763a7b822357a413b3012372657f80b  w/protobuf-3.2.0-cp35-cp35m-manylinux1_x86_64.whl' | sha256sum -c -"
+  - "curl -fsSL -o w/six-1.10.0-py2.py3-none-any.whl https://files.pythonhosted.org/packages/c8/0a/b6723e1bc4c516cb687841499455a8505b44607ab535be01091c0f24f079/six-1.10.0-py2.py3-none-any.whl && echo '0ff78c403d9bccf5a425a6d31a12aa6b47f1c21ca4dc2573a7e2f32a97335eb1  w/six-1.10.0-py2.py3-none-any.whl' | sha256sum -c -"
+  - "curl -fsSL -o w/joblib-0.10.3-py2.py3-none-any.whl https://files.pythonhosted.org/packages/23/ad/17c2e3f1e1f58f1a3efb5d6eb4478ea61b5a782c0361bb4e0e65b93cf013/joblib-0.10.3-py2.py3-none-any.whl && echo '90cda39dcef85cb6f64bff51cb812ce6eed9df7217d8e78b8c693ab1c370653e  w/joblib-0.10.3-py2.py3-none-any.whl' | sha256sum -c -"
+  - "curl -fsSL -o w/setuptools-36.0.1-py2.py3-none-any.whl https://files.pythonhosted.org/packages/fc/cb/748dcabb152fbc7eceaf585d052b8bc11cf028b917a7d2343cf1e0c092c3/setuptools-36.0.1-py2.py3-none-any.whl && echo 'f2900e560efc479938a219433c48f15a4ff4ecfe575a65de385eeb44f2425587  w/setuptools-36.0.1-py2.py3-none-any.whl' | sha256sum -c -"
+  - "python3 -m pip install --no-cache-dir --no-deps --no-index --only-binary=:all: --python-version 3.5 --implementation cp --abi cp35m --platform manylinux1_x86_64 --target py35/lib/python3.5/site-packages w/*.whl && rm -r w"
+  - "unzip -q dill-0.2.6.zip"
+  - "py35/bin/python3.5 -I -c \"import sys; sys.path[:0] = ['/src/code', '/src/dill-0.2.6']; import numpy, scipy, sklearn, xgboost, tensorflow, tflearn, dill, challenge_encase_mimic; print(numpy.__version__, scipy.__version__, sklearn.__version__, tensorflow.__version__, dill.__version__)\""
+keep: [py35, code, model, dill-0.2.6/dill, preprocess_sub.m, qrs_detect2.m]
+fits:
+  signals: [ecg]
+counts: "No counts. Each recording, in millivolts at 300 a second, goes whole through the entry's own two steps, as its next.sh runs them. First preprocess_sub.m, in Octave 7.3 with its signal package in place of MATLAB, finds the heartbeats with qrs_detect2.m and writes the recording, its beat-to-beat segments and the gaps between beats to three files; its rdmat, which reads the challenge's .mat and .hea files, is replaced by a reader of the same samples. Then challenge_encase_mimic.pred_one_sample averages the boosted trees' four class probabilities over the expert features with the network's, averaged over the recording's 6,000-sample windows a hundred samples apart, and answers the largest. Both models are read once for the whole run rather than once per recording; the answers are the same. A is AF; N (normal) and O (another rhythm) are not; ~ (too noisy) is no answer. Its stack is 2017's: Python 3.5.5 and xgboost 0.6a2 from conda-forge, TensorFlow 1.0.0, numpy 1.12.0, scipy 0.18.1, scikit-learn 0.18, protobuf 3.2.0 and joblib 0.10.3 from PyPI, each checked against its SHA-256 in the build, dill 0.2.6 and tflearn as the repository carries them. TensorFlow 1.0 was built for x86-64 only, so the image is linux/amd64, run under emulation on Apple silicon. Measured on 2026-12-16 in the walled container on training recordings A00001 to A00019: 1.5 to 2.8 seconds for a 30-second recording and 6.5 to 10 seconds for a 60-second one, nearly all in the Python step (its expert features alone take 0.35 to 0.76 seconds), against the 0.44 seconds a recording the one-hour limit leaves for 8,249."
+env:
+  python: "3.12"
+  apt: [curl, ca-certificates, bzip2, unzip, libgomp1]
+  runtime_apt: [octave, octave-signal, libgomp1]
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["the 2017 PhysioNet/CinC Challenge's public training set, all 8,528 recordings, which is every recording af-ecg scores"]
+reported: []

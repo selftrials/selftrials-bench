@@ -1,0 +1,22 @@
+id: odi-aasm-3
+title: Oxygen desaturation index, 3% dips
+about: "The bench's own count of dips in blood oxygen, written to the AASM scoring manual's numbers (Berry et al., AASM Manual for the Scoring of Sleep and Associated Events, version 2.6, 2020): a dip is SpO2 held at least 3 points under its baseline for at least 10 seconds, 3% being the manual's recommended rule for a hypopnea (1A) and 10 seconds the shortest event the manual scores. The manual sets no baseline for oximetry alone, so the bench fixes one: the highest reading of the 120 seconds before. The index is dips per hour of valid SpO2."
+repo: https://github.com/selftrials/selftrials-bench
+commit: "2aec8d8c547ab81c316cfaa50d993afc1f81b539"
+version: "the public bench's first commit, 2026-12-16"
+licence: Apache-2.0
+measures:
+  apnea: {call: "adapter:ODI[3]", form: view}
+entry: py/bench/adapters/oximetry.py
+install: archive
+fetch: [py/bench/adapters/oximetry.py]
+keep: [py/bench/adapters/oximetry.py]
+fits:
+  signals: [spo2]
+counts: "No counts. The night's SpO2 readings from 50 to 100% are kept. At each reading the baseline is the highest of the 120 seconds before, from at least 30 seconds of readings. A dip starts at a reading 3 or more points under that line and lasts while the readings after it stay on or under the same line, a second apart; one that lasts 10 seconds or more counts. The answer is dips over hours of kept readings; a night with under an hour of them is left unanswered. A mean baseline over the same 120 seconds was tried first, on OSASUD's nights, and dropped: in a night of dips every minute it sinks into the dips and counts a fifth of them. The method is the bench's own code: its adapter file is fetched from the public bench repository at the pinned commit and kept in the image."
+env:
+  python: "3.12"
+  packages:
+    - "numpy==2.5.5"
+trained_on: ["nothing: its thresholds are the scoring manual's, and the baseline was chosen on OSASUD's 30 nights (see counts), not on UCDDB's"]
+reported: []

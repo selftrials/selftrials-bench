@@ -443,6 +443,7 @@ def check_algorithm(raw, name: str) -> dict | list[str]:
         c.bad("commit", "is the guide’s example commit: give the full hash of the commit you pushed")
     if handle == EXAMPLE["handle"]:
         c.bad("submitted_by", "is the guide’s example name: give your own GitHub username")
+    c.maybe(o, "platform", lambda: c.one_of(o, "platform", "platform", ["linux/amd64", "linux/arm64"]))
     install = c.maybe(o, "install", lambda: c.one_of(o, "install", "install", ["repo", "pypi", "archive"])) or "repo"
     keep = c.texts(o, "keep", "keep", (lambda v: KEEP.fullmatch(v) and ".." not in v.split("/"), "a plain relative path"))
     fetched = c.texts(o, "fetch", "fetch", (lambda v: KEEP.fullmatch(v) and ".." not in v.split("/"), "a plain relative path"))

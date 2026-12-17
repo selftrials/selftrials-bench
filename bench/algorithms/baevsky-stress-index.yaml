@@ -1,0 +1,48 @@
+id: baevsky-stress-index
+title: Baevsky's stress index from the pulse
+about: "Baevsky's stress index (Baevsky and Chernikova, Cardiometry 2017), from Soviet space medicine and used by Kubios: the share of beat-to-beat intervals in the commonest 50 ms bin, in percent, over twice that bin's middle times the intervals' range, in seconds. A narrow, peaked spread of intervals reads as more stress. Beats are found by NeuroKit2's ppg_process at its defaults; the index is written by selftrials from the formula, in the public bench's own adapter."
+repo: https://github.com/selftrials/selftrials-bench
+commit: "2aec8d8c547ab81c316cfaa50d993afc1f81b539"
+version: "the public bench's first commit, 2026-12-16"
+licence: Apache-2.0
+measures:
+  stress: {call: "adapter:baevsky", form: view}
+entry: py/bench/adapters/stress.py
+install: archive
+fetch: [py/bench/adapters/stress.py]
+keep: [py/bench/adapters/stress.py]
+fits:
+  signals: [ppg]
+counts: "No counts. The whole recording's light signal (PPG), on its even grid, goes to nk.ppg_process(ppg, sampling_rate=rate) once with every setting at its default; the intervals between the PPG_Peaks inside a phase are binned at 50 ms, and the answer is 100 x the modal bin's share / (2 x its middle x the intervals' range). A phase with under 10 beats, or that the light signal does not cover, is left unanswered. No artefact correction is applied. The method is the bench's own code: its adapter file is fetched from the public bench repository at the pinned commit and kept in the image."
+env:
+  python: "3.12"
+  packages:
+    - "PyWavelets==1.10.0"
+    - "certifi==2026.11.20"
+    - "charset-normalizer==3.5.3"
+    - "cloudpickle==3.1.3"
+    - "contourpy==1.4.0"
+    - "cycler==0.12.1"
+    - "fonttools==4.69.1"
+    - "idna==3.21"
+    - "joblib==1.6.0"
+    - "kiwisolver==1.5.1"
+    - "matplotlib==3.11.2"
+    - "narwhals==2.30.0"
+    - "neurokit2==0.3.0"
+    - "numpy==2.5.5"
+    - "packaging==26.4"
+    - "pandas==3.1.2"
+    - "pillow==13.0.0"
+    - "pyparsing==3.3.3"
+    - "python-dateutil==4.0.0"
+    - "requests==2.34.2"
+    - "scikit-learn==1.9.1"
+    - "scipy==1.18.1"
+    - "setuptools==81.0.0"
+    - "threadpoolctl==3.8.0"
+    - "tzdata==2026.6"
+    - "urllib3==2.8.0"
+unanswered: "Hongn's f07 wore the band with its cover on, so the light signal is left out of that recording and the method has nothing to read."
+trained_on: ["nothing: a formula with fixed bins"]
+reported: []

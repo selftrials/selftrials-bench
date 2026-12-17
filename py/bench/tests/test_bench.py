@@ -677,6 +677,19 @@ def test_an_image_for_one_architecture_is_never_taken_for_the_other(tmp_path, mo
     assert len(built) == 2, "a bare architecture is read as linux/<it>"
 
 
+def test_an_algorithm_files_platform_reaches_the_build_and_nothing_else_does(tmp_path, monkeypatch):
+    asked = []
+    monkeypatch.setattr(runner, "build_image", lambda *a: asked.append(a[-1]) or "sha256:x")
+    monkeypatch.setattr(runner, "context", lambda place, alg: {})
+    place = SimpleNamespace(data=tmp_path)
+    alg = {"id": "a", "repo": "https://github.com/o/r", "commit": "1" * 40, "env": {"python": "3.12", "packages": ["numpy==2.5.5"]}}
+    runner.build(place, alg)
+    runner.build(place, {**alg, "platform": "linux/amd64"})
+    assert asked == [None, "linux/amd64"]
+    with pytest.raises(Refused, match="platform"):
+        runner.build(place, {**alg, "platform": "linux/amd64 --privileged"})
+
+
 def test_a_docker_that_does_not_answer_fails_the_build_with_its_own_words(monkeypatch):
     down = "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?"
     monkeypatch.setattr(runner.subprocess, "run", lambda cmd, **_: subprocess.CompletedProcess(cmd, 1, "", down))

@@ -1,0 +1,117 @@
+{
+  "task": "apnea-screen",
+  "algorithm": {
+    "id": "odi-aasm-3",
+    "repo": "https://github.com/selftrials/selftrials-bench",
+    "commit": "2aec8d8c547ab81c316cfaa50d993afc1f81b539"
+  },
+  "by": "selftrials",
+  "status": "ok",
+  "error": null,
+  "ran_at": "2026-12-17T02:59:48Z",
+  "seconds": 9,
+  "runner": {
+    "version": "0.1.0",
+    "image": "sha256:40e4aa93f28fcb2e6e18d1ec0d8bc5fae7127a031123c3d4f12929057f5d09ed"
+  },
+  "interval": {
+    "method": "people resampled with replacement",
+    "draws": 2000,
+    "seed": 20261206,
+    "level": 0.95
+  },
+  "datasets": [
+    {
+      "id": "osasud-2022",
+      "digest": "sha256:7dfaefb34f0156a44c0e6d896d99ec1e2a19c3991d8144a0c23f9627fd93020b",
+      "people": 30,
+      "total": 30,
+      "missed": [],
+      "units": 30,
+      "metrics": {
+        "mae-events-h": {
+          "value": 9.1767,
+          "low": 6.392,
+          "high": 12.2808
+        },
+        "bias-events-h": {
+          "value": -4.5427,
+          "low": -8.8298,
+          "high": -0.4559
+        },
+        "loa-low-events-h": {
+          "value": -27.2035,
+          "low": -34.003,
+          "high": -18.6569
+        },
+        "loa-high-events-h": {
+          "value": 18.1182,
+          "low": 12.7521,
+          "high": 22.2378
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "screen-15-sensitivity": {
+          "value": 0.875,
+          "low": 0.6875,
+          "high": 1.0
+        },
+        "screen-15-specificity": {
+          "value": 0.9286,
+          "low": 0.75,
+          "high": 1.0
+        }
+      },
+      "placement": "finger"
+    },
+    {
+      "id": "ucddb-2007",
+      "digest": "sha256:134df80418e7ebe887ca1ef05959260d14b50cd6082c526dda1192fa0f371d1a",
+      "people": 25,
+      "total": 25,
+      "missed": [],
+      "units": 25,
+      "metrics": {
+        "mae-events-h": {
+          "value": 6.5068,
+          "low": 3.8416,
+          "high": 9.8022
+        },
+        "bias-events-h": {
+          "value": -1.8876,
+          "low": -6.3109,
+          "high": 1.7
+        },
+        "loa-low-events-h": {
+          "value": -22.1211,
+          "low": -34.1662,
+          "high": -9.7172
+        },
+        "loa-high-events-h": {
+          "value": 18.3459,
+          "low": 9.5212,
+          "high": 24.9374
+        },
+        "answered": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "screen-15-sensitivity": {
+          "value": 0.8571,
+          "low": 0.6429,
+          "high": 1.0
+        },
+        "screen-15-specificity": {
+          "value": 0.7273,
+          "low": 0.4444,
+          "high": 1.0
+        }
+      },
+      "placement": "finger"
+    }
+  ]
+}

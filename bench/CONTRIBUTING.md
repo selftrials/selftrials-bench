@@ -188,8 +188,9 @@ changing, you will hear back by the same way you sent it.
 
 The steps above are for a step counter, and every other measure goes the same way: one function in one file, called
 by the same loader (`bodydata.measures`) on every dataset whose recordings carry what it reads, on a wrist, a finger,
-an arm or a chest. Each measure below has a starter in `bench/examples/`, the simplest open method for it, which runs
-as it is: copy one and change it.
+an arm or a chest. Each measure below that a task can score today has a starter in `bench/examples/`, the simplest
+open method for it, which runs as it is: copy one and change it. Two can't take a contribution yet, a day's stress
+and VO2max, and their sections say why.
 
 A function is called in one of two forms. Its **simple form** takes plain numpy arrays, as `count_steps` does. Its
 **view form** is `fn(view, at)`: `view` is one device's signals from one recording, and `at` is the grid to answer
@@ -198,7 +199,10 @@ there; `view.stamped(name)` gives its times as recorded and a dict of its channe
 its channels on an even grid and where that grid falls in a gap. Light a dataset stores with each pulse as a dip
 (`polarity: pulse-down`) arrives turned over, each pulse a peak, with `from_polarity` saying so; light of unknown
 polarity arrives as stored. Signals are named `ppg`, `accel` (in g), `beats`
-(beat intervals: `t` when each ends, `ms` its length), `ecg`, `eda` and `temp`. Neither form ever sees the reference
+(beat intervals: `t` when each ends, `ms` its length), `ecg`, `eda`, `temp` and `spo2` (blood oxygen in percent).
+`view.person` holds the person's `sex`, `age_band` (such as `"40-44"`) and `mass_kg` for the measures that scale by
+the body (active minutes, calories, training load), each missing where a dataset doesn't give it, and is empty for
+the rest. Neither form ever sees the reference
 the answers are scored against, nor the device's own answer for that measure.
 
 `try` (step 5's command) reads the measure off the function your file defines, or takes `--measure`. It runs on every
@@ -231,7 +235,8 @@ keep: [hrv.py]
 - **Scored.** Against a chest ECG's heart rate: the mean error in beats a minute over every window of everyone, and
   the share within 10 (and, at night, within 5, the floor ANSI/AAMI EC13 holds monitors to).
 - **Starter.** `bench/examples/heart-rate.py` band-passes the signal and counts its peaks:
-  `try bench/examples/heart-rate.py --task heart-rate-activity`.
+  `try bench/examples/heart-rate.py --task heart-rate-activity`. The same file answers the night's minutes with
+  `--task heart-rate-night`, once AAUWSS is fetched (about 21 GB): it takes `width`, so it isn't held to 8 seconds.
 
 ### HRV
 
@@ -264,7 +269,8 @@ keep: [hrv.py]
   same answers are added up into each night's total sleep, sleep efficiency, time to fall asleep and time awake
   after it, scored in minutes and points against the lab's in `sleep-totals-night`.
 - **Starter.** `bench/examples/sleep-wake.py`, Cole and Kripke's 1992 rule on a simple count of movement:
-  `try bench/examples/sleep-wake.py`.
+  `try bench/examples/sleep-wake.py --task sleep-wake-night`, and `--task sleep-totals-night` for the same calls added
+  up into each night's totals. There is nothing more to write for the totals: one `sleep_wake` answers both tasks.
 
 ### Sleep stages
 
@@ -287,6 +293,160 @@ keep: [hrv.py]
 - **Scored.** Against steps marked by hand from video: the mean error as a percent of each person's steps, and in
   steps.
 - **Starter.** `bench/examples/steps.py`, the counter at the top of this guide: `try bench/examples/steps.py`.
+
+### Cadence
+
+- **Function.** View form only: `cadence(view, at)`, reading `view.even("accel")`, acceleration in g at the sensor's
+  rate (100 a second on OxWalk's Axivity AX3).
+- **Grid.** Every whole minute of the recording in `cadence-walk` (OxWalk: 33 people, the wrist ranked and the hip
+  scored beside it). The function is never told which minutes were walked.
+- **Answer.** Steps a minute for each minute, NaN where it has none. A step counter's step times, counted in each
+  minute, are a cadence.
+- **Scored.** Against the steps marked by hand from video, on the minutes with 60 or more of them, where walking
+  begins: the mean error in steps a minute, the share within 10%, the mean difference and its limits of agreement. A
+  walked minute left unanswered counts against it.
+- **Starter.** `bench/examples/cadence.py`: `try bench/examples/cadence.py`.
+
+### Active minutes
+
+- **Function.** View form only: `active_minutes(view, at)`, reading `view.even("accel")` (in g; 20 a second on
+  HAbitsLab's Fossil watch, 60 on its ActiGraph at the hip, 32 on WEEE's Empatica E4) and `view.person` (sex, age
+  band and weight in kg).
+- **Grid.** Spans in `active-minutes` (HAbitsLab, 25 people, and WEEE, 17): the third to fifth minutes of each
+  five-minute lab activity, once breathing has settled, up to 3 minutes each.
+- **Answer.** How many of the span's minutes were moderate or harder, from 0 to its length; part of a minute is
+  fine. NaN where it has none.
+- **Scored.** Against the minutes the breath shows were at 3 METs or more, a MET being 1 kcal per kg of the person's
+  weight an hour: the mean error in minutes, the share within one minute, the mean difference and its limits of
+  agreement, and the share of spans answered.
+- **Starter.** `bench/examples/active-minutes.py`: `try bench/examples/active-minutes.py`.
+
+### Calories
+
+- **Function.** View form only: `energy(view, at)`, reading `view.even("accel")` (rates as for active minutes), the
+  light signal or beat intervals where a device has them, and `view.person` (sex, age band and weight in kg).
+- **Grid.** One-minute windows in `energy-activity` (HAbitsLab, WEEE): the third, fourth and fifth minutes of each
+  lab activity.
+- **Answer.** Total kcal spent in each minute, resting included, NaN where it has none. A method that works out kcal
+  per kg, or active kcal only, turns that into total kcal itself with `view.person["mass_kg"]`.
+- **Scored.** Against the energy the breath shows by Weir's equation, from a metabolic cart (HAbitsLab) or a mask
+  measuring oxygen (WEEE): the mean error in kcal a minute, the share within 20%, the mean difference and its limits
+  of agreement, and the share of minutes answered.
+- **Starter.** `bench/examples/energy.py`, METs rising in a straight line with how hard the wrist moves:
+  `try bench/examples/energy.py`.
+
+### What you were doing
+
+- **Function.** View form only: `activity(view, at)`, reading `view.even("accel")`, and the gyroscope or light
+  signal where a device has them.
+- **Grid.** One-minute windows in `activity-type` (HAbitsLab, WEEE), only the minutes wholly inside one logged
+  activity. The function is never told when an activity starts.
+- **Answer.** One of `"sleep"`, `"rest"`, `"sedentary"`, `"walk"`, `"run"`, `"cycle"`, `"stairs"` or
+  `"household"` for every minute: a minute left without one is refused when it is scored. Lying down still is rest;
+  sitting or standing still is sedentary.
+- **Scored.** Against the study's log of what was done when: Cohen's kappa, accuracy, and the share of sitting or
+  standing, walking, running and cycling found.
+- **No method is scored yet.** The open activity classifiers found for the wrist, the University of Oxford's trained
+  on CAPTURE-24, are licensed for academic use only, and the bench scores only code anyone may use. A classifier
+  under an open licence, trained on data that allows it, would be the first one shown.
+- **Starter.** `bench/examples/activity.py`, three bands of how hard the wrist moves:
+  `try bench/examples/activity.py`.
+
+### Breathing rate
+
+- **Function.** View form only: `breathing(view, at)`, reading `view.even("ppg")`, and the acceleration where a
+  device has it.
+- **Grid.** 32-second windows in `breathing-rate-activity` (PPG-DaLiA: 15 people through daily activities, the
+  Empatica E4's blood volume pulse at 64 a second), and one-minute windows through the night in
+  `breathing-rate-night` (BOAS: 22 nights of a headband's forehead light at 256 a second, and a finger oximeter's
+  light scored beside it).
+- **Answer.** Breaths a minute in each window, NaN where it has none.
+- **Scored.** Against breaths counted from a chest belt by day, or from the sleep lab's two belts at night, only
+  where two counts agree: the mean error in breaths a minute, the share within 2 and the mean difference; by day the
+  limits of agreement and the share of windows answered, at night each night's mean rate and the share of minutes
+  answered.
+- **Starter.** `bench/examples/breathing.py`, the light signal's strongest slow rhythm:
+  `try bench/examples/breathing.py --task breathing-rate-activity`. BOAS is fetched one night at a time and never
+  whole, but it is 17.5 GB to read through.
+
+### Atrial fibrillation
+
+- **Function.** View form only: `af(view, at)`. Each task's view holds one kind of signal: `view.even("ecg")` in
+  millivolts at 300 a second for `af-ecg`, `view.even("ppg")` from a fingertip clip at 125 a second, scaled by the
+  dataset's authors to between 0 and 1, for `af-ppg`, and `view.stamped("beats")`, every beat interval of a Holter
+  ECG, for `af-rr`.
+- **Grid.** One span per recording in `af-ecg` (CinC 2017: 8,249 recordings of 9 to 61 seconds from AliveCor's
+  handheld recorder); 30-second windows in `af-ppg` (MIMIC PERform AF: 35 intensive-care patients, 20 minutes each)
+  and in `af-rr` (MIT-BIH AF, 25 records, and the Long-Term AF database, 84, about a day each).
+- **Answer.** 1 for AF or 0 for not, for each entry; NaN where it has none, which is never counted right. Flutter
+  and every other rhythm count as not AF.
+- **Scored.** Against the experts' rhythm labels: the mean of the share of AF found and the share of other rhythms
+  cleared, which doesn't move with how much AF a dataset holds, then each of those apart, F1, how many AF calls are
+  right, the AF episodes found, the alerts that are right, and the share answered.
+- **Starter.** `bench/examples/af-signal.py` finds the beats in an ECG or a light signal and calls AF where the gap
+  between them jumps about: `try bench/examples/af-signal.py --task af-ppg` (or `--task af-ecg`). For beat
+  intervals, `bench/examples/af-rr.py`: `try bench/examples/af-rr.py --task af-rr`.
+
+### Breathing disturbances and sleep apnea
+
+- **Function.** View form only: `apnea(view, at)`, reading the night's blood oxygen, `view.stamped("spo2")` or
+  `view.even("spo2")`, in percent (once a second on OSASUD, 8 times a second on UCDDB), and the light signal or beat
+  intervals where a device has them.
+- **Grid.** Nights: one entry per recording, from `at.t[0]` to `at.end[0]`, in `apnea-screen` (OSASUD: 30 patients
+  on a stroke unit; UCDDB: 25 referred to a sleep clinic).
+- **Answer.** Breathing disturbances an hour, NaN where it has none. A count of dips in blood oxygen an hour (an
+  oxygen desaturation index) is the usual open answer, and it misses the events that pass without a dip.
+- **Scored.** Against the apnea-hypopnea index the scorer's events give: the mean error in events an hour, the share
+  of sleep apnea found and of none cleared at 15 an hour, the mean difference and its limits of agreement, and the
+  share of nights answered. On UCDDB the lab divides by the hours asleep, and a method that only reads blood oxygen
+  can only divide by the hours of readings.
+- **Starter.** `bench/examples/apnea.py`: `try bench/examples/apnea.py`.
+
+### Training load
+
+- **Function.** View form only: `training_load(view, at)`, reading `view.even("ppg")`, the acceleration, and
+  `view.person` (sex and age band, either of which may be missing).
+- **Grid.** Spans in `training-load-activity`: a whole session, or each activity where a dataset records them apart
+  (PPG-DaLiA, GalaxyPPG, PTT-PPG). Larcher's sessions hold the watches' own heart rates and no light signal, so no
+  method runs there.
+- **Answer.** Banister's TRIMP over each span, NaN where under half its minutes have a heart rate. The formula is the
+  bench's own and fixed for everyone, so only the heart rate under it should differ: each whole minute's heart rate
+  `x`, taken from resting 60 to a maximum of 208 less 0.7 times age (the middle of the age band, or 30), held to 0
+  to 1, summed as `x × c × e^(b × x)` with Banister's `c, b` of 0.86, 1.67 for women and 0.64, 1.92 otherwise; a
+  minute without a rate takes the minute before's.
+- **Scored.** Against the same formula on a chest strap's or ECG's heart rate: the mean error in TRIMP, the share
+  within 10%, the mean difference and its limits of agreement, and the share of sessions answered.
+- **Starter.** `bench/examples/training-load.py`, the light signal's strongest rhythm each minute under that formula:
+  `try bench/examples/training-load.py`.
+
+### Stress
+
+- **Function.** View form only: `stress(view, at)`, reading the skin conductance, `view.even("eda")` in
+  microsiemens, and the light signal, motion and skin temperature where a device has them.
+- **Grid.** Spans in `stress-task`: each phase of a lab protocol, a stress task or a rest (Hongn's 36 people with an
+  Empatica E4; CogWear's 23 with an E4 and a Galaxy Watch 4).
+- **Answer.** One number for each phase, higher for more stress, on any scale; NaN where it has none. Tasks and rests
+  differ in length, so answer per minute or per beat, never a total.
+- **Scored.** Only the order within each person counts: for each person, the chance that a task's answer is above a
+  rest's (AUROC), averaged over people; then how well it follows the stress each person said they felt, and the share
+  of phases answered.
+- **A day's stress can't take a contribution yet.** `stress-daily` (LifeSnaps, 63 Fitbit Sense wearers) keeps only
+  each day's numbers, no light or skin-conductance signal, so no open method can run on it; only Fitbit's own score
+  is shown, and never ranked.
+- **Starter.** `bench/examples/stress.py`, the skin's mean conductance in each phase:
+  `try bench/examples/stress.py --task stress-task`.
+
+### VO2max
+
+- **Function.** View form only: `vo2max(view, at)`, reading the light signal and the acceleration.
+- **Grid.** Spans: one per person's lab test, in `vo2max-lab-test`.
+- **Answer.** VO2max in ml/kg/min.
+- **Scored.** Against a lab cart's highest 30-second average of oxygen uptake: the mean error in ml/kg/min, the share
+  within 3.5, the mean difference and its limits of agreement.
+- **It can't take a contribution yet.** Its three datasets (Lambe's two, Carrier's) give one pair of numbers a
+  person, the watch's VO2max and the lab's, and no signal a method could read, so only the watches are scored. ACTES,
+  maximal cycle tests with ECG beat intervals beside the breath, is listed as the dataset that will score open
+  methods, and isn't held yet. There is no starter until it is.
 
 ## For maintainers
 

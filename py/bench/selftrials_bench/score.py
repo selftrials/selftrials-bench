@@ -767,7 +767,9 @@ def _scored(place: Place, name: str, task: dict, datasets: list[dict], device: b
         except Refused as e:
             failed.append({"id": ds["id"], "error": f"scoring {ds['id']}: {e}", **ran_in})
             continue
-        if rows and not device and not any(np.isfinite(rule.of(c).get(task["metric"]["id"], np.nan)) for c in rows.values()):
+        with np.errstate(all="ignore"):  # pooled, as the main figure is: AF's needs both rhythms, which no one person has
+            pooled = rule.of(np.sum([np.asarray(c) for c in rows.values()], axis=0)) if rows else {}
+        if rows and not device and not np.isfinite(pooled.get(task["metric"]["id"], np.nan)):
             failed.append({"id": ds["id"], "error": f"it gave no answer for any of the {sum(units.values())} scored units", **ran_in})
             continue  # every answer missing: no main figure, so the site would refuse the file
         worn = {pid: {"placement": site} for pid, site in (run.get("placements") or {}).items()} if device else run.get("people") or {}

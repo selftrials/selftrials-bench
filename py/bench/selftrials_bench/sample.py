@@ -68,9 +68,9 @@ def scored_methods(place: Place, task: str, dataset: str) -> list[str]:
     return out
 
 
-def ok_run(place: Place, task: str, algorithm: str, dataset: dict) -> Path:
-    """The folder of an algorithm's ok run on exactly these files."""
-    rd = run_path(place, algorithm, dataset, task)
+def ok_run(place: Place, task: str, algorithm: str, dataset: dict, device: str | None = None) -> Path:
+    """The folder of an algorithm's ok run on exactly these files (on this device, where the entry lists several)."""
+    rd = run_path(place, algorithm, dataset, task, device)
     if not (rd / "run.json").is_file():
         raise Refused(f"{algorithm} has not been run on {dataset['id']}")
     run = json.loads((rd / "run.json").read_text())
@@ -79,9 +79,9 @@ def ok_run(place: Place, task: str, algorithm: str, dataset: dict) -> Path:
     return rd
 
 
-def answers(place: Place, task: str, algorithm: str, dataset: dict, pid: str, value, label: dict) -> dict:
+def answers(place: Place, task: str, algorithm: str, dataset: dict, pid: str, value, label: dict, device: str | None = None) -> dict:
     """One algorithm's answers for one person, read as scoring reads them, refused if a scored unit has none."""
-    got = read_values(predictions(ok_run(place, task, algorithm, dataset) / "out", pid), value)
+    got = read_values(predictions(ok_run(place, task, algorithm, dataset, device) / "out", pid), value)
     missing = [t for t in label if t not in got]
     if missing:
         raise Refused(f"{algorithm} {pid}: {len(missing)} of {len(label)} scored units have no answer, first at t={missing[0]}")
@@ -287,6 +287,12 @@ TRY = {
     "sleep-totals-night": ("walch-2019", ["5383425", "8258170"]),
     "sleep-stages-night": ("hmc-2021", ["SN033", "SN062", "SN130"]),
     "steps-walk": ("oxwalk-2022", ["P37", "P13", "P12"]),
+    # A view-form measure gets its view whole, so these are picked for size and spread: P13 walks the most minutes of
+    # the smallest views, P35 slowest; AF in a few, a third and most of a record; nights either side of 15 an hour.
+    "cadence-walk": ("oxwalk-2022", ["P13", "P35"]),
+    "active-minutes": ("habitslab-2025", ["P1009", "P1005", "P1018"]),
+    "af-rr": ("mitbih-af-1983", ["04015", "08378", "08215"]),
+    "apnea-screen": ("ucddb-2007", ["008", "022", "020", "002", "028"]),
 }
 SHARED = {"sleep-totals-night": "sleep-wake-night"}  # scores the same answers another way, so it reads that task's inputs
 INPUTS = ("view.npz", "view.json", "at.csv")
@@ -315,7 +321,7 @@ class _Seen(dict):
 
 def handed(measure: str, view, grid) -> tuple[list, dict]:
     """Every call the measure's simple form makes, as (args, kwargs), and the view's arrays it read to make them: all of
-    them when the algorithm is handed the view itself."""
+    them when the algorithm is handed the view itself, as a measure with no simple form always is."""
     from bodydata.measures import MEASURES, SIMPLE, View
 
     calls, seen = [], _Seen(view.arrays)
@@ -324,7 +330,10 @@ def handed(measure: str, view, grid) -> tuple[list, dict]:
         calls.append((args, kwargs))
         return 0 if MEASURES[measure].answer == "count" else None
 
-    SIMPLE[measure](algorithm, View(view.about, seen), grid)
+    if measure not in SIMPLE:
+        algorithm(View(view.about, seen), grid.t, grid.end)
+    else:
+        SIMPLE[measure](algorithm, View(view.about, seen), grid)
     whole = any(isinstance(a, View) for args, _ in calls for a in args)
     return calls, view.arrays if whole else {k: view.arrays[k] for k in sorted(seen.seen) if k in view.arrays}
 
@@ -372,12 +381,18 @@ def rule_kind(task: dict) -> dict:
 
     from .score import TOLERANCES, suffix
 
+    from .score import SCREENS
+
     m = MEASURES[task["measure"]]
     epoch_min = float((task.get("at") or {}).get("width_s", 30) if isinstance(task.get("at"), dict) else 30) / 60
     if task.get("score") == "sleep-totals":
         return {"kind": "totals", "staged": m.answer == "label", "epoch_min": epoch_min}
     if m.id == "sleep-stages":
         return {"kind": "stages"}
+    if m.id == "af":
+        return {"kind": "af"}
+    if m.answer == "number" and m.id in SCREENS:
+        return {"kind": "screen", "suffix": suffix(m.unit), "tolerances": [list(t) for t in TOLERANCES.get(m.id, ())], "cuts": list(SCREENS[m.id])}
     if m.answer in ("binary", "count"):
         return {"kind": m.answer}
     if m.answer == "number":
@@ -393,23 +408,23 @@ def _plain(v, labels: tuple[str, ...] | None):
 
 
 def playground(place: Place, task: str, people: list[str] | None = None, say=print) -> Path:
-    """Each sample person's input folder, cut to what the simple form reads; per grid entry the true answer and each
-    committed method's; and each method's figures on just these people, by the scorer's own rule."""
+    """Each sample person's input folder, cut to what the simple form reads (whole, for a measure called as fn(view, at));
+    per grid entry the true answer and each committed method's; and each method's figures on these people alone, by the
+    scorer's own rule. A dataset entry listing several devices is sampled on its ranked one."""
     from bodydata.measures import MEASURES
 
     from .score import SLEEP_STAGES, task_rule
 
     spec = load_task(place, task)
     measure = MEASURES[spec["measure"]]
-    if not measure.simple:
-        raise Refused(f"{task}: {measure.id} has no simple form for a playground to call")
     ds_id, chosen = TRY.get(task, (None, None))
     people = people or chosen
     ds = next((d for d in held(spec) if d["id"] == ds_id), None)
     if ds is None or not people:
         raise Refused(f"{task}: no playground dataset or people are chosen")
     prepared(place, task, ds)
-    views = place.views(task, ds["id"])
+    device = (ds.get("devices") or [None])[0]
+    views = place.views(task, ds["id"]) / device if device else place.views(task, ds["id"])
     about = json.loads((views / "about.json").read_text()) if (views / "about.json").is_file() else {}
     shared = SHARED.get(task)
     if not shared and about.get("stamp", {}).get("digest") != ds["digest"]:
@@ -436,7 +451,7 @@ def playground(place: Place, task: str, people: list[str] | None = None, say=pri
         ts = sorted(label, key=float)
         runs = {}
         for method in methods:
-            got = answers(place, task, method, ds, pid, rule.read, label)
+            got = answers(place, task, method, ds, pid, rule.read, label, device)
             runs[method] = [_plain(got[k], words) if k in got else None for k in keys]
             rows[method].append(rule.per(np.array([label[t] for t in ts]), np.array([got[t] for t in ts])))
         files[f"{pid}/labels.json"] = (compact({"truth": [_plain(label[k], words) if k in label else None for k in keys], "runs": runs}) + "\n").encode()
@@ -449,7 +464,8 @@ def playground(place: Place, task: str, people: list[str] | None = None, say=pri
         with np.errstate(all="ignore"):
             got = rule.of(np.sum(rows[method], axis=0))
         figures[method] = {k: None if not np.isfinite(got[k]) else float(got[k]) for k in named if k in got}
-    head = {"task": task, "measure": measure.id, "dataset": ds["id"], "call": measure.simple, "grid": measure.grid,
+    call = measure.simple or f"{measure.id.replace('-', '_')}(view, at)"
+    head = {"task": task, "measure": measure.id, "dataset": ds["id"], "call": call, "grid": measure.grid,
             "answer": measure.answer, "unit": measure.unit, "labels": list(measure.labels) or None, "inputs": shared or task,
             "rule": kind, "metrics": named, "people": index, "methods": figures}
     out = try_dir(place.root, task)
